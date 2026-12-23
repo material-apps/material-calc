@@ -1,5 +1,6 @@
 package com.materialapps.calc.state
 
+import androidx.compose.runtime.Immutable
 import com.materialapps.calc.data.HistoryEntry
 import com.materialapps.calc.data.MemoryMath
 import com.materialapps.calc.engine.AngleUnit
@@ -15,7 +16,12 @@ import java.math.BigDecimal
  * the raw value backing it; in [com.materialapps.calc.engine.InputMode.RESULT]
  * [resultText] is the formatted committed result and [committedExpression] is
  * the canonical auto-closed expression shown on the expression line.
+ *
+ * Marked [Immutable] for Compose: every field is a value class, enum, immutable
+ * [String]/[BigDecimal], or a history list that the reducer replaces rather than
+ * mutates, so composables can skip recomposition when the state reference is unchanged.
  */
+@Immutable
 data class CalculatorUiState(
     val input: InputState = InputState(),
     val preview: String? = null,

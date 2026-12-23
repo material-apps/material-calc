@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -79,6 +80,51 @@ private const val DialogAngleUnit = "angle_unit"
 private const val DialogDecimalSeparator = "decimal_separator"
 private const val DialogLanguage = "language"
 
+/** MIME types offered by the import picker; octet-stream covers generic `.json` providers. */
+private val ImportMimeTypes = arrayOf(
+    "application/json",
+    "text/plain",
+    "application/octet-stream",
+)
+
+/** Number of saved string fields per entry in [PendingImportSaver]. */
+private const val PendingImportFields = 4
+
+/**
+ * Saves the pending import confirmation as a flat list of strings (four fields per
+ * entry: expression, display result, raw value, timestamp) so an open confirmation
+ * survives rotation and process death without depending on a Parcelable.
+ */
+private val PendingImportSaver = listSaver<List<HistoryEntry>?, String>(
+    save = { entries ->
+        entries?.flatMap { entry ->
+            listOf(
+                entry.expression,
+                entry.displayResult,
+                entry.rawValue,
+                entry.timestamp.toString(),
+            )
+        }
+    },
+    restore = { flat ->
+        if (flat.size % PendingImportFields != 0) {
+            null
+        } else {
+            var valid = true
+            val entries = flat.chunked(PendingImportFields).mapNotNull { fields ->
+                val timestamp = fields[3].toLongOrNull()
+                if (timestamp == null) {
+                    valid = false
+                    null
+                } else {
+                    HistoryEntry(fields[0], fields[1], fields[2], timestamp)
+                }
+            }
+            if (valid) entries else null
+        }
+    },
+)
+
 /**
  * Settings screen (spec §8–§11): Appearance (dynamic color, 22 seed presets, dark theme),
  * Calculator (scientific default, angle unit, decimal separator, grouping, haptics),
@@ -103,7 +149,9 @@ fun SettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
     var showThemeSheet by rememberSaveable { mutableStateOf(false) }
-    var pendingImport by remember { mutableStateOf<List<HistoryEntry>?>(null) }
+    var pendingImport by rememberSaveable(stateSaver = PendingImportSaver) {
+        mutableStateOf<List<HistoryEntry>?>(null)
+    }
 
     val dynamicColorAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -139,23 +187,23 @@ fun SettingsScreen(
     ) { uri ->
         if (uri != null) {
             scope.launch {
-                val text = withContext(Dispatchers.IO) {
+                // Read, size-cap, and parse the whole document off the main thread.
+                val result = withContext(Dispatchers.IO) {
                     runCatching {
-                        context.contentResolver.openInputStream(uri)?.use { stream ->
-                            stream.readBytes().toString(Charsets.UTF_8)
-                        } ?: error("No input stream")
+                        val stream = context.contentResolver.openInputStream(uri)
+                            ?: error("No input stream")
+                        val text = stream.use { HistoryBackup.readText(it) }
+                            ?: error("Backup exceeds ${HistoryBackup.MAX_BYTES} bytes")
+                        HistoryBackup.parse(text)
                     }.getOrNull()
                 }
-                if (text == null) {
-                    snackbarHostState.showSnackbar(importFailed)
-                } else {
-                    when (val result = HistoryBackup.parse(text)) {
-                        is BackupParseResult.Success -> pendingImport = result.entries
-                        BackupParseResult.UnsupportedVersion ->
-                            snackbarHostState.showSnackbar(importUnsupported)
-                        BackupParseResult.Invalid ->
-                            snackbarHostState.showSnackbar(importInvalid)
-                    }
+                when (result) {
+                    null -> snackbarHostState.showSnackbar(importFailed)
+                    is BackupParseResult.Success -> pendingImport = result.entries
+                    BackupParseResult.UnsupportedVersion ->
+                        snackbarHostState.showSnackbar(importUnsupported)
+                    BackupParseResult.Invalid ->
+                        snackbarHostState.showSnackbar(importInvalid)
                 }
             }
         }
@@ -318,9 +366,7 @@ fun SettingsScreen(
                 SettingsCard(position = SettingsCardPosition.Middle) {
                     SettingsRow(
                         title = stringResource(R.string.setting_import_history),
-                        onClick = {
-                            importLauncher.launch(arrayOf("application/json", "text/plain"))
-                        },
+                        onClick = { importLauncher.launch(ImportMimeTypes) },
                     )
                 }
                 SettingsCard(position = SettingsCardPosition.Bottom) {

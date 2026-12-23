@@ -1,5 +1,6 @@
 package com.materialapps.calc.data
 
+import androidx.compose.runtime.Immutable
 import com.materialapps.calc.engine.AngleUnit
 
 enum class DarkMode { SYSTEM, LIGHT, DARK }
@@ -23,6 +24,8 @@ object SettingsKeys {
     const val ANS_VALUE = "ans_value"
 }
 
+/** User settings snapshot (spec §10). [Immutable] for Compose: pure value data. */
+@Immutable
 data class AppSettings(
     val themeSeedArgb: Int = 0xFFFFC107.toInt(),
     val dynamicColor: Boolean = true,

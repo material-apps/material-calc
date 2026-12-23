@@ -1,5 +1,8 @@
 package com.materialapps.calc.data
 
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+
 /** Result of parsing a history backup document (spec §8). */
 sealed interface BackupParseResult {
     data class Success(val entries: List<HistoryEntry>) : BackupParseResult
@@ -14,6 +17,27 @@ sealed interface BackupParseResult {
 object HistoryBackup {
 
     const val VERSION = 1L
+
+    /** Maximum accepted backup document size (2 MiB); larger imports fail cleanly. */
+    const val MAX_BYTES = 2 * 1024 * 1024
+
+    /**
+     * Reads a UTF-8 backup document from [input], returning null once it exceeds
+     * [maxBytes]. Bounded while reading so an oversized file is never buffered whole.
+     */
+    fun readText(input: InputStream, maxBytes: Int = MAX_BYTES): String? {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(READ_BUFFER_BYTES)
+        while (true) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            if (out.size() + read > maxBytes) return null
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray().toString(Charsets.UTF_8)
+    }
+
+    private const val READ_BUFFER_BYTES = 8 * 1024
 
     fun export(entries: List<HistoryEntry>): String {
         val root = JsonValue.JsonObject(

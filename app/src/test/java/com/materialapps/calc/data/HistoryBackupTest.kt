@@ -1,6 +1,8 @@
 package com.materialapps.calc.data
 
+import java.io.ByteArrayInputStream
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -129,6 +131,30 @@ class HistoryBackupTest {
         assertEquals(200, entries.size)
         assertEquals("e0", entries.first().expression)
         assertEquals("e199", entries.last().expression)
+    }
+
+    @Test
+    fun readTextAcceptsUpToByteLimit() {
+        val json = "{\"version\":1,\"entries\":[]} \u00A0\u03C0"
+        val bytes = json.toByteArray(Charsets.UTF_8)
+        val exactly = ByteArrayInputStream(bytes)
+        assertEquals(json, HistoryBackup.readText(exactly, maxBytes = bytes.size))
+        val roomy = ByteArrayInputStream(bytes)
+        assertEquals(json, HistoryBackup.readText(roomy, maxBytes = HistoryBackup.MAX_BYTES))
+    }
+
+    @Test
+    fun readTextRejectsOversizedInput() {
+        val bytes = ByteArray(HistoryBackup.MAX_BYTES + 1) { 'a'.code.toByte() }
+        val over = ByteArrayInputStream(bytes)
+        assertNull(HistoryBackup.readText(over))
+
+        // Streams larger than one read buffer (8 KiB) still stop at the limit.
+        val smallLimit = 20_000
+        val large = ByteArrayInputStream(ByteArray(smallLimit + 1) { 'b'.code.toByte() })
+        assertNull(HistoryBackup.readText(large, maxBytes = smallLimit))
+        val within = ByteArrayInputStream(ByteArray(smallLimit) { 'c'.code.toByte() })
+        assertEquals(smallLimit, HistoryBackup.readText(within, maxBytes = smallLimit)?.length)
     }
 
     @Test
