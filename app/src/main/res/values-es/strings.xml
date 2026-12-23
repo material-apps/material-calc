@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">Atrás</string>
+    <string name="screen_calculator">Calculadora</string>
+    <string name="screen_history">Historial</string>
+    <string name="screen_settings">Ajustes</string>
+    <string name="screen_about">Acerca de</string>
+    <string name="screen_licenses">Licencias</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">Expresión no válida</string>
+    <string name="error_division_by_zero">No se puede dividir entre cero</string>
+    <string name="error_domain">Error de dominio</string>
+    <string name="error_overflow">Número demasiado grande</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">Retroceso</string>
+    <string name="key_clear_desc">Borrar</string>
+    <string name="key_divide_desc">Dividir</string>
+    <string name="key_multiply_desc">Multiplicar</string>
+    <string name="key_minus_desc">Menos</string>
+    <string name="key_plus_desc">Más</string>
+    <string name="key_percent_desc">Porcentaje</string>
+    <string name="key_equals_desc">Igual</string>
+    <string name="key_decimal_desc">Punto decimal</string>
+    <string name="key_left_paren_desc">Abrir paréntesis</string>
+    <string name="key_right_paren_desc">Cerrar paréntesis</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">Funciones inversas</string>
+    <string name="key_sin_desc">Seno</string>
+    <string name="key_cos_desc">Coseno</string>
+    <string name="key_tan_desc">Tangente</string>
+    <string name="key_asin_desc">Arcoseno</string>
+    <string name="key_acos_desc">Arcocoseno</string>
+    <string name="key_atan_desc">Arcotangente</string>
+    <string name="key_ln_desc">Logaritmo natural</string>
+    <string name="key_log_desc">Logaritmo en base 10</string>
+    <string name="key_sqrt_desc">Raíz cuadrada</string>
+    <string name="key_cbrt_desc">Raíz cúbica</string>
+    <string name="key_square_desc">Cuadrado</string>
+    <string name="key_power_desc">Potencia</string>
+    <string name="key_reciprocal_desc">Recíproco</string>
+    <string name="key_factorial_desc">Factorial</string>
+    <string name="key_pi_desc">Pi</string>
+    <string name="key_e_desc">Número de Euler</string>
+    <string name="key_ans_desc">Respuesta</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">Historial</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_scientific">Teclado científico</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">Aún no hay cálculos</string>
+    <string name="history_empty_hint">Aquí aparecerán los resultados que calcules.</string>
+    <string name="history_delete_desc">Eliminar entrada</string>
+    <string name="history_clear">Borrar historial</string>
+    <string name="history_clear_title">¿Borrar el historial?</string>
+    <string name="history_clear_message">Se eliminarán todos los cálculos guardados.</string>
+    <string name="history_clear_confirm">Borrar</string>
+    <string name="history_item_desc">%1$s es igual a %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">Unidad de ángulo</string>
+    <string name="result_copy_desc">Copiar resultado</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">Memoria guardada</string>
+    <string name="result_copied">Resultado copiado</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">Apariencia</string>
+    <string name="setting_dynamic_color">Color dinámico</string>
+    <string name="setting_dynamic_color_desc">Usa los colores del fondo de pantalla.</string>
+    <string name="setting_dynamic_color_unavailable">Requiere Android 12 o posterior</string>
+    <string name="setting_theme_color">Color del tema</string>
+    <string name="setting_theme_color_desc">Se usa cuando el color dinámico está desactivado.</string>
+    <string name="setting_theme_color_disabled">Desactiva el color dinámico para elegir un color.</string>
+    <string name="setting_dark_mode">Tema oscuro</string>
+    <string name="dark_system">Predeterminado del sistema</string>
+    <string name="dark_light">Claro</string>
+    <string name="dark_dark">Oscuro</string>
+    <string name="theme_custom">Personalizado</string>
+    <string name="theme_preset_lime">Lima</string>
+    <string name="theme_preset_yellow">Amarillo</string>
+    <string name="theme_preset_amber">Ámbar</string>
+    <string name="theme_preset_orange">Naranja</string>
+    <string name="theme_preset_cyan">Cian</string>
+    <string name="theme_preset_green">Verde</string>
+    <string name="theme_preset_blue">Azul</string>
+    <string name="theme_preset_teal">Turquesa</string>
+    <string name="theme_preset_red">Rojo</string>
+    <string name="theme_preset_pink">Rosa</string>
+    <string name="theme_preset_purple">Morado</string>
+    <string name="theme_preset_sepia">Sepia</string>
+    <string name="theme_preset_olive">Oliva</string>
+    <string name="theme_preset_ocean">Océano</string>
+    <string name="theme_preset_rose">Rosado</string>
+    <string name="theme_preset_lavender">Lavanda</string>
+    <string name="theme_preset_paper">Papel</string>
+    <string name="theme_preset_moss">Musgo</string>
+    <string name="theme_preset_slate">Pizarra</string>
+    <string name="theme_preset_wisteria">Glicinia</string>
+    <string name="theme_preset_sand">Arena</string>
+    <string name="theme_preset_monochrome">Monocromo</string>
+
+    <string name="settings_section_calculator">Calculadora</string>
+    <string name="setting_scientific_default">Teclado científico por defecto</string>
+    <string name="setting_angle_unit">Unidad de ángulo</string>
+    <string name="setting_decimal_separator">Separador decimal</string>
+    <string name="decimal_auto">Automático</string>
+    <string name="decimal_point">Punto (.)</string>
+    <string name="decimal_comma">Coma (,)</string>
+    <string name="setting_grouping">Agrupación</string>
+    <string name="setting_haptics">Vibración</string>
+
+    <string name="settings_section_language">Idioma</string>
+    <string name="setting_language">Idioma de la app</string>
+    <string name="language_system">Predeterminado del sistema</string>
+
+    <string name="settings_section_data">Datos</string>
+    <string name="setting_export_history">Exportar historial</string>
+    <string name="setting_import_history">Importar historial</string>
+    <string name="setting_clear_ans">Borrar ANS</string>
+    <string name="export_done">Historial exportado.</string>
+    <string name="export_failed">No se pudo exportar el historial.</string>
+    <string name="import_done">Historial importado.</string>
+    <string name="import_failed">No se pudo leer ese archivo.</string>
+    <string name="import_invalid">Ese archivo no es una copia de seguridad válida del historial.</string>
+    <string name="import_unsupported">Esa versión de la copia de seguridad no es compatible.</string>
+    <string name="import_confirm_title">¿Reemplazar el historial?</string>
+    <plurals name="import_confirm_message">
+        <item quantity="one">Esta copia de seguridad contiene %1$d entrada.\nAl importar se reemplazarán todos los cálculos guardados.</item>
+        <item quantity="many">Esta copia de seguridad contiene %1$d de entradas.\nAl importar se reemplazarán todos los cálculos guardados.</item>
+        <item quantity="other">Esta copia de seguridad contiene %1$d entradas.\nAl importar se reemplazarán todos los cálculos guardados.</item>
+    </plurals>
+    <string name="import_confirm_action">Importar</string>
+    <string name="ans_cleared">ANS borrado</string>
+
+    <string name="settings_section_about">Acerca de</string>
+    <string name="setting_about">Acerca de Material Calc</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_tagline">Una calculadora con Material 3 Expressive. Sin conexión, privada y de código abierto.</string>
+    <string name="about_privacy_section">Privacidad</string>
+    <string name="about_privacy">Política de privacidad</string>
+    <string name="about_privacy_desc">Cómo trata Material Calc tus datos</string>
+    <string name="privacy_title">Política de privacidad</string>
+    <string name="privacy_body">Material Calc funciona totalmente sin conexión. No solicita el permiso de internet, no tiene acceso a la red y no contiene análisis, anuncios, rastreadores ni cuentas.\n\nTus cálculos, el historial, la memoria, ANS, la unidad de ángulo y los ajustes se quedan en este dispositivo, en el almacenamiento privado de la app. Nada se sube ni se comparte.\n\nLa exportación e importación del historial solo se realizan cuando eliges un archivo mediante el selector de archivos del sistema.</string>
+    <string name="about_source">Código fuente</string>
+    <string name="about_source_desc">Ver Material Calc en GitHub</string>
+    <string name="about_licenses">Licencias</string>
+    <string name="about_licenses_desc">Licencias de código abierto y avisos de terceros</string>
+    <string name="about_support">Soporte</string>
+    <string name="about_support_issue">Informar de un problema</string>
+    <string name="about_support_issue_desc">Abrir un issue en GitHub</string>
+    <string name="about_more_apps">Más Material Apps</string>
+    <string name="about_more_apps_desc">Descubre más apps de código abierto con diseño Material.</string>
+    <string name="about_contact">Contacto</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">Correo electrónico</string>
+    <string name="about_app_license">Licencia de la app</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">No se encontraron archivos de licencia.</string>
+    <string name="license_view">Ver licencia</string>
+    <string name="license_unavailable">Texto de licencia no disponible.</string>
+</resources>

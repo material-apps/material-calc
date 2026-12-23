@@ -188,7 +188,10 @@
     <string name="import_invalid">That file is not a valid history backup.</string>
     <string name="import_unsupported">That backup version is not supported.</string>
     <string name="import_confirm_title">Replace history?</string>
-    <string name="import_confirm_message">This backup contains %1$d entries.\nImporting replaces all saved calculations.</string>
+    <plurals name="import_confirm_message">
+        <item quantity="one">This backup contains %1$d entry.\nImporting replaces all saved calculations.</item>
+        <item quantity="other">This backup contains %1$d entries.\nImporting replaces all saved calculations.</item>
+    </plurals>
     <string name="import_confirm_action">Import</string>
     <string name="ans_cleared">ANS cleared</string>
 
