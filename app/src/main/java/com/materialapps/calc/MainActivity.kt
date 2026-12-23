@@ -183,7 +183,10 @@ private fun CalcApp(
                         onBack = goBack,
                     )
                 }
-                Route.About -> AboutScreen(onBack = goBack)
+                Route.About -> AboutScreen(
+                    onBack = goBack,
+                    onOpenLicenses = { nav = nav.open(Route.Licenses) },
+                )
                 Route.Licenses -> LicensesScreen(onBack = goBack)
             }
         }
