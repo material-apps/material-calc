@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">戻る</string>
+    <string name="screen_calculator">電卓</string>
+    <string name="screen_history">履歴</string>
+    <string name="screen_settings">設定</string>
+    <string name="screen_about">このアプリについて</string>
+    <string name="screen_licenses">ライセンス</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">無効な式です</string>
+    <string name="error_division_by_zero">0 で割ることはできません</string>
+    <string name="error_domain">定義域エラー</string>
+    <string name="error_overflow">数値が大きすぎます</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">バックスペース</string>
+    <string name="key_clear_desc">クリア</string>
+    <string name="key_divide_desc">除算</string>
+    <string name="key_multiply_desc">乗算</string>
+    <string name="key_minus_desc">減算</string>
+    <string name="key_plus_desc">加算</string>
+    <string name="key_percent_desc">パーセント</string>
+    <string name="key_equals_desc">イコール</string>
+    <string name="key_decimal_desc">小数点</string>
+    <string name="key_left_paren_desc">開き括弧</string>
+    <string name="key_right_paren_desc">閉じ括弧</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">逆関数</string>
+    <string name="key_sin_desc">正弦</string>
+    <string name="key_cos_desc">余弦</string>
+    <string name="key_tan_desc">正接</string>
+    <string name="key_asin_desc">逆正弦</string>
+    <string name="key_acos_desc">逆余弦</string>
+    <string name="key_atan_desc">逆正接</string>
+    <string name="key_ln_desc">自然対数</string>
+    <string name="key_log_desc">常用対数</string>
+    <string name="key_sqrt_desc">平方根</string>
+    <string name="key_cbrt_desc">立方根</string>
+    <string name="key_square_desc">2 乗</string>
+    <string name="key_power_desc">累乗</string>
+    <string name="key_reciprocal_desc">逆数</string>
+    <string name="key_factorial_desc">階乗</string>
+    <string name="key_pi_desc">円周率</string>
+    <string name="key_e_desc">ネイピア数</string>
+    <string name="key_ans_desc">答え</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">履歴</string>
+    <string name="action_settings">設定</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_scientific">関数電卓キーパッド</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">計算履歴はまだありません</string>
+    <string name="history_empty_hint">計算した結果がここに表示されます。</string>
+    <string name="history_delete_desc">項目を削除</string>
+    <string name="history_clear">履歴を消去</string>
+    <string name="history_clear_title">履歴を消去しますか？</string>
+    <string name="history_clear_message">保存されているすべての計算が削除されます。</string>
+    <string name="history_clear_confirm">消去</string>
+    <string name="history_item_desc">%1$s は %2$s です</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">角度単位</string>
+    <string name="result_copy_desc">結果をコピー</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">メモリに保存済み</string>
+    <string name="result_copied">結果をコピーしました</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">外観</string>
+    <string name="setting_dynamic_color">ダイナミック カラー</string>
+    <string name="setting_dynamic_color_desc">壁紙の色を使用します。</string>
+    <string name="setting_dynamic_color_unavailable">Android 12 以降が必要です</string>
+    <string name="setting_theme_color">テーマ カラー</string>
+    <string name="setting_theme_color_desc">ダイナミック カラーがオフのときに使用されます。</string>
+    <string name="setting_theme_color_disabled">色を選ぶにはダイナミック カラーをオフにしてください。</string>
+    <string name="setting_dark_mode">ダーク テーマ</string>
+    <string name="dark_system">システムのデフォルト</string>
+    <string name="dark_light">ライト</string>
+    <string name="dark_dark">ダーク</string>
+    <string name="theme_custom">カスタム</string>
+    <string name="theme_preset_lime">ライム</string>
+    <string name="theme_preset_yellow">イエロー</string>
+    <string name="theme_preset_amber">アンバー</string>
+    <string name="theme_preset_orange">オレンジ</string>
+    <string name="theme_preset_cyan">シアン</string>
+    <string name="theme_preset_green">グリーン</string>
+    <string name="theme_preset_blue">ブルー</string>
+    <string name="theme_preset_teal">ティール</string>
+    <string name="theme_preset_red">レッド</string>
+    <string name="theme_preset_pink">ピンク</string>
+    <string name="theme_preset_purple">パープル</string>
+    <string name="theme_preset_sepia">セピア</string>
+    <string name="theme_preset_olive">オリーブ</string>
+    <string name="theme_preset_ocean">オーシャン</string>
+    <string name="theme_preset_rose">ローズ</string>
+    <string name="theme_preset_lavender">ラベンダー</string>
+    <string name="theme_preset_paper">ペーパー</string>
+    <string name="theme_preset_moss">モス</string>
+    <string name="theme_preset_slate">スレート</string>
+    <string name="theme_preset_wisteria">藤</string>
+    <string name="theme_preset_sand">サンド</string>
+    <string name="theme_preset_monochrome">モノクロ</string>
+
+    <string name="settings_section_calculator">電卓</string>
+    <string name="setting_scientific_default">関数電卓キーパッドをデフォルトで表示</string>
+    <string name="setting_angle_unit">角度単位</string>
+    <string name="setting_decimal_separator">小数点記号</string>
+    <string name="decimal_auto">自動</string>
+    <string name="decimal_point">ピリオド (.)</string>
+    <string name="decimal_comma">カンマ (,)</string>
+    <string name="setting_grouping">桁区切り</string>
+    <string name="setting_haptics">触覚フィードバック</string>
+
+    <string name="settings_section_language">言語</string>
+    <string name="setting_language">アプリの言語</string>
+    <string name="language_system">システムのデフォルト</string>
+
+    <string name="settings_section_data">データ</string>
+    <string name="setting_export_history">履歴をエクスポート</string>
+    <string name="setting_import_history">履歴をインポート</string>
+    <string name="setting_clear_ans">ANS をクリア</string>
+    <string name="export_done">履歴をエクスポートしました。</string>
+    <string name="export_failed">履歴をエクスポートできませんでした。</string>
+    <string name="import_done">履歴をインポートしました。</string>
+    <string name="import_failed">ファイルを読み込めませんでした。</string>
+    <string name="import_invalid">このファイルは有効な履歴バックアップではありません。</string>
+    <string name="import_unsupported">このバックアップ バージョンはサポートされていません。</string>
+    <string name="import_confirm_title">履歴を置き換えますか？</string>
+    <plurals name="import_confirm_message">
+        <item quantity="other">このバックアップには %1$d 件のエントリが含まれています。\nインポートすると、保存されているすべての計算が置き換えられます。</item>
+    </plurals>
+    <string name="import_confirm_action">インポート</string>
+    <string name="ans_cleared">ANS をクリアしました</string>
+
+    <string name="settings_section_about">このアプリについて</string>
+    <string name="setting_about">Material Calc について</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">バージョン %1$s</string>
+    <string name="about_tagline">Material 3 Expressive 電卓。オフライン、プライベート、オープンソース。</string>
+    <string name="about_privacy_section">プライバシー</string>
+    <string name="about_privacy">プライバシー ポリシー</string>
+    <string name="about_privacy_desc">Material Calc によるデータの取り扱い</string>
+    <string name="privacy_title">プライバシー ポリシー</string>
+    <string name="privacy_body">Material Calc は完全にオフラインで動作します。インターネット権限を要求せず、ネットワーク アクセスもなく、分析、広告、トラッカー、アカウントは含まれていません。\n\n計算、履歴、メモリ、ANS、角度単位、設定はすべてこのデバイスのアプリ専用ストレージに保存されます。アップロードや共有は一切行われません。\n\n履歴のエクスポートとインポートは、システムのファイル選択画面でファイルを選んだときのみ行われます。</string>
+    <string name="about_source">ソースコード</string>
+    <string name="about_source_desc">GitHub で Material Calc を見る</string>
+    <string name="about_licenses">ライセンス</string>
+    <string name="about_licenses_desc">オープンソース ライセンスとサードパーティの通知</string>
+    <string name="about_support">サポート</string>
+    <string name="about_support_issue">問題を報告</string>
+    <string name="about_support_issue_desc">GitHub で Issue を作成</string>
+    <string name="about_more_apps">その他の Material Apps</string>
+    <string name="about_more_apps_desc">Material デザインのオープンソース アプリをもっと見る。</string>
+    <string name="about_contact">お問い合わせ</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">メール</string>
+    <string name="about_app_license">アプリのライセンス</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">ライセンス ファイルが見つかりません。</string>
+    <string name="license_view">ライセンスを表示</string>
+    <string name="license_unavailable">ライセンス テキストを利用できません。</string>
+</resources>

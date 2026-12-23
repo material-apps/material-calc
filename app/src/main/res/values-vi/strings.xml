@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">Quay lại</string>
+    <string name="screen_calculator">Máy tính</string>
+    <string name="screen_history">Lịch sử</string>
+    <string name="screen_settings">Cài đặt</string>
+    <string name="screen_about">Giới thiệu</string>
+    <string name="screen_licenses">Giấy phép</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">Biểu thức không hợp lệ</string>
+    <string name="error_division_by_zero">Không thể chia cho 0</string>
+    <string name="error_domain">Lỗi miền xác định</string>
+    <string name="error_overflow">Số quá lớn</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">Xóa lùi</string>
+    <string name="key_clear_desc">Xóa</string>
+    <string name="key_divide_desc">Chia</string>
+    <string name="key_multiply_desc">Nhân</string>
+    <string name="key_minus_desc">Trừ</string>
+    <string name="key_plus_desc">Cộng</string>
+    <string name="key_percent_desc">Phần trăm</string>
+    <string name="key_equals_desc">Dấu bằng</string>
+    <string name="key_decimal_desc">Dấu thập phân</string>
+    <string name="key_left_paren_desc">Mở ngoặc</string>
+    <string name="key_right_paren_desc">Đóng ngoặc</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">Hàm nghịch đảo</string>
+    <string name="key_sin_desc">Sin</string>
+    <string name="key_cos_desc">Cos</string>
+    <string name="key_tan_desc">Tan</string>
+    <string name="key_asin_desc">Sin nghịch đảo</string>
+    <string name="key_acos_desc">Cos nghịch đảo</string>
+    <string name="key_atan_desc">Tan nghịch đảo</string>
+    <string name="key_ln_desc">Logarit tự nhiên</string>
+    <string name="key_log_desc">Logarit cơ số 10</string>
+    <string name="key_sqrt_desc">Căn bậc hai</string>
+    <string name="key_cbrt_desc">Căn bậc ba</string>
+    <string name="key_square_desc">Bình phương</string>
+    <string name="key_power_desc">Lũy thừa</string>
+    <string name="key_reciprocal_desc">Nghịch đảo</string>
+    <string name="key_factorial_desc">Giai thừa</string>
+    <string name="key_pi_desc">Pi</string>
+    <string name="key_e_desc">Số Euler</string>
+    <string name="key_ans_desc">Kết quả</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">Lịch sử</string>
+    <string name="action_settings">Cài đặt</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_scientific">Bàn phím khoa học</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">Chưa có phép tính nào</string>
+    <string name="history_empty_hint">Kết quả bạn tính sẽ xuất hiện ở đây.</string>
+    <string name="history_delete_desc">Xóa mục</string>
+    <string name="history_clear">Xóa lịch sử</string>
+    <string name="history_clear_title">Xóa lịch sử?</string>
+    <string name="history_clear_message">Thao tác này sẽ xóa tất cả phép tính đã lưu.</string>
+    <string name="history_clear_confirm">Xóa</string>
+    <string name="history_item_desc">%1$s bằng %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">Đơn vị góc</string>
+    <string name="result_copy_desc">Sao chép kết quả</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">Đã lưu bộ nhớ</string>
+    <string name="result_copied">Đã sao chép kết quả</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">Giao diện</string>
+    <string name="setting_dynamic_color">Màu động</string>
+    <string name="setting_dynamic_color_desc">Dùng màu từ hình nền của bạn.</string>
+    <string name="setting_dynamic_color_unavailable">Yêu cầu Android 12 trở lên</string>
+    <string name="setting_theme_color">Màu chủ đề</string>
+    <string name="setting_theme_color_desc">Được dùng khi tắt màu động.</string>
+    <string name="setting_theme_color_disabled">Tắt màu động để chọn màu.</string>
+    <string name="setting_dark_mode">Giao diện tối</string>
+    <string name="dark_system">Mặc định hệ thống</string>
+    <string name="dark_light">Sáng</string>
+    <string name="dark_dark">Tối</string>
+    <string name="theme_custom">Tùy chỉnh</string>
+    <string name="theme_preset_lime">Xanh chanh</string>
+    <string name="theme_preset_yellow">Vàng</string>
+    <string name="theme_preset_amber">Hổ phách</string>
+    <string name="theme_preset_orange">Cam</string>
+    <string name="theme_preset_cyan">Xanh lơ</string>
+    <string name="theme_preset_green">Xanh lá</string>
+    <string name="theme_preset_blue">Xanh dương</string>
+    <string name="theme_preset_teal">Xanh mòng két</string>
+    <string name="theme_preset_red">Đỏ</string>
+    <string name="theme_preset_pink">Hồng</string>
+    <string name="theme_preset_purple">Tím</string>
+    <string name="theme_preset_sepia">Nâu đỏ</string>
+    <string name="theme_preset_olive">Ô liu</string>
+    <string name="theme_preset_ocean">Đại dương</string>
+    <string name="theme_preset_rose">Hoa hồng</string>
+    <string name="theme_preset_lavender">Oải hương</string>
+    <string name="theme_preset_paper">Giấy</string>
+    <string name="theme_preset_moss">Rêu</string>
+    <string name="theme_preset_slate">Đá phiến</string>
+    <string name="theme_preset_wisteria">Tử đằng</string>
+    <string name="theme_preset_sand">Cát</string>
+    <string name="theme_preset_monochrome">Đơn sắc</string>
+
+    <string name="settings_section_calculator">Máy tính</string>
+    <string name="setting_scientific_default">Mặc định dùng bàn phím khoa học</string>
+    <string name="setting_angle_unit">Đơn vị góc</string>
+    <string name="setting_decimal_separator">Dấu thập phân</string>
+    <string name="decimal_auto">Tự động</string>
+    <string name="decimal_point">Dấu chấm (.)</string>
+    <string name="decimal_comma">Dấu phẩy (,)</string>
+    <string name="setting_grouping">Nhóm chữ số</string>
+    <string name="setting_haptics">Phản hồi rung</string>
+
+    <string name="settings_section_language">Ngôn ngữ</string>
+    <string name="setting_language">Ngôn ngữ ứng dụng</string>
+    <string name="language_system">Mặc định hệ thống</string>
+
+    <string name="settings_section_data">Dữ liệu</string>
+    <string name="setting_export_history">Xuất lịch sử</string>
+    <string name="setting_import_history">Nhập lịch sử</string>
+    <string name="setting_clear_ans">Xóa ANS</string>
+    <string name="export_done">Đã xuất lịch sử.</string>
+    <string name="export_failed">Không thể xuất lịch sử.</string>
+    <string name="import_done">Đã nhập lịch sử.</string>
+    <string name="import_failed">Không thể đọc tệp đó.</string>
+    <string name="import_invalid">Tệp đó không phải bản sao lưu lịch sử hợp lệ.</string>
+    <string name="import_unsupported">Phiên bản sao lưu đó không được hỗ trợ.</string>
+    <string name="import_confirm_title">Thay thế lịch sử?</string>
+    <plurals name="import_confirm_message">
+        <item quantity="other">Bản sao lưu này chứa %1$d mục.\nNhập vào sẽ thay thế tất cả phép tính đã lưu.</item>
+    </plurals>
+    <string name="import_confirm_action">Nhập</string>
+    <string name="ans_cleared">Đã xóa ANS</string>
+
+    <string name="settings_section_about">Giới thiệu</string>
+    <string name="setting_about">Giới thiệu Material Calc</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">Phiên bản %1$s</string>
+    <string name="about_tagline">Máy tính Material 3 Expressive. Ngoại tuyến, riêng tư và mã nguồn mở.</string>
+    <string name="about_privacy_section">Quyền riêng tư</string>
+    <string name="about_privacy">Chính sách quyền riêng tư</string>
+    <string name="about_privacy_desc">Cách Material Calc xử lý dữ liệu của bạn</string>
+    <string name="privacy_title">Chính sách quyền riêng tư</string>
+    <string name="privacy_body">Material Calc hoạt động hoàn toàn ngoại tuyến. Ứng dụng không yêu cầu quyền internet, không có quyền truy cập mạng và không chứa phân tích, quảng cáo, trình theo dõi hay tài khoản.\n\nCác phép tính, lịch sử, bộ nhớ, ANS, đơn vị góc và cài đặt của bạn được lưu trên thiết bị này trong bộ nhớ riêng của ứng dụng. Không có gì được tải lên hoặc chia sẻ.\n\nXuất và nhập lịch sử chỉ diễn ra khi bạn chọn tệp thông qua trình chọn tệp của hệ thống.</string>
+    <string name="about_source">Mã nguồn</string>
+    <string name="about_source_desc">Xem Material Calc trên GitHub</string>
+    <string name="about_licenses">Giấy phép</string>
+    <string name="about_licenses_desc">Giấy phép mã nguồn mở và thông báo bên thứ ba</string>
+    <string name="about_support">Hỗ trợ</string>
+    <string name="about_support_issue">Báo cáo sự cố</string>
+    <string name="about_support_issue_desc">Mở issue trên GitHub</string>
+    <string name="about_more_apps">Thêm ứng dụng Material</string>
+    <string name="about_more_apps_desc">Xem thêm các ứng dụng mã nguồn mở theo phong cách Material.</string>
+    <string name="about_contact">Liên hệ</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">Email</string>
+    <string name="about_app_license">Giấy phép ứng dụng</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">Không tìm thấy tệp giấy phép nào.</string>
+    <string name="license_view">Xem giấy phép</string>
+    <string name="license_unavailable">Không có nội dung giấy phép.</string>
+</resources>

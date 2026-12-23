@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">返回</string>
+    <string name="screen_calculator">計算機</string>
+    <string name="screen_history">記錄</string>
+    <string name="screen_settings">設定</string>
+    <string name="screen_about">關於</string>
+    <string name="screen_licenses">授權</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">運算式無效</string>
+    <string name="error_division_by_zero">無法除以零</string>
+    <string name="error_domain">定義域錯誤</string>
+    <string name="error_overflow">數值過大</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">退格</string>
+    <string name="key_clear_desc">清除</string>
+    <string name="key_divide_desc">除</string>
+    <string name="key_multiply_desc">乘</string>
+    <string name="key_minus_desc">減</string>
+    <string name="key_plus_desc">加</string>
+    <string name="key_percent_desc">百分比</string>
+    <string name="key_equals_desc">等於</string>
+    <string name="key_decimal_desc">小數點</string>
+    <string name="key_left_paren_desc">左括號</string>
+    <string name="key_right_paren_desc">右括號</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">反函數</string>
+    <string name="key_sin_desc">正弦</string>
+    <string name="key_cos_desc">餘弦</string>
+    <string name="key_tan_desc">正切</string>
+    <string name="key_asin_desc">反正弦</string>
+    <string name="key_acos_desc">反餘弦</string>
+    <string name="key_atan_desc">反正切</string>
+    <string name="key_ln_desc">自然對數</string>
+    <string name="key_log_desc">常用對數</string>
+    <string name="key_sqrt_desc">平方根</string>
+    <string name="key_cbrt_desc">立方根</string>
+    <string name="key_square_desc">平方</string>
+    <string name="key_power_desc">次方</string>
+    <string name="key_reciprocal_desc">倒數</string>
+    <string name="key_factorial_desc">階乘</string>
+    <string name="key_pi_desc">圓周率</string>
+    <string name="key_e_desc">歐拉數</string>
+    <string name="key_ans_desc">答案</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">記錄</string>
+    <string name="action_settings">設定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">關閉</string>
+    <string name="action_scientific">科學鍵盤</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">尚無計算記錄</string>
+    <string name="history_empty_hint">你計算的結果會顯示在這裡。</string>
+    <string name="history_delete_desc">刪除項目</string>
+    <string name="history_clear">清除記錄</string>
+    <string name="history_clear_title">清除記錄？</string>
+    <string name="history_clear_message">這將移除所有儲存的計算。</string>
+    <string name="history_clear_confirm">清除</string>
+    <string name="history_item_desc">%1$s 等於 %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">角度單位</string>
+    <string name="result_copy_desc">複製結果</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">已儲存至記憶體</string>
+    <string name="result_copied">已複製結果</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">外觀</string>
+    <string name="setting_dynamic_color">動態配色</string>
+    <string name="setting_dynamic_color_desc">使用桌布中的色彩。</string>
+    <string name="setting_dynamic_color_unavailable">需要 Android 12 或更新版本</string>
+    <string name="setting_theme_color">主題色彩</string>
+    <string name="setting_theme_color_desc">關閉動態配色時使用。</string>
+    <string name="setting_theme_color_disabled">關閉動態配色以選擇色彩。</string>
+    <string name="setting_dark_mode">深色主題</string>
+    <string name="dark_system">系統預設</string>
+    <string name="dark_light">淺色</string>
+    <string name="dark_dark">深色</string>
+    <string name="theme_custom">自訂</string>
+    <string name="theme_preset_lime">萊姆</string>
+    <string name="theme_preset_yellow">黃色</string>
+    <string name="theme_preset_amber">琥珀</string>
+    <string name="theme_preset_orange">橘色</string>
+    <string name="theme_preset_cyan">青色</string>
+    <string name="theme_preset_green">綠色</string>
+    <string name="theme_preset_blue">藍色</string>
+    <string name="theme_preset_teal">藍綠</string>
+    <string name="theme_preset_red">紅色</string>
+    <string name="theme_preset_pink">粉紅</string>
+    <string name="theme_preset_purple">紫色</string>
+    <string name="theme_preset_sepia">深褐</string>
+    <string name="theme_preset_olive">橄欖</string>
+    <string name="theme_preset_ocean">海洋</string>
+    <string name="theme_preset_rose">玫瑰</string>
+    <string name="theme_preset_lavender">薰衣草</string>
+    <string name="theme_preset_paper">紙張</string>
+    <string name="theme_preset_moss">苔蘚</string>
+    <string name="theme_preset_slate">石板</string>
+    <string name="theme_preset_wisteria">紫藤</string>
+    <string name="theme_preset_sand">沙色</string>
+    <string name="theme_preset_monochrome">單色</string>
+
+    <string name="settings_section_calculator">計算機</string>
+    <string name="setting_scientific_default">預設顯示科學鍵盤</string>
+    <string name="setting_angle_unit">角度單位</string>
+    <string name="setting_decimal_separator">小數分隔符號</string>
+    <string name="decimal_auto">自動</string>
+    <string name="decimal_point">句點 (.)</string>
+    <string name="decimal_comma">逗號 (,)</string>
+    <string name="setting_grouping">千位分隔</string>
+    <string name="setting_haptics">觸覺回饋</string>
+
+    <string name="settings_section_language">語言</string>
+    <string name="setting_language">應用程式語言</string>
+    <string name="language_system">系統預設</string>
+
+    <string name="settings_section_data">資料</string>
+    <string name="setting_export_history">匯出記錄</string>
+    <string name="setting_import_history">匯入記錄</string>
+    <string name="setting_clear_ans">清除 ANS</string>
+    <string name="export_done">已匯出記錄。</string>
+    <string name="export_failed">無法匯出記錄。</string>
+    <string name="import_done">已匯入記錄。</string>
+    <string name="import_failed">無法讀取該檔案。</string>
+    <string name="import_invalid">該檔案不是有效的記錄備份。</string>
+    <string name="import_unsupported">不支援該備份版本。</string>
+    <string name="import_confirm_title">取代記錄？</string>
+    <plurals name="import_confirm_message">
+        <item quantity="other">此備份包含 %1$d 個項目。\n匯入後將取代所有儲存的計算。</item>
+    </plurals>
+    <string name="import_confirm_action">匯入</string>
+    <string name="ans_cleared">已清除 ANS</string>
+
+    <string name="settings_section_about">關於</string>
+    <string name="setting_about">關於 Material Calc</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_tagline">Material 3 Expressive 計算機。離線、私密且開放原始碼。</string>
+    <string name="about_privacy_section">隱私權</string>
+    <string name="about_privacy">隱私權政策</string>
+    <string name="about_privacy_desc">Material Calc 如何處理你的資料</string>
+    <string name="privacy_title">隱私權政策</string>
+    <string name="privacy_body">Material Calc 完全離線運作。它不會要求網際網路權限，沒有網路存取，也不包含分析、廣告、追蹤器或帳戶。\n\n你的計算、記錄、記憶體、ANS、角度單位與設定都保留在此裝置上的應用程式私有儲存空間中。不會上傳或分享任何內容。\n\n記錄的匯出與匯入僅在你透過系統檔案選擇器選擇檔案時進行。</string>
+    <string name="about_source">原始碼</string>
+    <string name="about_source_desc">在 GitHub 上檢視 Material Calc</string>
+    <string name="about_licenses">授權</string>
+    <string name="about_licenses_desc">開放原始碼授權與第三方聲明</string>
+    <string name="about_support">支援</string>
+    <string name="about_support_issue">回報問題</string>
+    <string name="about_support_issue_desc">在 GitHub 上開啟 Issue</string>
+    <string name="about_more_apps">更多 Material Apps</string>
+    <string name="about_more_apps_desc">查看其他 Material 風格的開放原始碼應用程式。</string>
+    <string name="about_contact">聯絡</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">電子郵件</string>
+    <string name="about_app_license">應用程式授權</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">找不到授權檔案。</string>
+    <string name="license_view">檢視授權</string>
+    <string name="license_unavailable">無法提供授權文字。</string>
+</resources>

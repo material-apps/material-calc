@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">Kembali</string>
+    <string name="screen_calculator">Kalkulator</string>
+    <string name="screen_history">Riwayat</string>
+    <string name="screen_settings">Setelan</string>
+    <string name="screen_about">Tentang</string>
+    <string name="screen_licenses">Lisensi</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">Ekspresi tidak valid</string>
+    <string name="error_division_by_zero">Tidak dapat dibagi nol</string>
+    <string name="error_domain">Kesalahan domain</string>
+    <string name="error_overflow">Angka terlalu besar</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">Hapus mundur</string>
+    <string name="key_clear_desc">Hapus</string>
+    <string name="key_divide_desc">Bagi</string>
+    <string name="key_multiply_desc">Kali</string>
+    <string name="key_minus_desc">Kurang</string>
+    <string name="key_plus_desc">Tambah</string>
+    <string name="key_percent_desc">Persen</string>
+    <string name="key_equals_desc">Sama dengan</string>
+    <string name="key_decimal_desc">Titik desimal</string>
+    <string name="key_left_paren_desc">Buka kurung</string>
+    <string name="key_right_paren_desc">Tutup kurung</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">Fungsi invers</string>
+    <string name="key_sin_desc">Sinus</string>
+    <string name="key_cos_desc">Kosinus</string>
+    <string name="key_tan_desc">Tangen</string>
+    <string name="key_asin_desc">Sinus invers</string>
+    <string name="key_acos_desc">Kosinus invers</string>
+    <string name="key_atan_desc">Tangen invers</string>
+    <string name="key_ln_desc">Logaritma natural</string>
+    <string name="key_log_desc">Logaritma basis 10</string>
+    <string name="key_sqrt_desc">Akar kuadrat</string>
+    <string name="key_cbrt_desc">Akar kubik</string>
+    <string name="key_square_desc">Kuadrat</string>
+    <string name="key_power_desc">Pangkat</string>
+    <string name="key_reciprocal_desc">Kebalikan</string>
+    <string name="key_factorial_desc">Faktorial</string>
+    <string name="key_pi_desc">Pi</string>
+    <string name="key_e_desc">Bilangan Euler</string>
+    <string name="key_ans_desc">Jawaban</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">Riwayat</string>
+    <string name="action_settings">Setelan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_scientific">Papan tombol ilmiah</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">Belum ada perhitungan</string>
+    <string name="history_empty_hint">Hasil yang Anda hitung akan muncul di sini.</string>
+    <string name="history_delete_desc">Hapus entri</string>
+    <string name="history_clear">Hapus riwayat</string>
+    <string name="history_clear_title">Hapus riwayat?</string>
+    <string name="history_clear_message">Tindakan ini menghapus semua perhitungan yang tersimpan.</string>
+    <string name="history_clear_confirm">Hapus</string>
+    <string name="history_item_desc">%1$s sama dengan %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">Satuan sudut</string>
+    <string name="result_copy_desc">Salin hasil</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">Memori tersimpan</string>
+    <string name="result_copied">Hasil disalin</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">Tampilan</string>
+    <string name="setting_dynamic_color">Warna dinamis</string>
+    <string name="setting_dynamic_color_desc">Gunakan warna dari wallpaper Anda.</string>
+    <string name="setting_dynamic_color_unavailable">Memerlukan Android 12 atau yang lebih baru</string>
+    <string name="setting_theme_color">Warna tema</string>
+    <string name="setting_theme_color_desc">Digunakan saat warna dinamis nonaktif.</string>
+    <string name="setting_theme_color_disabled">Nonaktifkan warna dinamis untuk memilih warna.</string>
+    <string name="setting_dark_mode">Tema gelap</string>
+    <string name="dark_system">Default sistem</string>
+    <string name="dark_light">Terang</string>
+    <string name="dark_dark">Gelap</string>
+    <string name="theme_custom">Kustom</string>
+    <string name="theme_preset_lime">Hijau limau</string>
+    <string name="theme_preset_yellow">Kuning</string>
+    <string name="theme_preset_amber">Ambar</string>
+    <string name="theme_preset_orange">Jingga</string>
+    <string name="theme_preset_cyan">Sian</string>
+    <string name="theme_preset_green">Hijau</string>
+    <string name="theme_preset_blue">Biru</string>
+    <string name="theme_preset_teal">Hijau kebiruan</string>
+    <string name="theme_preset_red">Merah</string>
+    <string name="theme_preset_pink">Merah muda</string>
+    <string name="theme_preset_purple">Ungu</string>
+    <string name="theme_preset_sepia">Sepia</string>
+    <string name="theme_preset_olive">Zaitun</string>
+    <string name="theme_preset_ocean">Samudra</string>
+    <string name="theme_preset_rose">Mawar</string>
+    <string name="theme_preset_lavender">Lavender</string>
+    <string name="theme_preset_paper">Kertas</string>
+    <string name="theme_preset_moss">Lumut</string>
+    <string name="theme_preset_slate">Batu tulis</string>
+    <string name="theme_preset_wisteria">Wisteria</string>
+    <string name="theme_preset_sand">Pasir</string>
+    <string name="theme_preset_monochrome">Monokrom</string>
+
+    <string name="settings_section_calculator">Kalkulator</string>
+    <string name="setting_scientific_default">Papan tombol ilmiah secara default</string>
+    <string name="setting_angle_unit">Satuan sudut</string>
+    <string name="setting_decimal_separator">Pemisah desimal</string>
+    <string name="decimal_auto">Otomatis</string>
+    <string name="decimal_point">Titik (.)</string>
+    <string name="decimal_comma">Koma (,)</string>
+    <string name="setting_grouping">Pengelompokan</string>
+    <string name="setting_haptics">Getaran</string>
+
+    <string name="settings_section_language">Bahasa</string>
+    <string name="setting_language">Bahasa aplikasi</string>
+    <string name="language_system">Default sistem</string>
+
+    <string name="settings_section_data">Data</string>
+    <string name="setting_export_history">Ekspor riwayat</string>
+    <string name="setting_import_history">Impor riwayat</string>
+    <string name="setting_clear_ans">Hapus ANS</string>
+    <string name="export_done">Riwayat diekspor.</string>
+    <string name="export_failed">Tidak dapat mengekspor riwayat.</string>
+    <string name="import_done">Riwayat diimpor.</string>
+    <string name="import_failed">Tidak dapat membaca file tersebut.</string>
+    <string name="import_invalid">File tersebut bukan cadangan riwayat yang valid.</string>
+    <string name="import_unsupported">Versi cadangan tersebut tidak didukung.</string>
+    <string name="import_confirm_title">Ganti riwayat?</string>
+    <plurals name="import_confirm_message">
+        <item quantity="other">Cadangan ini berisi %1$d entri.\nMengimpor akan mengganti semua perhitungan yang tersimpan.</item>
+    </plurals>
+    <string name="import_confirm_action">Impor</string>
+    <string name="ans_cleared">ANS dihapus</string>
+
+    <string name="settings_section_about">Tentang</string>
+    <string name="setting_about">Tentang Material Calc</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_tagline">Kalkulator Material 3 Expressive. Offline, privat, dan sumber terbuka.</string>
+    <string name="about_privacy_section">Privasi</string>
+    <string name="about_privacy">Kebijakan privasi</string>
+    <string name="about_privacy_desc">Cara Material Calc menangani data Anda</string>
+    <string name="privacy_title">Kebijakan privasi</string>
+    <string name="privacy_body">Material Calc berfungsi sepenuhnya secara offline. Aplikasi ini tidak meminta izin internet, tidak memiliki akses jaringan, dan tidak berisi analitik, iklan, pelacak, atau akun.\n\nPerhitungan, riwayat, memori, ANS, satuan sudut, dan setelan Anda tetap berada di perangkat ini dalam penyimpanan privat aplikasi. Tidak ada yang diunggah atau dibagikan.\n\nEkspor dan impor riwayat hanya terjadi saat Anda memilih file melalui pemilih file sistem.</string>
+    <string name="about_source">Kode sumber</string>
+    <string name="about_source_desc">Lihat Material Calc di GitHub</string>
+    <string name="about_licenses">Lisensi</string>
+    <string name="about_licenses_desc">Lisensi sumber terbuka dan pemberitahuan pihak ketiga</string>
+    <string name="about_support">Dukungan</string>
+    <string name="about_support_issue">Laporkan masalah</string>
+    <string name="about_support_issue_desc">Buka issue di GitHub</string>
+    <string name="about_more_apps">Aplikasi Material Lainnya</string>
+    <string name="about_more_apps_desc">Lihat lebih banyak aplikasi sumber terbuka bertema Material.</string>
+    <string name="about_contact">Kontak</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">Email</string>
+    <string name="about_app_license">Lisensi aplikasi</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">Tidak ada file lisensi ditemukan.</string>
+    <string name="license_view">Lihat lisensi</string>
+    <string name="license_unavailable">Teks lisensi tidak tersedia.</string>
+</resources>
