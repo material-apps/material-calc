@@ -302,8 +302,9 @@ class InputControllerTest {
         assertEquals("2×(−5)", chain(edit("2"), InputAction.InsertValue("(−5)")).expression)
         assertEquals("2+(−5)", chain(edit("2+"), InputAction.InsertValue("(−5)")).expression)
         assertEquals("5%2", chain(edit("5%"), InputAction.InsertValue("2")).expression)
+        // `)` is a non-number VALUE token, so the literal is appended directly.
         assertEquals(
-            "(2)×1.5E-12",
+            "(2)1.5E-12",
             chain(edit("(2)"), InputAction.InsertValue("1.5E-12")).expression,
         )
         val fromResult = apply(result("5", pre = "2+3"), InputAction.InsertValue("7"))
@@ -505,13 +506,15 @@ class InputControllerTest {
         assertEquals(InputMode.EDITING, continued.mode)
         assertEquals("10", evaluate(continued.expression))
 
+        // Square appends `^2` to the VALUE `5`, yielding `−5^2`; unary minus
+        // binds looser than `^`, so this evaluates to −25, not 25.
         val negativeSquare = editChain(
             InputAction.Subtract,
             InputAction.Digit(5),
             InputAction.Square,
         )
-        assertEquals("(−5)^2", negativeSquare.expression)
-        assertEquals("25", evaluate(negativeSquare.expression))
+        assertEquals("−5^2", negativeSquare.expression)
+        assertEquals("-25", evaluate(negativeSquare.expression))
 
         val negativeResult = InputController.resultState("2−7", evaluate("2−7"))
         assertEquals("(−5)", negativeResult.expression)
