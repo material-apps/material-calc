@@ -110,6 +110,8 @@ One formatter serves preview, result line, history, and reuse. Let the active de
 
 The input model always stores `.` internally; the expression display maps `.` to the active decimal separator.
 
+- Sign characters: display strings (and `format()` output) use U+2212 `−` as the leading minus sign; scientific exponents use ASCII `-` (e.g. display `−1.5E-12`). Canonical strings (`canonical`, `canonicalRaw`, history `v`, memory, ANS) use ASCII `-` and `.` only.
+
 ## 6. Live Preview & `=` Commit
 
 - **Live preview** re-evaluates on every input change with no auto-closing. On success, the preview line shows the formatted value (step §5). On Incomplete, SyntaxError, DomainError, DivisionByZero, or OverflowError the preview line stays blank — errors surface only on `=`.
