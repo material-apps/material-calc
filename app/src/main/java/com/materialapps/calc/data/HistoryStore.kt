@@ -41,7 +41,7 @@ object HistoryCodec {
  */
 object HistoryStore {
 
-    const val MAX_ENTRIES = 200
+    const val MAX_ENTRIES = MAX_HISTORY_ENTRIES
 
     fun add(entries: List<HistoryEntry>, entry: HistoryEntry): List<HistoryEntry> =
         (listOf(entry) + entries).take(MAX_ENTRIES)

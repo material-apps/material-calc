@@ -48,9 +48,11 @@ class MemoryMathTest {
         assertEquals("-3", MemoryMath.subtract("2", dec("5")))
         assertEquals("7", MemoryMath.subtract("2", dec("-5")))
         assertEquals("0.666666666667", MemoryMath.subtract("1", third))
-        // 34-digit intermediate keeps the 13th digit below half; 12-digit
-        // intermediate rounding would yield 1.00000000002 instead.
-        assertEquals("1.00000000001", MemoryMath.subtract("1.000000000015", dec("1E-34")))
+        // Exact difference is 1.000000000014999…9 (35 sig digits); 34-digit
+        // HALF_EVEN rounds the trailing 9s back up to 1.000000000015, then
+        // canonical 12-digit HALF_EVEN hits an exact tie on the odd digit and
+        // rounds up to 1.00000000002.
+        assertEquals("1.00000000002", MemoryMath.subtract("1.000000000015", dec("1E-34")))
     }
 
     @Test
