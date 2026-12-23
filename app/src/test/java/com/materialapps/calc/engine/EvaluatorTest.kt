@@ -21,20 +21,33 @@ class EvaluatorTest {
         return (r as EvalResult.Success).value
     }
 
+    /** BigDecimal accepts ASCII `-` only; normalize canonical U+2212 minus in test data. */
+    private fun dec(s: String): BigDecimal = BigDecimal(s.replace('−', '-'))
+
     private fun assertValue(expected: String, r: EvalResult) {
         val actual = success(r)
         assertTrue(
             "Expected $expected but got $actual",
-            BigDecimal(expected).compareTo(actual) == 0,
+            dec(expected).compareTo(actual) == 0,
         )
     }
 
     private fun assertClose(expected: String, tolerance: String, r: EvalResult) {
         val actual = success(r)
-        val diff = actual.subtract(BigDecimal(expected)).abs()
+        val diff = actual.subtract(dec(expected)).abs()
         assertTrue(
             "Expected $expected ± $tolerance but got $actual",
-            diff <= BigDecimal(tolerance),
+            diff <= dec(tolerance),
+        )
+    }
+
+    private fun assertRelClose(expected: String, relTolerance: String, r: EvalResult) {
+        val exp = dec(expected)
+        val actual = success(r)
+        val diff = actual.subtract(exp).abs()
+        assertTrue(
+            "Expected $expected rel $relTolerance but got $actual",
+            diff <= exp.abs().multiply(dec(relTolerance)),
         )
     }
 
@@ -118,6 +131,23 @@ class EvaluatorTest {
         assertValue("3", eval("∛(27)"))
         assertValue("1e200", eval("√(1e400)"))
         assertTrue(success(eval("√(1e-400)")) > BigDecimal.ZERO)
+        assertRelClose(
+            "9.994998749374609101357260611157897E154",
+            "1e-33",
+            eval("√(9.99e309)"),
+        )
+    }
+
+    @Test
+    fun extremeIntegerPowers() {
+        assertError(CalcError.OVERFLOW, eval("(1e999999)^9999"))
+        assertValue("0", eval("(1e-999999)^9999"))
+        assertValue("0", eval("(1e999999)^−9999"))
+        assertError(CalcError.OVERFLOW, eval("(1e-999999)^−9999"))
+        val mild = success(eval("1.001^9999"))
+        assertTrue("1.001^9999 too small: $mild", mild > BigDecimal("1e4"))
+        assertTrue("1.001^9999 too large: $mild", mild < BigDecimal("1e5"))
+        assertError(CalcError.OVERFLOW, eval("2^9999"))
     }
 
     @Test

@@ -152,10 +152,31 @@ class Evaluator(
         if (isInteger && exp.abs().compareTo(MAX_DECIMAL_EXPONENT) <= 0) {
             // The guard above keeps |exp| <= 9999, so toBigIntegerExact is safe.
             val n = exp.toBigIntegerExact().toInt()
-            return when {
-                n == 0 -> EvalResult.Success(BigDecimal.ONE)
-                n > 0 -> finish(base.pow(n, MC))
-                else -> finish(BigDecimal.ONE.divide(base.pow(-n, MC), MC))
+            if (n == 0) return EvalResult.Success(BigDecimal.ONE)
+            val magnitude = base.abs()
+            // The result grows when |base| > 1 with n > 0 or |base| < 1 with n < 0.
+            val grows = (n > 0 && magnitude > BigDecimal.ONE) ||
+                (n < 0 && magnitude < BigDecimal.ONE)
+            if (grows) {
+                val estimate = Math.log10(magnitude.toDouble()) * n
+                if (estimate > POWER_ESTIMATE_LIMIT) {
+                    return EvalResult.Failure(CalcError.OVERFLOW)
+                }
+            }
+            return try {
+                if (n > 0) {
+                    finish(base.pow(n, MC))
+                } else {
+                    finish(BigDecimal.ONE.divide(base.pow(-n, MC), MC))
+                }
+            } catch (e: ArithmeticException) {
+                // Extreme scales overflow BigDecimal's int scale in the growing
+                // direction and underflow to zero in the shrinking direction.
+                if (grows) {
+                    EvalResult.Failure(CalcError.OVERFLOW)
+                } else {
+                    EvalResult.Success(BigDecimal.ZERO)
+                }
             }
         }
         return fromDouble(Math.pow(base.toDouble(), exp.toDouble()))
@@ -241,11 +262,11 @@ class Evaluator(
         if (x.signum() == 0) return EvalResult.Success(BigDecimal.ZERO)
         var y = sqrtGuess(x)
         repeat(NEWTON_ITERATIONS) {
-            val next = y.add(x.divide(y, MC), MC).divide(TWO, MC)
-            if (next.compareTo(y) == 0) return finish(next)
+            val next = y.add(x.divide(y, SQRT_MC), SQRT_MC).divide(TWO, SQRT_MC)
+            if (next.compareTo(y) == 0) return finish(next.round(MC))
             y = next
         }
-        return finish(y)
+        return finish(y.round(MC))
     }
 
     private fun sqrtGuess(x: BigDecimal): BigDecimal {
@@ -284,6 +305,8 @@ class Evaluator(
 
     companion object {
         private val MC = MathContext(34, RoundingMode.HALF_EVEN)
+        // Guard precision for Newton sqrt so the final 34-digit rounding is exact.
+        private val SQRT_MC = MathContext(40, RoundingMode.HALF_EVEN)
         private val PI = BigDecimal("3.141592653589793238462643383279503")
         private val E = BigDecimal("2.718281828459045235360287471352662")
 
@@ -295,7 +318,8 @@ class Evaluator(
         private val MAX_FACTORIAL_ARG = BigDecimal.valueOf(170)
         private val LIMIT = BigDecimal("1e1000")
         private const val LIMIT_EXPONENT = 1000L
-        private const val NEWTON_ITERATIONS = 8
+        private const val NEWTON_ITERATIONS = 10
+        private const val POWER_ESTIMATE_LIMIT = 1035.0
 
         fun evaluate(
             expr: Expr,

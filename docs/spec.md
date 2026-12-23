@@ -66,6 +66,7 @@ Lexical rules:
 - `^`: if the exponent is integer-valued and |exponent| ≤ 9999, use `BigDecimal` (negative exponent = reciprocal of the positive power; `0^negative` = DivisionByZero; `0^0` = 1; `0^positive` = 0). Otherwise use the `Double` path. Magnitude/overflow checks happen before large computations.
 - Evaluation is strict; the first error encountered (operands before operation) propagates.
 - Overflow check after every decimal operation, transcendental, and at the final result: result infinite/NaN per table, or |result| > 1e1000 → OverflowError.
+- Extreme integer powers whose result exponent is outside the representable decimal range (e.g. `(1e−999999)^9999`) underflow to 0; magnitudes above the bound raise OverflowError.
 
 | Construct | Condition | Outcome |
 |---|---|---|
