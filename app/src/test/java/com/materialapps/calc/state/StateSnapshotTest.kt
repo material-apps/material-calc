@@ -129,8 +129,26 @@ class StateSnapshotTest {
         assertNotNull(decoded)
         val restored = decoded!!
         assertEquals(otherFormat, restored.format)
-        // Saved display strings keep their already-formatted text until recomputed.
-        assertEquals(state.resultText, restored.resultText)
+        // The saved raw value re-renders with the freshly derived format.
+        assertEquals("3.5", restored.resultText)
+        assertNotNull(restored.currentRaw)
+        assertEquals(0, BigDecimal("3.5").compareTo(restored.currentRaw))
+    }
+
+    @Test
+    fun decodeReformatsEditingPreviewWithNewFormat() {
+        val state = editingState()
+        assertEquals("0,25", state.preview)
+        val decoded = StateSnapshot.decode(
+            StateSnapshot.encode(state),
+            NumberFormatConfig(),
+            base(),
+        )
+        assertNotNull(decoded)
+        val restored = decoded!!
+        assertEquals(NumberFormatConfig(), restored.format)
+        assertEquals("0.25", restored.preview)
+        assertEquals(0, BigDecimal("0.25").compareTo(restored.currentRaw))
     }
 
     @Test
@@ -201,7 +219,8 @@ class StateSnapshotTest {
         assertNotNull(decoded)
         val restored = decoded!!
         assertEquals(InputState(expression = "12+", mode = InputMode.EDITING), restored.input)
-        assertEquals("oops", restored.preview)
+        // A valid raw value re-renders the preview and discards the junk text.
+        assertEquals("1,5E-12", restored.preview)
         assertNull(restored.resultText)
         assertNull(restored.error)
         assertEquals(AngleUnit.RAD, restored.angleUnit)

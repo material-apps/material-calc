@@ -551,6 +551,58 @@ class CalculatorReducerTest {
     }
 
     @Test
+    fun commaFormatReusesCanonicalHistoryAndMemoryWithDisplaySeparator() {
+        val comma = NumberFormatConfig(
+            decimalSeparator = ',',
+            grouping = true,
+            groupingSeparator = '.',
+        )
+        val entry = HistoryEntry("1,5+2", "3,5", "3.5", 10L)
+        val result = CalculatorReducer.onEquals(
+            reduce(
+                CalculatorUiState(format = comma),
+                InputAction.Digit(1),
+                InputAction.Add,
+                InputAction.Digit(1),
+            ),
+            20L,
+        )
+        // History reuse inserts the canonical rawValue; display maps '.' to ','.
+        val selected = CalculatorReducer.historySelect(result, entry)
+        assertEquals("3.5", selected.input.expression)
+        assertEquals("3,5", CalculatorReducer.displayExpression(selected))
+        assertEquals("3,5", selected.preview)
+        assertEquals(InputMode.EDITING, selected.input.mode)
+
+        // Memory recall uses the canonical memory value and shows the comma separator.
+        val recalled = CalculatorReducer.memoryRecall(
+            selected.copy(input = InputState(), memoryValue = "-1.5"),
+        )
+        assertEquals("(−1.5)", recalled.input.expression)
+        assertEquals("(−1,5)", CalculatorReducer.displayExpression(recalled))
+        assertEquals("−1,5", recalled.preview)
+
+        // Appending a history value in editing mode keeps the canonical expression.
+        val pending = reduce(
+            CalculatorUiState(format = comma),
+            InputAction.Digit(2),
+            InputAction.Add,
+        )
+        val appended = CalculatorReducer.historySelect(pending, entry)
+        assertEquals("2+3.5", appended.input.expression)
+        assertEquals("2+3,5", CalculatorReducer.displayExpression(appended))
+        assertEquals("5,5", appended.preview)
+
+        // Scientific notation keeps the comma in the mantissa only.
+        val tiny = CalculatorReducer.historySelect(
+            CalculatorUiState(format = comma),
+            HistoryEntry("x", "1,5E-12", "1.5E-12", 11L),
+        )
+        assertEquals("1,5E-12", CalculatorReducer.displayExpression(tiny))
+        assertEquals("1,5E-12", tiny.preview)
+    }
+
+    @Test
     fun scientificAndInverseTogglesFlipFlags() {
         val state = CalculatorUiState()
         assertFalse(state.scientific)

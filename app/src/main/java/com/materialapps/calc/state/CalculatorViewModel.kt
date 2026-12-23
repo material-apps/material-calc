@@ -1,8 +1,11 @@
 package com.materialapps.calc.state
 
 import android.app.Application
+import android.app.LocaleManager
+import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
+import com.materialapps.calc.AppLocale
 import com.materialapps.calc.data.AppSettings
 import com.materialapps.calc.data.DecimalSeparatorSetting
 import com.materialapps.calc.data.HistoryCodec
@@ -15,6 +18,7 @@ import com.materialapps.calc.engine.AngleUnit
 import com.materialapps.calc.engine.InputAction
 import com.materialapps.calc.engine.NumberFormatConfig
 import java.text.DecimalFormatSymbols
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -144,7 +148,7 @@ class CalculatorViewModel(
     }
 
     private fun resolveFormat(settings: AppSettings): NumberFormatConfig {
-        val locale = getApplication<Application>().resources.configuration.locales[0]
+        val locale = effectiveLocale()
         val symbols = DecimalFormatSymbols.getInstance(locale)
         val decimalSeparator = when (settings.decimalSeparator) {
             DecimalSeparatorSetting.AUTO -> symbols.decimalSeparator
@@ -158,6 +162,30 @@ class CalculatorViewModel(
             grouping = settings.grouping,
             groupingSeparator = groupingSeparator,
         )
+    }
+
+    /**
+     * Effective locale for the active UI language. Android 13+ takes the platform
+     * [LocaleManager] choice (falling back to the app's system locale); Android 12L
+     * and older apply an explicit in-app language by wrapping the activity context,
+     * so the stored tag is used because application resources keep the system locale.
+     */
+    private fun effectiveLocale(): Locale {
+        val app = getApplication<Application>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val platform = app.getSystemService(LocaleManager::class.java)
+                ?.applicationLocales
+                ?.takeIf { !it.isEmpty }
+                ?.get(0)
+            if (platform != null) return platform
+            return app.resources.configuration.locales[0]
+        }
+        val tag = AppLocale.selectedTag(app)
+        return if (tag == AppLocale.SYSTEM_TAG) {
+            app.resources.configuration.locales[0]
+        } else {
+            Locale.forLanguageTag(tag)
+        }
     }
 
     private fun update(transform: (CalculatorUiState) -> CalculatorUiState) {

@@ -115,10 +115,24 @@ object StateSnapshot {
         val history = saved[KEY_HISTORY]?.let { raw ->
             if (Json.parse(raw) is JsonValue.JsonArray) HistoryCodec.decode(raw) else base.history
         } ?: base.history
+        val currentRaw = saved[KEY_CURRENT_RAW]?.let(::parseCanonicalNumber)
+        // Re-render the saved display strings with the freshly derived [format]
+        // whenever the raw value is known, so a locale/separator change while
+        // the process was dead is reflected instead of showing stale text.
+        val preview = if (input.mode == InputMode.EDITING && currentRaw != null) {
+            NumberFormatter.format(currentRaw, format)
+        } else {
+            saved[KEY_PREVIEW]?.takeIf(::isDisplayText)
+        }
+        val resultText = if (input.mode == InputMode.RESULT && currentRaw != null) {
+            NumberFormatter.format(currentRaw, format)
+        } else {
+            saved[KEY_RESULT]?.takeIf(::isDisplayText)
+        }
         return base.copy(
             input = input,
-            preview = saved[KEY_PREVIEW]?.takeIf(::isDisplayText),
-            resultText = saved[KEY_RESULT]?.takeIf(::isDisplayText),
+            preview = preview,
+            resultText = resultText,
             error = parseError(saved[KEY_ERROR]),
             angleUnit = angle,
             format = format,
@@ -130,7 +144,7 @@ object StateSnapshot {
             committedExpression = saved[KEY_COMMITTED]?.takeIf {
                 it.length <= MAX_CLOSED_EXPRESSION_LENGTH
             },
-            currentRaw = saved[KEY_CURRENT_RAW]?.let(::parseCanonicalNumber),
+            currentRaw = currentRaw,
         )
     }
 

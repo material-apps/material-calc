@@ -134,7 +134,11 @@ private fun CalcApp(
     var nav by rememberSaveable(stateSaver = NavStateSaver) { mutableStateOf(NavState()) }
     val windowSize = rememberWindowSize()
     val expandedPanes = windowSize.isExpanded
-    val goBack: () -> Unit = { nav = nav.back() ?: nav }
+    val goBackFrom: (Route) -> Unit = { from ->
+        // Only pop when [from] is still on top so a double-tap during the exit
+        // transition cannot pop the route below it as well.
+        if (nav.current == from) nav = nav.back() ?: nav
+    }
 
     // Expanded with Calculator at the root leaves canGoBack false, so the system
     // back gesture is not intercepted and exits the activity normally.
@@ -183,8 +187,12 @@ private fun CalcApp(
                 }
                 Route.History -> HistoryScreen(
                     viewModel = calculatorViewModel,
-                    onBack = goBack,
-                    onEntrySelected = { nav = nav.back() ?: nav.open(Route.Calculator) },
+                    onBack = { goBackFrom(Route.History) },
+                    onEntrySelected = {
+                        if (nav.current == Route.History) {
+                            nav = nav.back() ?: nav.open(Route.Calculator)
+                        }
+                    },
                 )
                 Route.Settings -> {
                     val calcState by calculatorViewModel.uiState.collectAsStateWithLifecycle()
@@ -195,14 +203,14 @@ private fun CalcApp(
                         onImportHistory = { calculatorViewModel.historyImport(it) },
                         onClearAns = onClearAns,
                         onOpenAbout = { nav = nav.open(Route.About) },
-                        onBack = goBack,
+                        onBack = { goBackFrom(Route.Settings) },
                     )
                 }
                 Route.About -> AboutScreen(
-                    onBack = goBack,
+                    onBack = { goBackFrom(Route.About) },
                     onOpenLicenses = { nav = nav.open(Route.Licenses) },
                 )
-                Route.Licenses -> LicensesScreen(onBack = goBack)
+                Route.Licenses -> LicensesScreen(onBack = { goBackFrom(Route.Licenses) })
             }
         }
     }

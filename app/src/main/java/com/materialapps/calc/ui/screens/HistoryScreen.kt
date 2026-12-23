@@ -114,6 +114,10 @@ private fun HistoryContent(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showClearDialog by rememberSaveable { mutableStateOf(false) }
+    // On the pushed History route the screen stays composed through its exit
+    // transition; consume the first tap so a rapid double-tap cannot insert the
+    // entry twice (the expanded pane keeps allowing repeated inserts).
+    var selectionConsumed by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -177,8 +181,11 @@ private fun HistoryContent(
                         HistoryRow(
                             entry = entry,
                             onSelect = {
-                                viewModel.historySelect(entry)
-                                onEntrySelected()
+                                if (!selectionConsumed) {
+                                    if (onBack != null) selectionConsumed = true
+                                    viewModel.historySelect(entry)
+                                    onEntrySelected()
+                                }
                             },
                             onDelete = { viewModel.historyDelete(index) },
                         )
