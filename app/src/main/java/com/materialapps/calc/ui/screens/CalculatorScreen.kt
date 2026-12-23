@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -40,8 +41,11 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -76,12 +80,15 @@ import com.materialapps.calc.engine.CalcError
 import com.materialapps.calc.engine.Fn
 import com.materialapps.calc.engine.InputAction
 import com.materialapps.calc.engine.InputMode
+import com.materialapps.calc.engine.NumberFormatter
 import com.materialapps.calc.full
 import com.materialapps.calc.state.CalculatorReducer
 import com.materialapps.calc.state.CalculatorUiState
 import com.materialapps.calc.state.CalculatorViewModel
 import com.materialapps.calc.ui.CalculatorLayout
 import com.materialapps.calc.ui.calculatorLayoutFor
+import com.materialapps.calc.ui.components.MemorySheet
+import java.math.BigDecimal
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
@@ -95,8 +102,7 @@ private val ChipHorizontalPadding = 12.dp
 private val ExpressionResultSpacing = 4.dp
 private val ResultMinHeight = 48.dp
 private val ResultMinTouch = 48.dp
-private val MemoryBadgeHorizontalPadding = 12.dp
-private val MemoryBadgeVerticalPadding = 4.dp
+private val MemoryButtonMinWidth = 48.dp
 private val TwoColumnHorizontalPadding = 12.dp
 private val TwoColumnVerticalPadding = 12.dp
 private val TwoColumnGap = 12.dp
@@ -114,7 +120,7 @@ private const val ExpressionMediumMaxChars = 24
 private const val ExpressionLongMaxChars = 40
 
 /**
- * Calculator screen (spec §6, §7, §12, §13): utility row (memory indicator,
+ * Calculator screen (spec §6, §7, §12, §13): utility row (memory button,
  * DEG/RAD chip, scientific toggle, history, settings), expression/result
  * display, the optional 4×4 scientific panel above the basic 4×5 keypad, and
  * the full-width `=` key. All state lives in [CalculatorViewModel].
@@ -143,6 +149,7 @@ fun CalculatorScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val copiedMessage = stringResource(R.string.result_copied)
+    var showMemorySheet by rememberSaveable { mutableStateOf(false) }
 
     val clickKey: (InputAction) -> Unit = { action ->
         if (state.hapticsEnabled) {
@@ -187,6 +194,19 @@ fun CalculatorScreen(
         }
         scope.launch { snackbarHostState.showSnackbar(copiedMessage) }
     }
+    val onOpenMemory: () -> Unit = {
+        if (state.hapticsEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+        }
+        showMemorySheet = true
+    }
+    val runMemoryAction: (() -> Unit) -> Unit = { action ->
+        if (state.hapticsEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+        }
+        action()
+        showMemorySheet = false
+    }
 
     Box(
         modifier = modifier
@@ -209,6 +229,7 @@ fun CalculatorScreen(
                 onOpenSettings = onOpenSettings,
                 onToggleScientific = onToggleScientific,
                 onToggleAngleUnit = onToggleAngleUnit,
+                onOpenMemory = onOpenMemory,
                 onKey = clickKey,
                 onEquals = onEquals,
                 onClearLongPress = clearByLongPress,
@@ -222,6 +243,25 @@ fun CalculatorScreen(
                 .align(Alignment.BottomCenter)
                 .padding(ScreenPadding),
         )
+        if (showMemorySheet) {
+            val currentMemory = remember(state.memoryValue, state.format) {
+                NumberFormatter.format(
+                    state.memoryValue.toBigDecimalOrNull() ?: BigDecimal.ZERO,
+                    state.format,
+                )
+            }
+            MemorySheet(
+                currentValue = currentMemory,
+                canStore = state.currentRaw != null,
+                canClear = state.memoryActive,
+                onStore = { runMemoryAction { viewModel.memoryStore() } },
+                onAdd = { runMemoryAction { viewModel.memoryAdd() } },
+                onSubtract = { runMemoryAction { viewModel.memorySubtract() } },
+                onRecall = { runMemoryAction { viewModel.memoryRecall() } },
+                onClear = { runMemoryAction { viewModel.memoryClear() } },
+                onDismiss = { showMemorySheet = false },
+            )
+        }
     }
 }
 
@@ -234,6 +274,7 @@ private fun CalculatorContent(
     onOpenSettings: () -> Unit,
     onToggleScientific: () -> Unit,
     onToggleAngleUnit: () -> Unit,
+    onOpenMemory: () -> Unit,
     onKey: (InputAction) -> Unit,
     onEquals: () -> Unit,
     onClearLongPress: () -> Unit,
@@ -254,6 +295,7 @@ private fun CalculatorContent(
                 showHistoryAction = showHistoryAction,
                 onToggleScientific = onToggleScientific,
                 onToggleAngleUnit = onToggleAngleUnit,
+                onOpenMemory = onOpenMemory,
                 onOpenHistory = onOpenHistory,
                 onOpenSettings = onOpenSettings,
             )
@@ -306,6 +348,7 @@ private fun CalculatorContent(
                     showHistoryAction = showHistoryAction,
                     onToggleScientific = onToggleScientific,
                     onToggleAngleUnit = onToggleAngleUnit,
+                    onOpenMemory = onOpenMemory,
                     onOpenHistory = onOpenHistory,
                     onOpenSettings = onOpenSettings,
                 )
@@ -348,6 +391,7 @@ private fun UtilityRow(
     showHistoryAction: Boolean,
     onToggleScientific: () -> Unit,
     onToggleAngleUnit: () -> Unit,
+    onOpenMemory: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -362,9 +406,7 @@ private fun UtilityRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KeyGap),
         ) {
-            if (memoryActive) {
-                MemoryIndicator()
-            }
+            MemoryButton(active = memoryActive, onClick = onOpenMemory)
             AnimatedVisibility(
                 visible = scientific,
                 enter = fadeIn(effectsSpec),
@@ -440,27 +482,45 @@ private fun angleUnitLabelRes(angleUnit: AngleUnit): Int = when (angleUnit) {
 }
 
 @Composable
-private fun MemoryIndicator(modifier: Modifier = Modifier) {
-    val description = stringResource(R.string.memory_indicator_desc)
+private fun MemoryButton(
+    active: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(R.string.memory_button_desc)
+    val activeDescription = stringResource(R.string.memory_indicator_desc)
     Box(
         modifier = modifier
+            .heightIn(min = KeyMinHeight)
+            .widthIn(min = MemoryButtonMinWidth)
             .clip(MaterialTheme.shapes.full)
-            .background(MaterialTheme.colorScheme.tertiaryContainer)
-            .padding(
-                horizontal = MemoryBadgeHorizontalPadding,
-                vertical = MemoryBadgeVerticalPadding,
+            .background(
+                if (active) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
             )
+            .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {
                 contentDescription = description
+                if (active) stateDescription = activeDescription
+                role = Role.Button
             },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = stringResource(R.string.memory_indicator),
             style = MaterialTheme.typography.labelLargeEmphasized,
-            color = MaterialTheme.colorScheme.onTertiaryContainer,
+            color = if (active) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
             maxLines = 1,
-            modifier = Modifier.clearAndSetSemantics {},
+            modifier = Modifier
+                .padding(horizontal = ChipHorizontalPadding)
+                .clearAndSetSemantics {},
         )
     }
 }

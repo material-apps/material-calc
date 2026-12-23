@@ -173,7 +173,8 @@ Limits and misc:
 
 - **Current value** for memory operations: the shown result in Result mode, otherwise the live preview value. It must be a successful evaluation; if unavailable (blank preview), MS/M+/M− are no-ops with light feedback.
 - MS stores the canonical value string (§5 step 6) of the current value; M+ adds and M− subtracts using 34-digit `BigDecimal` arithmetic (memory plus raw computed current value), storing the result rounded to the canonical value string; MC resets memory to 0. MR inserts the stored memory value through the Insert value rule (§7); memory 0 inserts `0`. Negative values insert wrapped in parentheses.
-- Memory persists across restarts (`memory_value`); the memory indicator is visible when memory ≠ 0.
+- Memory persists across restarts (`memory_value`); the utility-row Memory button shows an active selected state when memory ≠ 0.
+- Memory operations are exposed in the calculator via an always-visible Memory button in the utility row that opens an action sheet (Store, Add, Subtract, Recall, Clear).
 - ANS holds the raw computed result (§5 step 7) of the last successful `=`, persists (`ans_value`), and is cleared only by an explicit Clear ANS action (AC does not clear it). Exposed as "Clear ANS" in Settings → Data. On first launch ANS is unavailable: ANS key disabled; evaluating `ANS` returns Incomplete.
 
 ## 10. Persistence
@@ -217,7 +218,8 @@ Detailed UI behavior is specified in S14.
 Screens: Calculator, History, Settings, About, Licenses. Landscape/expanded refinements (including the two-pane calculator + history layout) are detailed in S16.
 
 **Calculator screen**, top to bottom:
-- Display area: expression line (auto-shrinks through one-line smaller styles, then horizontally scrolls to keep the end visible), result/preview line (fixed large style), error line using the error color role; memory indicator and DEG/RAD chip when scientific is on; history icon button.
+- Utility row: Memory button (M, selected styling while memory is non-zero), DEG/RAD chip when scientific is on, scientific keypad toggle, history icon button (hidden when the expanded history pane is shown), and settings icon button.
+- Display area: expression line (auto-shrinks through one-line smaller styles, then horizontally scrolls to keep the end visible), result/preview line (fixed large style), error line using the error color role.
 - Basic keypad, 4 columns × 5 rows:
 
 | AC | ⌫ | % | ÷ |
@@ -236,7 +238,8 @@ Screens: Calculator, History, Settings, About, Licenses. Landscape/expanded refi
 | S3 | x² | 1/x | xʸ | log |
 | S4 | √ | ∛ | n! | % |
 
-  INV toggles S2 actions/labels between `sin cos tan` and `sin⁻¹ cos⁻¹ tan⁻¹` (asin/acos/atan); it stays active until toggled off. The DEG/RAD chip in the display row toggles the angle unit and is shown only when scientific is on. `%` appears both in the basic row and in S4 when scientific is on.
+  INV toggles S2 actions/labels between `sin cos tan` and `sin⁻¹ cos⁻¹ tan⁻¹` (asin/acos/atan); it stays active until toggled off. The DEG/RAD chip in the utility row toggles the angle unit and is shown only when scientific is on. `%` appears both in the basic row and in S4 when scientific is on.
+- Memory sheet: tapping the Memory button opens a bottom sheet titled "Memory" showing the current memory value and five actions — Store (MS), Add (M+), Subtract (M−), Recall (MR), and Clear (MC). Store, Add, and Subtract are disabled when no current value is available; Clear is disabled while memory is zero; Recall is always enabled. Choosing an action applies it and closes the sheet.
 - Long-press ⌫ = AC; long-press the result line copies the shown result text to the clipboard.
 - History: separate History screen in compact (navigated from the history icon or navigation); expanded layout uses two panes (details in S13/S16).
 

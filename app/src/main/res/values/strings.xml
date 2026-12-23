@@ -104,6 +104,14 @@
     <string name="result_copy_desc">Copy result</string>
     <string name="memory_indicator">M</string>
     <string name="memory_indicator_desc">Memory stored</string>
+    <string name="memory_button_desc">Memory</string>
+    <string name="memory_title">Memory</string>
+    <string name="memory_current">Current value: %1$s</string>
+    <string name="memory_ms">Store (MS)</string>
+    <string name="memory_add">Add (M+)</string>
+    <string name="memory_subtract">Subtract (M−)</string>
+    <string name="memory_recall">Recall (MR)</string>
+    <string name="memory_clear">Clear (MC)</string>
     <string name="result_copied">Result copied</string>
 
     <!-- Settings screen (S14). -->
