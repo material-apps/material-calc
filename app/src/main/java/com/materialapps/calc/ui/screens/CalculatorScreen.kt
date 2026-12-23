@@ -2,6 +2,11 @@
 
 package com.materialapps.calc.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -21,6 +26,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,21 +54,26 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.materialapps.calc.R
+import com.materialapps.calc.engine.AngleUnit
 import com.materialapps.calc.engine.CalcError
-import com.materialapps.calc.full
+import com.materialapps.calc.engine.Fn
 import com.materialapps.calc.engine.InputAction
 import com.materialapps.calc.engine.InputMode
+import com.materialapps.calc.full
 import com.materialapps.calc.state.CalculatorReducer
 import com.materialapps.calc.state.CalculatorUiState
 import com.materialapps.calc.state.CalculatorViewModel
@@ -72,6 +84,8 @@ private val ScreenPadding = 16.dp
 private val KeyGap = 8.dp
 private val KeyMinHeight = 48.dp
 private val DisplayVerticalPadding = 12.dp
+private val DisplayVerticalPaddingScientific = 4.dp
+private val ChipHorizontalPadding = 12.dp
 private val ExpressionResultSpacing = 4.dp
 private val ResultMinHeight = 48.dp
 private val ResultMinTouch = 48.dp
@@ -85,8 +99,9 @@ private const val ExpressionLongMaxChars = 40
 
 /**
  * Calculator screen (spec §6, §7, §12, §13): utility row (memory indicator,
- * history, settings), expression/result display, and the basic 4×5 keypad
- * plus the full-width `=` key. All state lives in [CalculatorViewModel].
+ * DEG/RAD chip, scientific toggle, history, settings), expression/result
+ * display, the optional 4×4 scientific panel above the basic 4×5 keypad, and
+ * the full-width `=` key. All state lives in [CalculatorViewModel].
  */
 @Composable
 fun CalculatorScreen(
@@ -120,6 +135,24 @@ fun CalculatorScreen(
         }
         viewModel.onAction(InputAction.Clear)
     }
+    val onToggleScientific: () -> Unit = {
+        if (state.hapticsEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+        }
+        viewModel.toggleScientific()
+    }
+    val onToggleInverse: () -> Unit = {
+        if (state.hapticsEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+        }
+        viewModel.toggleInverse()
+    }
+    val onToggleAngleUnit: () -> Unit = {
+        if (state.hapticsEnabled) {
+            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+        }
+        viewModel.toggleAngleUnit()
+    }
     val onCopyResult: (String) -> Unit = { text ->
         clipboard.setText(AnnotatedString(text))
         if (state.hapticsEnabled) {
@@ -141,6 +174,10 @@ fun CalculatorScreen(
         ) {
             UtilityRow(
                 memoryActive = state.memoryActive,
+                scientific = state.scientific,
+                angleUnit = state.angleUnit,
+                onToggleScientific = onToggleScientific,
+                onToggleAngleUnit = onToggleAngleUnit,
                 onOpenHistory = onOpenHistory,
                 onOpenSettings = onOpenSettings,
             )
@@ -149,13 +186,23 @@ fun CalculatorScreen(
                 onCopyResult = onCopyResult,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = DisplayVerticalPadding),
+                    .padding(
+                        vertical = if (state.scientific) {
+                            DisplayVerticalPaddingScientific
+                        } else {
+                            DisplayVerticalPadding
+                        },
+                    ),
             )
             Keypad(
                 decimalSeparator = state.format.decimalSeparator,
+                scientific = state.scientific,
+                inverse = state.inverse,
+                hasAns = state.hasAns,
                 onKey = clickKey,
                 onEquals = onEquals,
                 onClearLongPress = clearByLongPress,
+                onToggleInverse = onToggleInverse,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
@@ -173,18 +220,44 @@ fun CalculatorScreen(
 @Composable
 private fun UtilityRow(
     memoryActive: Boolean,
+    scientific: Boolean,
+    angleUnit: AngleUnit,
+    onToggleScientific: () -> Unit,
+    onToggleAngleUnit: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val effectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (memoryActive) {
-            MemoryIndicator()
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(KeyGap),
+        ) {
+            if (memoryActive) {
+                MemoryIndicator()
+            }
+            AnimatedVisibility(
+                visible = scientific,
+                enter = fadeIn(effectsSpec),
+                exit = fadeOut(effectsSpec),
+            ) {
+                AngleUnitChip(angleUnit = angleUnit, onClick = onToggleAngleUnit)
+            }
         }
-        Box(modifier = Modifier.weight(1f))
+        FilledTonalIconToggleButton(
+            checked = scientific,
+            onCheckedChange = { onToggleScientific() },
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_functions),
+                contentDescription = stringResource(R.string.action_scientific),
+            )
+        }
         IconButton(onClick = onOpenHistory) {
             Icon(
                 painter = painterResource(R.drawable.ic_history),
@@ -200,6 +273,44 @@ private fun UtilityRow(
             )
         }
     }
+}
+
+@Composable
+private fun AngleUnitChip(
+    angleUnit: AngleUnit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val label = stringResource(angleUnitLabelRes(angleUnit))
+    val description = stringResource(R.string.angle_unit_desc)
+    Box(
+        modifier = modifier
+            .heightIn(min = KeyMinHeight)
+            .clip(MaterialTheme.shapes.full)
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) {
+                contentDescription = description
+                stateDescription = label
+                role = Role.Button
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLargeEmphasized,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            maxLines = 1,
+            modifier = Modifier
+                .padding(horizontal = ChipHorizontalPadding)
+                .clearAndSetSemantics {},
+        )
+    }
+}
+
+private fun angleUnitLabelRes(angleUnit: AngleUnit): Int = when (angleUnit) {
+    AngleUnit.DEG -> R.string.angle_deg
+    AngleUnit.RAD -> R.string.angle_rad
 }
 
 @Composable
@@ -362,131 +473,410 @@ private fun errorMessageRes(error: CalcError): Int? = when (error) {
 @Composable
 private fun Keypad(
     decimalSeparator: Char,
+    scientific: Boolean,
+    inverse: Boolean,
+    hasAns: Boolean,
     onKey: (InputAction) -> Unit,
     onEquals: () -> Unit,
     onClearLongPress: () -> Unit,
+    onToggleInverse: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val motionScheme = MaterialTheme.motionScheme
+    val spatialSpec = motionScheme.defaultSpatialSpec<IntSize>()
+    val effectsSpec = motionScheme.fastEffectsSpec<Float>()
+    // Compact-portrait weighting: the basic block keeps weight(1f) and distributes its
+    // rows evenly with 48dp guards; the scientific block above it grows/shrinks with
+    // its content rows at 48dp. Landscape/other window sizes are refined in S16.
+    Column(modifier = modifier) {
+        AnimatedVisibility(
+            visible = scientific,
+            enter = expandVertically(animationSpec = spatialSpec) + fadeIn(effectsSpec),
+            exit = shrinkVertically(animationSpec = spatialSpec) + fadeOut(effectsSpec),
+        ) {
+            ScientificKeypad(
+                inverse = inverse,
+                hasAns = hasAns,
+                onKey = onKey,
+                onToggleInverse = onToggleInverse,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = KeyGap),
+            )
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            verticalArrangement = Arrangement.spacedBy(KeyGap),
+        ) {
+            KeyRow {
+                FunctionKey(
+                    label = stringResource(R.string.key_clear),
+                    description = stringResource(R.string.key_clear_desc),
+                    onClick = { onKey(InputAction.Clear) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+                BackspaceKey(
+                    onClick = { onKey(InputAction.Backspace) },
+                    onLongClick = onClearLongPress,
+                    longClickLabel = stringResource(R.string.key_clear_desc),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+                FunctionKey(
+                    label = stringResource(R.string.key_percent),
+                    description = stringResource(R.string.key_percent_desc),
+                    onClick = { onKey(InputAction.Percent) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+                OperatorKey(
+                    label = stringResource(R.string.key_divide),
+                    description = stringResource(R.string.key_divide_desc),
+                    onClick = { onKey(InputAction.Divide) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+            KeyRow {
+                DigitKey(7, onKey, Modifier.weight(1f).fillMaxHeight())
+                DigitKey(8, onKey, Modifier.weight(1f).fillMaxHeight())
+                DigitKey(9, onKey, Modifier.weight(1f).fillMaxHeight())
+                OperatorKey(
+                    label = stringResource(R.string.key_multiply),
+                    description = stringResource(R.string.key_multiply_desc),
+                    onClick = { onKey(InputAction.Multiply) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+            KeyRow {
+                DigitKey(4, onKey, Modifier.weight(1f).fillMaxHeight())
+                DigitKey(5, onKey, Modifier.weight(1f).fillMaxHeight())
+                DigitKey(6, onKey, Modifier.weight(1f).fillMaxHeight())
+                OperatorKey(
+                    label = stringResource(R.string.key_minus),
+                    description = stringResource(R.string.key_minus_desc),
+                    onClick = { onKey(InputAction.Subtract) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+            KeyRow {
+                DigitKey(1, onKey, Modifier.weight(1f).fillMaxHeight())
+                DigitKey(2, onKey, Modifier.weight(1f).fillMaxHeight())
+                DigitKey(3, onKey, Modifier.weight(1f).fillMaxHeight())
+                OperatorKey(
+                    label = stringResource(R.string.key_plus),
+                    description = stringResource(R.string.key_plus_desc),
+                    onClick = { onKey(InputAction.Add) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+            KeyRow {
+                FunctionKey(
+                    label = stringResource(R.string.key_left_paren),
+                    description = stringResource(R.string.key_left_paren_desc),
+                    onClick = { onKey(InputAction.LeftParen) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+                FunctionKey(
+                    label = stringResource(R.string.key_right_paren),
+                    description = stringResource(R.string.key_right_paren_desc),
+                    onClick = { onKey(InputAction.RightParen) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+                DigitKey(0, onKey, Modifier.weight(1f).fillMaxHeight())
+                CalcKey(
+                    label = decimalSeparator.toString(),
+                    description = stringResource(R.string.key_decimal_desc),
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    onClick = { onKey(InputAction.Decimal) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                )
+            }
+            KeyRow {
+                CalcKey(
+                    label = stringResource(R.string.key_equals),
+                    description = stringResource(R.string.key_equals_desc),
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    onClick = onEquals,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    shape = MaterialTheme.shapes.full,
+                )
+            }
+        }
+    }
+}
+
+/** Scientific block (spec §12): 4 rows × 4 keys inserted above the basic keypad. */
+@Composable
+private fun ScientificKeypad(
+    inverse: Boolean,
+    hasAns: Boolean,
+    onKey: (InputAction) -> Unit,
+    onToggleInverse: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(KeyGap),
     ) {
-        KeyRow {
-            FunctionKey(
-                label = stringResource(R.string.key_clear),
-                description = stringResource(R.string.key_clear_desc),
-                onClick = { onKey(InputAction.Clear) },
+        ScientificRow {
+            InverseKey(
+                inverse = inverse,
+                onToggle = onToggleInverse,
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight(),
+                    .heightIn(min = KeyMinHeight),
             )
-            BackspaceKey(
-                onClick = { onKey(InputAction.Backspace) },
-                onLongClick = onClearLongPress,
-                longClickLabel = stringResource(R.string.key_clear_desc),
+            ScientificKey(
+                label = stringResource(R.string.key_pi),
+                description = stringResource(R.string.key_pi_desc),
+                onClick = { onKey(InputAction.Pi) },
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight(),
+                    .heightIn(min = KeyMinHeight),
             )
-            FunctionKey(
+            ScientificKey(
+                label = stringResource(R.string.key_e),
+                description = stringResource(R.string.key_e_desc),
+                onClick = { onKey(InputAction.E) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_ans),
+                description = stringResource(R.string.key_ans_desc),
+                onClick = { onKey(InputAction.Ans) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+                enabled = hasAns,
+            )
+        }
+        ScientificRow {
+            TrigKey(
+                inverse = inverse,
+                normalLabel = R.string.key_sin,
+                normalDesc = R.string.key_sin_desc,
+                inverseLabel = R.string.key_asin,
+                inverseDesc = R.string.key_asin_desc,
+                normalFn = Fn.SIN,
+                inverseFn = Fn.ASIN,
+                onKey = onKey,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            TrigKey(
+                inverse = inverse,
+                normalLabel = R.string.key_cos,
+                normalDesc = R.string.key_cos_desc,
+                inverseLabel = R.string.key_acos,
+                inverseDesc = R.string.key_acos_desc,
+                normalFn = Fn.COS,
+                inverseFn = Fn.ACOS,
+                onKey = onKey,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            TrigKey(
+                inverse = inverse,
+                normalLabel = R.string.key_tan,
+                normalDesc = R.string.key_tan_desc,
+                inverseLabel = R.string.key_atan,
+                inverseDesc = R.string.key_atan_desc,
+                normalFn = Fn.TAN,
+                inverseFn = Fn.ATAN,
+                onKey = onKey,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_ln),
+                description = stringResource(R.string.key_ln_desc),
+                onClick = { onKey(InputAction.Fn(Fn.LN)) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+        }
+        ScientificRow {
+            ScientificKey(
+                label = stringResource(R.string.key_square),
+                description = stringResource(R.string.key_square_desc),
+                onClick = { onKey(InputAction.Square) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_reciprocal),
+                description = stringResource(R.string.key_reciprocal_desc),
+                onClick = { onKey(InputAction.Reciprocal) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_power),
+                description = stringResource(R.string.key_power_desc),
+                onClick = { onKey(InputAction.Power) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_log),
+                description = stringResource(R.string.key_log_desc),
+                onClick = { onKey(InputAction.Fn(Fn.LOG)) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+        }
+        ScientificRow {
+            ScientificKey(
+                label = stringResource(R.string.key_sqrt),
+                description = stringResource(R.string.key_sqrt_desc),
+                onClick = { onKey(InputAction.Fn(Fn.SQRT)) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_cbrt),
+                description = stringResource(R.string.key_cbrt_desc),
+                onClick = { onKey(InputAction.Fn(Fn.CBRT)) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
+                label = stringResource(R.string.key_factorial),
+                description = stringResource(R.string.key_factorial_desc),
+                onClick = { onKey(InputAction.Factorial) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = KeyMinHeight),
+            )
+            ScientificKey(
                 label = stringResource(R.string.key_percent),
                 description = stringResource(R.string.key_percent_desc),
                 onClick = { onKey(InputAction.Percent) },
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight(),
-            )
-            OperatorKey(
-                label = stringResource(R.string.key_divide),
-                description = stringResource(R.string.key_divide_desc),
-                onClick = { onKey(InputAction.Divide) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-        }
-        KeyRow {
-            DigitKey(7, onKey, Modifier.weight(1f).fillMaxHeight())
-            DigitKey(8, onKey, Modifier.weight(1f).fillMaxHeight())
-            DigitKey(9, onKey, Modifier.weight(1f).fillMaxHeight())
-            OperatorKey(
-                label = stringResource(R.string.key_multiply),
-                description = stringResource(R.string.key_multiply_desc),
-                onClick = { onKey(InputAction.Multiply) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-        }
-        KeyRow {
-            DigitKey(4, onKey, Modifier.weight(1f).fillMaxHeight())
-            DigitKey(5, onKey, Modifier.weight(1f).fillMaxHeight())
-            DigitKey(6, onKey, Modifier.weight(1f).fillMaxHeight())
-            OperatorKey(
-                label = stringResource(R.string.key_minus),
-                description = stringResource(R.string.key_minus_desc),
-                onClick = { onKey(InputAction.Subtract) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-        }
-        KeyRow {
-            DigitKey(1, onKey, Modifier.weight(1f).fillMaxHeight())
-            DigitKey(2, onKey, Modifier.weight(1f).fillMaxHeight())
-            DigitKey(3, onKey, Modifier.weight(1f).fillMaxHeight())
-            OperatorKey(
-                label = stringResource(R.string.key_plus),
-                description = stringResource(R.string.key_plus_desc),
-                onClick = { onKey(InputAction.Add) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-        }
-        KeyRow {
-            FunctionKey(
-                label = stringResource(R.string.key_left_paren),
-                description = stringResource(R.string.key_left_paren_desc),
-                onClick = { onKey(InputAction.LeftParen) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-            FunctionKey(
-                label = stringResource(R.string.key_right_paren),
-                description = stringResource(R.string.key_right_paren_desc),
-                onClick = { onKey(InputAction.RightParen) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-            DigitKey(0, onKey, Modifier.weight(1f).fillMaxHeight())
-            CalcKey(
-                label = decimalSeparator.toString(),
-                description = stringResource(R.string.key_decimal_desc),
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                onClick = { onKey(InputAction.Decimal) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-        }
-        KeyRow {
-            CalcKey(
-                label = stringResource(R.string.key_equals),
-                description = stringResource(R.string.key_equals_desc),
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-                onClick = onEquals,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                shape = MaterialTheme.shapes.full,
+                    .heightIn(min = KeyMinHeight),
             )
         }
     }
+}
+
+@Composable
+private fun ScientificRow(content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(KeyGap),
+        content = content,
+    )
+}
+
+@Composable
+private fun ScientificKey(
+    label: String,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    CalcKey(
+        label = label,
+        description = description,
+        containerColor = if (enabled) {
+            MaterialTheme.colorScheme.tertiaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        },
+        contentColor = if (enabled) {
+            MaterialTheme.colorScheme.onTertiaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        textStyle = MaterialTheme.typography.titleMediumEmphasized,
+    )
+}
+
+@Composable
+private fun TrigKey(
+    inverse: Boolean,
+    normalLabel: Int,
+    normalDesc: Int,
+    inverseLabel: Int,
+    inverseDesc: Int,
+    normalFn: Fn,
+    inverseFn: Fn,
+    onKey: (InputAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    ScientificKey(
+        label = stringResource(if (inverse) inverseLabel else normalLabel),
+        description = stringResource(if (inverse) inverseDesc else normalDesc),
+        onClick = { onKey(InputAction.Fn(if (inverse) inverseFn else normalFn)) },
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun InverseKey(
+    inverse: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    CalcKey(
+        label = stringResource(R.string.key_inv),
+        description = stringResource(R.string.key_inv_desc),
+        containerColor = if (inverse) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        },
+        contentColor = if (inverse) {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        },
+        onClick = onToggle,
+        modifier = modifier,
+        textStyle = MaterialTheme.typography.titleMediumEmphasized,
+        toggleState = inverse,
+    )
 }
 
 @Composable
@@ -574,21 +964,35 @@ private fun CalcKey(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = MaterialTheme.shapes.large,
+    enabled: Boolean = true,
+    textStyle: TextStyle = MaterialTheme.typography.titleLargeEmphasized,
+    toggleState: Boolean? = null,
 ) {
+    val interactionModifier = if (toggleState != null) {
+        Modifier.toggleable(
+            value = toggleState,
+            onValueChange = { onClick() },
+            enabled = enabled,
+            role = Role.Switch,
+        )
+    } else {
+        Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+    }
     Box(
         modifier = modifier
             .clip(shape)
             .background(containerColor)
-            .clickable(role = Role.Button, onClick = onClick)
+            .then(interactionModifier)
             .semantics(mergeDescendants = true) {
                 contentDescription = description
-                role = Role.Button
+                role = if (toggleState != null) Role.Switch else Role.Button
+                if (!enabled) disabled()
             },
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.titleLargeEmphasized,
+            style = textStyle,
             color = contentColor,
             maxLines = 1,
             textAlign = TextAlign.Center,
