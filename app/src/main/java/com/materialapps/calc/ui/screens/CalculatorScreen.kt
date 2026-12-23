@@ -93,6 +93,7 @@ import com.materialapps.calc.state.CalculatorViewModel
 import com.materialapps.calc.ui.CalculatorLayout
 import com.materialapps.calc.ui.calculatorLayoutFor
 import com.materialapps.calc.ui.components.MemorySheet
+import com.materialapps.calc.ui.isolateLtr
 import java.math.BigDecimal
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -565,7 +566,7 @@ private fun ExpressionLine(expression: String, modifier: Modifier = Modifier) {
         scroll.scrollTo(scroll.maxValue)
     }
     Text(
-        text = expression,
+        text = isolateLtr(expression),
         style = expressionStyle(expression.length, MaterialTheme.typography),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
@@ -609,7 +610,7 @@ private fun ResultLine(
         state.input.mode == InputMode.RESULT && resultText != null -> {
             val copyLabel = stringResource(R.string.result_copy_desc)
             ResultText(
-                text = resultText,
+                text = isolateLtr(resultText),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = modifier
                     .heightIn(min = ResultMinTouch)
@@ -626,7 +627,7 @@ private fun ResultLine(
         }
 
         state.input.mode == InputMode.EDITING && preview != null -> ResultText(
-            text = preview,
+            text = isolateLtr(preview),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier,
         )

@@ -99,12 +99,21 @@
     <string name="history_clear_message">Dadurch werden alle gespeicherten Berechnungen entfernt.</string>
     <string name="history_clear_confirm">Löschen</string>
     <string name="history_item_desc">%1$s ergibt %2$s</string>
+    <string name="history_reuse_action">Wiederverwenden</string>
     <string name="angle_deg">DEG</string>
     <string name="angle_rad">RAD</string>
     <string name="angle_unit_desc">Winkeleinheit</string>
     <string name="result_copy_desc">Ergebnis kopieren</string>
     <string name="memory_indicator">M</string>
     <string name="memory_indicator_desc">Speicher belegt</string>
+    <string name="memory_button_desc">Speicher</string>
+    <string name="memory_title">Speicher</string>
+    <string name="memory_current">Aktueller Wert: %1$s</string>
+    <string name="memory_ms">Speichern (MS)</string>
+    <string name="memory_add">Addieren (M+)</string>
+    <string name="memory_subtract">Subtrahieren (M−)</string>
+    <string name="memory_recall">Abrufen (MR)</string>
+    <string name="memory_clear">Löschen (MC)</string>
     <string name="result_copied">Ergebnis kopiert</string>
 
     <!-- Settings screen (S14). -->

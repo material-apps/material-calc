@@ -81,7 +81,7 @@
     <string name="key_factorial_desc">Giai thừa</string>
     <string name="key_pi_desc">Pi</string>
     <string name="key_e_desc">Số Euler</string>
-    <string name="key_ans_desc">Kết quả</string>
+    <string name="key_ans_desc">Đáp án</string>
 
     <!-- Calculator display and utility actions. -->
     <string name="action_history">Lịch sử</string>
@@ -99,12 +99,21 @@
     <string name="history_clear_message">Thao tác này sẽ xóa tất cả phép tính đã lưu.</string>
     <string name="history_clear_confirm">Xóa</string>
     <string name="history_item_desc">%1$s bằng %2$s</string>
+    <string name="history_reuse_action">Dùng lại</string>
     <string name="angle_deg">DEG</string>
     <string name="angle_rad">RAD</string>
     <string name="angle_unit_desc">Đơn vị góc</string>
     <string name="result_copy_desc">Sao chép kết quả</string>
     <string name="memory_indicator">M</string>
     <string name="memory_indicator_desc">Đã lưu bộ nhớ</string>
+    <string name="memory_button_desc">Bộ nhớ</string>
+    <string name="memory_title">Bộ nhớ</string>
+    <string name="memory_current">Giá trị hiện tại: %1$s</string>
+    <string name="memory_ms">Lưu (MS)</string>
+    <string name="memory_add">Cộng (M+)</string>
+    <string name="memory_subtract">Trừ (M−)</string>
+    <string name="memory_recall">Gọi lại (MR)</string>
+    <string name="memory_clear">Xóa (MC)</string>
     <string name="result_copied">Đã sao chép kết quả</string>
 
     <!-- Settings screen (S14). -->
@@ -184,7 +193,7 @@
     <string name="about_privacy">Chính sách quyền riêng tư</string>
     <string name="about_privacy_desc">Cách Material Calc xử lý dữ liệu của bạn</string>
     <string name="privacy_title">Chính sách quyền riêng tư</string>
-    <string name="privacy_body">Material Calc hoạt động hoàn toàn ngoại tuyến. Ứng dụng không yêu cầu quyền internet, không có quyền truy cập mạng và không chứa phân tích, quảng cáo, trình theo dõi hay tài khoản.\n\nCác phép tính, lịch sử, bộ nhớ, ANS, đơn vị góc và cài đặt của bạn được lưu trên thiết bị này trong bộ nhớ riêng của ứng dụng. Không có gì được tải lên hoặc chia sẻ.\n\nXuất và nhập lịch sử chỉ diễn ra khi bạn chọn tệp thông qua trình chọn tệp của hệ thống.</string>
+    <string name="privacy_body">Material Calc hoạt động hoàn toàn ngoại tuyến. Ứng dụng không yêu cầu quyền internet, không có quyền truy cập mạng và không chứa phân tích, quảng cáo, trình theo dõi hay tài khoản.\n\nCác phép tính, lịch sử, bộ nhớ, ANS, đơn vị góc và cài đặt của bạn được lưu trên thiết bị này trong lưu trữ riêng của ứng dụng. Không có gì được tải lên hoặc chia sẻ.\n\nXuất và nhập lịch sử chỉ diễn ra khi bạn chọn tệp thông qua trình chọn tệp của hệ thống.</string>
     <string name="about_source">Mã nguồn</string>
     <string name="about_source_desc">Xem Material Calc trên GitHub</string>
     <string name="about_licenses">Giấy phép</string>

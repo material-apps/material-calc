@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.R
 import com.materialapps.calc.full
+import com.materialapps.calc.ui.isolateLtr
 
 /** Layout constants (no inline dp at call sites). */
 private val MemorySheetHorizontalPadding = 24.dp
@@ -91,7 +92,7 @@ fun MemorySheet(
                     .semantics { heading() },
             )
             Text(
-                text = stringResource(R.string.memory_current, currentValue),
+                text = stringResource(R.string.memory_current, isolateLtr(currentValue)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,

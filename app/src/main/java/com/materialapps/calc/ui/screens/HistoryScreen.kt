@@ -49,6 +49,7 @@ import com.materialapps.calc.R
 import com.materialapps.calc.data.HistoryEntry
 import com.materialapps.calc.state.CalculatorViewModel
 import com.materialapps.calc.ui.ExpandedContentMaxWidth
+import com.materialapps.calc.ui.isolateLtr
 import java.text.DateFormat
 import java.util.Date
 
@@ -296,14 +297,14 @@ private fun HistoryRow(
             verticalArrangement = Arrangement.spacedBy(HistoryTextSpacing),
         ) {
             Text(
-                text = entry.expression,
+                text = isolateLtr(entry.expression),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = entry.displayResult,
+                text = isolateLtr(entry.displayResult),
                 style = MaterialTheme.typography.titleMediumEmphasized,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,

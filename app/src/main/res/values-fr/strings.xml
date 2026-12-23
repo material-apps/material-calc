@@ -99,12 +99,21 @@
     <string name="history_clear_message">Tous les calculs enregistrés seront supprimés.</string>
     <string name="history_clear_confirm">Effacer</string>
     <string name="history_item_desc">%1$s est égal à %2$s</string>
+    <string name="history_reuse_action">Réutiliser</string>
     <string name="angle_deg">DEG</string>
     <string name="angle_rad">RAD</string>
     <string name="angle_unit_desc">Unité d\'angle</string>
     <string name="result_copy_desc">Copier le résultat</string>
     <string name="memory_indicator">M</string>
     <string name="memory_indicator_desc">Mémoire enregistrée</string>
+    <string name="memory_button_desc">Mémoire</string>
+    <string name="memory_title">Mémoire</string>
+    <string name="memory_current">Valeur actuelle : %1$s</string>
+    <string name="memory_ms">Mémoriser (MS)</string>
+    <string name="memory_add">Ajouter (M+)</string>
+    <string name="memory_subtract">Soustraire (M−)</string>
+    <string name="memory_recall">Rappeler (MR)</string>
+    <string name="memory_clear">Effacer (MC)</string>
     <string name="result_copied">Résultat copié</string>
 
     <!-- Settings screen (S14). -->

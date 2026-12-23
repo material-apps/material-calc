@@ -62,7 +62,7 @@ App-specific supplement to the collection `STYLE.md`. Shared tokens, shapes, typ
 
 - All user-visible text lives in `strings.xml` with format arguments and plurals; the 20 locale resources cover `en` plus 19 translations. Language names in the picker stay in their own language; the picker order is System, English, then the others alphabetically by English name. The picker applies through `LocaleManager` on Android 13+ and through a wrapped base context plus activity recreate on Android 12L and older; the process default locale is aligned on every API level.
 - `android:supportsRtl="true"` is set; layouts use start/end padding and directional icons are `autoMirrored`. Numbers remain Western digits `0–9` in all locales, dates use the locale short date/time formatter, and the active decimal separator and grouping follow the locale/setting. License bodies and legal copyright lines remain in English.
-- Math bidi isolation (`U+2066…U+2069` or equivalent) for the expression, result, and preview lines is specified in `docs/spec.md` §13 and is planned for the RTL/locale QA pass; it is not yet implemented in `CalculatorScreen`.
+- Math bidi isolation is implemented in `ui/MathText.kt` (`isolateLtr`, U+2066 Left-to-Right Isolate … U+2069 Pop Directional Isolate): pure math text — the calculator expression, result, and preview lines, history entry expressions and results, and the formatted current memory value in the memory sheet supporting line — is wrapped LRI…PDI so it stays LTR while chrome mirrors. Expression-line typography thresholds use the raw text length, and long-press copy copies the raw result without isolate characters. Localized error prose, TalkBack descriptions, and other prose are not isolated.
 
 ## Accessibility
 
