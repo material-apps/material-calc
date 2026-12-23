@@ -38,7 +38,8 @@ Expressive.
   confirmation.
 - ANS stores the last result across restarts, reusable from the scientific
   keypad and clearable from Settings → Data; a memory value persists across
-  restarts with an M indicator when non-zero.
+  restarts with an always-visible Memory button in the calculator utility row
+  (selected while non-zero) for Store, Add, Subtract, Recall, and Clear.
 - Material 3 Expressive UI: Dynamic Color on Android 12+, 22 theme color
   presets, System/Light/Dark theme, Unbounded and Inter typography, shape
   tokens, and expressive motion for the scientific keypad.

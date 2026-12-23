@@ -52,7 +52,7 @@ The same policy is shown in the app under Settings → About → Privacy policy.
 - Degrees or radians, with a DEG/RAD chip on the scientific keypad
 - History: newest first, up to 200 calculations, tap to reuse a result, delete one entry, or clear all after confirmation
 - JSON export and import of history through the system file picker; importing replaces history after a confirmation showing the entry count
-- ANS (last answer) stored across restarts, reusable from the scientific keypad, and clearable in Settings → Data; a persisted memory value with an M indicator when non-zero
+- ANS (last answer) stored across restarts, reusable from the scientific keypad, and clearable in Settings → Data; a persisted memory value with an always-visible Memory button in the calculator utility row (selected while memory is non-zero) opening Store/Add/Subtract/Recall/Clear actions
 - Settings: Dynamic Color, 22 theme color presets, System/Light/Dark theme, scientific keypad by default, angle unit, decimal separator (Auto/Point/Comma), digit grouping, haptics, app language, history export/import, and Clear ANS
 - Responsive layouts: single-column portrait keypad, two-column keypad in landscape and medium widths, and a two-pane calculator + history layout on expanded windows
 - 20 languages, including right-to-left Arabic and Urdu, with the system language as the default

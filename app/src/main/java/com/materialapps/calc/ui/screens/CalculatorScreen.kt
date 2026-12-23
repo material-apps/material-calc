@@ -109,6 +109,7 @@ private val ExpressionResultSpacing = 4.dp
 private val ResultMinHeight = 48.dp
 private val ResultMinTouch = 48.dp
 private val MemoryButtonMinWidth = 48.dp
+private val ChipMinWidth = 48.dp
 private val TwoColumnHorizontalPadding = 12.dp
 private val TwoColumnVerticalPadding = 12.dp
 private val TwoColumnGap = 12.dp
@@ -467,6 +468,7 @@ private fun AngleUnitChip(
     val description = stringResource(R.string.angle_unit_desc)
     Box(
         modifier = modifier
+            .widthIn(min = ChipMinWidth)
             .heightIn(min = KeyMinHeight)
             .clip(MaterialTheme.shapes.full)
             .background(MaterialTheme.colorScheme.secondaryContainer)

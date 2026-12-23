@@ -27,14 +27,12 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.materialapps.calc.data.DarkMode
 import com.materialkolor.dynamiccolor.DynamicColor
 import com.materialkolor.dynamiccolor.MaterialDynamicColors
@@ -206,10 +204,9 @@ fun PreloadCalcFont() {
             ).forEach { weight ->
                 measurer.measure(
                     text = "Aa",
-                    style = TextStyle(
+                    style = CalcTypography.bodyMedium.copy(
                         fontFamily = family,
                         fontWeight = weight,
-                        fontSize = 16.sp,
                     ),
                 )
             }

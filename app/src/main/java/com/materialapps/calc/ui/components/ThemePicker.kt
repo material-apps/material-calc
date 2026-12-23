@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.PRESETS_ARGB
 import com.materialapps.calc.R
+import com.materialapps.calc.full
 import com.materialapps.calc.presetIndexOf
 
 /** Layout constants (no inline dp at call sites). */
@@ -101,15 +101,16 @@ fun SeedSwatch(
     size: Dp,
     modifier: Modifier = Modifier,
 ) {
+    val fullShape = MaterialTheme.shapes.full
     Box(
         modifier = modifier
             .size(size)
-            .clip(CircleShape)
-            .background(color, CircleShape)
+            .clip(fullShape)
+            .background(color, fullShape)
             .border(
                 width = SeedSwatchBorderWidth,
                 color = MaterialTheme.colorScheme.outlineVariant,
-                shape = CircleShape,
+                shape = fullShape,
             ),
     )
 }
@@ -198,7 +199,7 @@ fun ThemePresetSheet(
                                         Modifier.border(
                                             width = PresetSelectedBorderWidth,
                                             color = MaterialTheme.colorScheme.onSurface,
-                                            shape = CircleShape,
+                                            shape = MaterialTheme.shapes.full,
                                         )
                                     } else {
                                         Modifier
