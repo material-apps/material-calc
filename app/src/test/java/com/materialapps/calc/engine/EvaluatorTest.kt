@@ -148,6 +148,12 @@ class EvaluatorTest {
         assertTrue("1.001^9999 too small: $mild", mild > BigDecimal("1e4"))
         assertTrue("1.001^9999 too large: $mild", mild < BigDecimal("1e5"))
         assertError(CalcError.OVERFLOW, eval("2^9999"))
+        // Out-of-Double-range bases still within the 1e1000 limit.
+        assertValue("1e800", eval("(1e400)^2"))
+        assertValue("1e1000", eval("(1e500)^2"))
+        assertValue("1e1000", eval("(1e1000)^1"))
+        assertValue("1e800", eval("(1e-400)^−2"))
+        assertValue("1e648", eval("(1e-324)^−2"))
     }
 
     @Test

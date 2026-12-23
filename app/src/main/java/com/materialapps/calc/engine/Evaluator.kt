@@ -158,7 +158,13 @@ class Evaluator(
             val grows = (n > 0 && magnitude > BigDecimal.ONE) ||
                 (n < 0 && magnitude < BigDecimal.ONE)
             if (grows) {
-                val estimate = Math.log10(magnitude.toDouble()) * n
+                val d = magnitude.toDouble()
+                val estimate = if (d.isFinite() && d > 0.0) {
+                    Math.log10(d) * n
+                } else {
+                    // Outside Double range: decimal exponent ≈ floor(log10) + 1.
+                    (magnitude.precision() - magnitude.scale()).toDouble() * n
+                }
                 if (estimate > POWER_ESTIMATE_LIMIT) {
                     return EvalResult.Failure(CalcError.OVERFLOW)
                 }
