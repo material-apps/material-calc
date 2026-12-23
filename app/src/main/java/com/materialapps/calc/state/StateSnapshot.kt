@@ -67,8 +67,12 @@ object StateSnapshot {
     private const val MAX_DISPLAY_TEXT_LENGTH = 128
     private const val MAX_NUMBER_LENGTH = 4096
 
-    /** Canonical numeric shape produced by [NumberFormatter.canonical]/[NumberFormatter.canonicalRaw]. */
-    private val CANONICAL_NUMBER = Regex("^-?\\d+(?:\\.\\d+)?(?:E[+-]?\\d{1,5})?$")
+    /**
+     * Canonical numeric shape produced by [NumberFormatter.canonical]/[NumberFormatter.canonicalRaw].
+     * The exponent may have any digit count accepted by the lexer/evaluator (e.g. `1.5E-123456`),
+     * so the full string must also parse as a [BigDecimal].
+     */
+    private val CANONICAL_NUMBER = Regex("^-?\\d+(?:\\.\\d+)?(?:E[+-]?\\d+)?$")
 
     /** SavedStateHandle key for one snapshot [field]. */
     fun savedStateKey(field: String): String = SAVED_STATE_PREFIX + field
@@ -183,7 +187,8 @@ object StateSnapshot {
         value.isNotEmpty() && value.length <= MAX_DISPLAY_TEXT_LENGTH
 
     private fun isCanonicalNumber(value: String): Boolean =
-        value.length <= MAX_NUMBER_LENGTH && CANONICAL_NUMBER.matches(value)
+        value.length <= MAX_NUMBER_LENGTH && CANONICAL_NUMBER.matches(value) &&
+            value.toBigDecimalOrNull() != null
 
     private fun parseCanonicalNumber(value: String): BigDecimal? =
         if (isCanonicalNumber(value)) value.toBigDecimalOrNull() else null
