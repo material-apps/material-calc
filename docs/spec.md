@@ -7,7 +7,7 @@ This document is the source of truth for engine, input, storage, and UI behavior
 - Offline calculator, zero Android permissions, no network, no analytics, no background work.
 - Features: standard + scientific calculation, expression-based input with live preview, history, memory, ANS.
 - Screens: Calculator, History, Settings, About, Licenses.
-- Engine and `InputController` are pure Kotlin in `com.materialapps.calc.engine` (no Android dependencies). Persistence is `SharedPreferences` (`material_calc_prefs`) + `org.json`.
+- Engine and `InputController` are pure Kotlin in `com.materialapps.calc.engine` (no Android dependencies). Persistence is `SharedPreferences` (`material_calc_prefs`) + a small in-repo pure-Kotlin JSON codec (no third-party dependency; JVM-testable).
 
 ## 2. Grammar, Precedence & Lexical Rules
 
@@ -167,7 +167,7 @@ Limits and misc:
 - Newest first; cap 200 entries (oldest dropped); duplicates allowed; single-entry delete; clear-all with a confirmation dialog.
 - Single tap on an entry inserts its value at the end of the input (see Insert value, §7): the canonical value displayed with the current locale conventions, entered as a literal (a new expression in Result mode). No long-press action.
 - Persisted in `history_json`. On unreadable/corrupt stored JSON, treat history as empty.
-- Backup JSON (export/import via SAF create/open document, no permissions): `{"version":1,"entries":[{"e":"...","r":"...","v":"...","t":123}]}` (newest first; `e`=expr, `r`=displayResult, `v`=rawValue, `t`=timestamp). Import validates `version` == 1, skips malformed entries (missing or wrong-typed fields), replaces history after confirmation, applies the cap. Unsupported version → rejected with message, history unchanged.
+- Backup JSON (export/import via SAF create/open document, no permissions): `{"version":1,"entries":[{"e":"...","r":"...","v":"...","t":123}]}` (newest first; `e`=expr, `r`=displayResult, `v`=rawValue, `t`=timestamp). Import validates `version` == 1, skips malformed entries (missing or wrong-typed fields), replaces history after confirmation, applies the cap. Unsupported version → rejected with message, history unchanged. The JSON is encoded/decoded by the in-repo pure-Kotlin codec (not org.json).
 
 ## 9. Memory & ANS
 
