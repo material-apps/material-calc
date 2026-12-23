@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">Terug</string>
+    <string name="screen_calculator">Calculator</string>
+    <string name="screen_history">Geschiedenis</string>
+    <string name="screen_settings">Instellingen</string>
+    <string name="screen_about">Over</string>
+    <string name="screen_licenses">Licenties</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">Ongeldige expressie</string>
+    <string name="error_division_by_zero">Delen door nul kan niet</string>
+    <string name="error_domain">Domeinfout</string>
+    <string name="error_overflow">Getal te groot</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">Backspace</string>
+    <string name="key_clear_desc">Wissen</string>
+    <string name="key_divide_desc">Delen</string>
+    <string name="key_multiply_desc">Vermenigvuldigen</string>
+    <string name="key_minus_desc">Min</string>
+    <string name="key_plus_desc">Plus</string>
+    <string name="key_percent_desc">Percentage</string>
+    <string name="key_equals_desc">Gelijk aan</string>
+    <string name="key_decimal_desc">Decimale punt</string>
+    <string name="key_left_paren_desc">Haakje openen</string>
+    <string name="key_right_paren_desc">Haakje sluiten</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">Inverse functies</string>
+    <string name="key_sin_desc">Sinus</string>
+    <string name="key_cos_desc">Cosinus</string>
+    <string name="key_tan_desc">Tangens</string>
+    <string name="key_asin_desc">Inverse sinus</string>
+    <string name="key_acos_desc">Inverse cosinus</string>
+    <string name="key_atan_desc">Inverse tangens</string>
+    <string name="key_ln_desc">Natuurlijke logaritme</string>
+    <string name="key_log_desc">Logaritme met grondtal 10</string>
+    <string name="key_sqrt_desc">Vierkantswortel</string>
+    <string name="key_cbrt_desc">Kubieke wortel</string>
+    <string name="key_square_desc">Kwadraat</string>
+    <string name="key_power_desc">Macht</string>
+    <string name="key_reciprocal_desc">Omgekeerde</string>
+    <string name="key_factorial_desc">Faculteit</string>
+    <string name="key_pi_desc">Pi</string>
+    <string name="key_e_desc">Getal van Euler</string>
+    <string name="key_ans_desc">Antwoord</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">Geschiedenis</string>
+    <string name="action_settings">Instellingen</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_close">Sluiten</string>
+    <string name="action_scientific">Wetenschappelijk toetsenbord</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">Nog geen berekeningen</string>
+    <string name="history_empty_hint">De resultaten die je berekent, verschijnen hier.</string>
+    <string name="history_delete_desc">Vermelding verwijderen</string>
+    <string name="history_clear">Geschiedenis wissen</string>
+    <string name="history_clear_title">Geschiedenis wissen?</string>
+    <string name="history_clear_message">Hiermee verwijder je alle opgeslagen berekeningen.</string>
+    <string name="history_clear_confirm">Wissen</string>
+    <string name="history_item_desc">%1$s is gelijk aan %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">Hoekeenheid</string>
+    <string name="result_copy_desc">Resultaat kopiëren</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">Geheugen opgeslagen</string>
+    <string name="result_copied">Resultaat gekopieerd</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">Weergave</string>
+    <string name="setting_dynamic_color">Dynamische kleur</string>
+    <string name="setting_dynamic_color_desc">Gebruik kleuren uit je achtergrond.</string>
+    <string name="setting_dynamic_color_unavailable">Vereist Android 12 of nieuwer</string>
+    <string name="setting_theme_color">Themakleur</string>
+    <string name="setting_theme_color_desc">Wordt gebruikt als dynamische kleur uit staat.</string>
+    <string name="setting_theme_color_disabled">Schakel dynamische kleur uit om een kleur te kiezen.</string>
+    <string name="setting_dark_mode">Donker thema</string>
+    <string name="dark_system">Systeemstandaard</string>
+    <string name="dark_light">Licht</string>
+    <string name="dark_dark">Donker</string>
+    <string name="theme_custom">Aangepast</string>
+    <string name="theme_preset_lime">Limoen</string>
+    <string name="theme_preset_yellow">Geel</string>
+    <string name="theme_preset_amber">Amber</string>
+    <string name="theme_preset_orange">Oranje</string>
+    <string name="theme_preset_cyan">Cyaan</string>
+    <string name="theme_preset_green">Groen</string>
+    <string name="theme_preset_blue">Blauw</string>
+    <string name="theme_preset_teal">Blauwgroen</string>
+    <string name="theme_preset_red">Rood</string>
+    <string name="theme_preset_pink">Roze</string>
+    <string name="theme_preset_purple">Paars</string>
+    <string name="theme_preset_sepia">Sepia</string>
+    <string name="theme_preset_olive">Olijf</string>
+    <string name="theme_preset_ocean">Oceaan</string>
+    <string name="theme_preset_rose">Rosé</string>
+    <string name="theme_preset_lavender">Lavendel</string>
+    <string name="theme_preset_paper">Papier</string>
+    <string name="theme_preset_moss">Mos</string>
+    <string name="theme_preset_slate">Leisteen</string>
+    <string name="theme_preset_wisteria">Blauweregen</string>
+    <string name="theme_preset_sand">Zand</string>
+    <string name="theme_preset_monochrome">Monochroom</string>
+
+    <string name="settings_section_calculator">Calculator</string>
+    <string name="setting_scientific_default">Wetenschappelijk toetsenbord standaard</string>
+    <string name="setting_angle_unit">Hoekeenheid</string>
+    <string name="setting_decimal_separator">Decimaalscheidingsteken</string>
+    <string name="decimal_auto">Automatisch</string>
+    <string name="decimal_point">Punt (.)</string>
+    <string name="decimal_comma">Komma (,)</string>
+    <string name="setting_grouping">Groepering</string>
+    <string name="setting_haptics">Haptische feedback</string>
+
+    <string name="settings_section_language">Taal</string>
+    <string name="setting_language">App-taal</string>
+    <string name="language_system">Systeemstandaard</string>
+
+    <string name="settings_section_data">Gegevens</string>
+    <string name="setting_export_history">Geschiedenis exporteren</string>
+    <string name="setting_import_history">Geschiedenis importeren</string>
+    <string name="setting_clear_ans">ANS wissen</string>
+    <string name="export_done">Geschiedenis geëxporteerd.</string>
+    <string name="export_failed">Kan geschiedenis niet exporteren.</string>
+    <string name="import_done">Geschiedenis geïmporteerd.</string>
+    <string name="import_failed">Kan dat bestand niet lezen.</string>
+    <string name="import_invalid">Dat bestand is geen geldige geschiedenisback-up.</string>
+    <string name="import_unsupported">Die versie van de back-up wordt niet ondersteund.</string>
+    <string name="import_confirm_title">Geschiedenis vervangen?</string>
+    <plurals name="import_confirm_message">
+        <item quantity="one">Deze back-up bevat %1$d vermelding.\nImporteren vervangt alle opgeslagen berekeningen.</item>
+        <item quantity="other">Deze back-up bevat %1$d vermeldingen.\nImporteren vervangt alle opgeslagen berekeningen.</item>
+    </plurals>
+    <string name="import_confirm_action">Importeren</string>
+    <string name="ans_cleared">ANS gewist</string>
+
+    <string name="settings_section_about">Over</string>
+    <string name="setting_about">Over Material Calc</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">Versie %1$s</string>
+    <string name="about_tagline">Een rekenmachine in Material 3 Expressive. Offline, privé en open source.</string>
+    <string name="about_privacy_section">Privacy</string>
+    <string name="about_privacy">Privacybeleid</string>
+    <string name="about_privacy_desc">Hoe Material Calc met je gegevens omgaat</string>
+    <string name="privacy_title">Privacybeleid</string>
+    <string name="privacy_body">Material Calc werkt volledig offline. De app vraagt geen internettoestemming aan, heeft geen netwerktoegang en bevat geen analyses, advertenties, trackers of accounts.\n\nJe berekeningen, geschiedenis, geheugen, ANS, hoekeenheid en instellingen blijven op dit apparaat in de privéopslag van de app. Er wordt niets geüpload of gedeeld.\n\nHet exporteren en importeren van de geschiedenis gebeurt alleen wanneer je via de systeemkieser een bestand kiest.</string>
+    <string name="about_source">Broncode</string>
+    <string name="about_source_desc">Material Calc bekijken op GitHub</string>
+    <string name="about_licenses">Licenties</string>
+    <string name="about_licenses_desc">Opensourcelicenties en meldingen van derden</string>
+    <string name="about_support">Ondersteuning</string>
+    <string name="about_support_issue">Een probleem melden</string>
+    <string name="about_support_issue_desc">Een issue openen op GitHub</string>
+    <string name="about_more_apps">Meer Material Apps</string>
+    <string name="about_more_apps_desc">Bekijk meer opensource-apps met een Material-ontwerp.</string>
+    <string name="about_contact">Contact</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">E-mail</string>
+    <string name="about_app_license">App-licentie</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">Geen licentiebestanden gevonden.</string>
+    <string name="license_view">Licentie bekijken</string>
+    <string name="license_unavailable">Licentietekst niet beschikbaar.</string>
+</resources>

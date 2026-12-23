@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">Geri</string>
+    <string name="screen_calculator">Hesap makinesi</string>
+    <string name="screen_history">Geçmiş</string>
+    <string name="screen_settings">Ayarlar</string>
+    <string name="screen_about">Hakkında</string>
+    <string name="screen_licenses">Lisanslar</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">Geçersiz ifade</string>
+    <string name="error_division_by_zero">Sıfıra bölünemez</string>
+    <string name="error_domain">Tanım alanı hatası</string>
+    <string name="error_overflow">Sayı çok büyük</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">Geri sil</string>
+    <string name="key_clear_desc">Temizle</string>
+    <string name="key_divide_desc">Böl</string>
+    <string name="key_multiply_desc">Çarp</string>
+    <string name="key_minus_desc">Eksi</string>
+    <string name="key_plus_desc">Artı</string>
+    <string name="key_percent_desc">Yüzde</string>
+    <string name="key_equals_desc">Eşittir</string>
+    <string name="key_decimal_desc">Ondalık nokta</string>
+    <string name="key_left_paren_desc">Sol parantez</string>
+    <string name="key_right_paren_desc">Sağ parantez</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">Ters fonksiyonlar</string>
+    <string name="key_sin_desc">Sinüs</string>
+    <string name="key_cos_desc">Kosinüs</string>
+    <string name="key_tan_desc">Tanjant</string>
+    <string name="key_asin_desc">Ters sinüs</string>
+    <string name="key_acos_desc">Ters kosinüs</string>
+    <string name="key_atan_desc">Ters tanjant</string>
+    <string name="key_ln_desc">Doğal logaritma</string>
+    <string name="key_log_desc">10 tabanlı logaritma</string>
+    <string name="key_sqrt_desc">Karekök</string>
+    <string name="key_cbrt_desc">Küpkök</string>
+    <string name="key_square_desc">Kare</string>
+    <string name="key_power_desc">Kuvvet</string>
+    <string name="key_reciprocal_desc">Ters</string>
+    <string name="key_factorial_desc">Faktöriyel</string>
+    <string name="key_pi_desc">Pi</string>
+    <string name="key_e_desc">Euler sayısı</string>
+    <string name="key_ans_desc">Yanıt</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">Geçmiş</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_scientific">Bilimsel tuş takımı</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">Henüz hesaplama yok</string>
+    <string name="history_empty_hint">Hesapladığınız sonuçlar burada görünecek.</string>
+    <string name="history_delete_desc">Kaydı sil</string>
+    <string name="history_clear">Geçmişi temizle</string>
+    <string name="history_clear_title">Geçmiş temizlensin mi?</string>
+    <string name="history_clear_message">Bu, kaydedilen tüm hesaplamaları kaldırır.</string>
+    <string name="history_clear_confirm">Temizle</string>
+    <string name="history_item_desc">%1$s, %2$s değerine eşittir</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">Açı birimi</string>
+    <string name="result_copy_desc">Sonucu kopyala</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">Bellek kaydedildi</string>
+    <string name="result_copied">Sonuç kopyalandı</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">Görünüm</string>
+    <string name="setting_dynamic_color">Dinamik renk</string>
+    <string name="setting_dynamic_color_desc">Duvar kağıdınızdaki renkleri kullanın.</string>
+    <string name="setting_dynamic_color_unavailable">Android 12 veya üstünü gerektirir</string>
+    <string name="setting_theme_color">Tema rengi</string>
+    <string name="setting_theme_color_desc">Dinamik renk kapalıyken kullanılır.</string>
+    <string name="setting_theme_color_disabled">Renk seçmek için dinamik rengi kapatın.</string>
+    <string name="setting_dark_mode">Koyu tema</string>
+    <string name="dark_system">Sistem varsayılanı</string>
+    <string name="dark_light">Açık</string>
+    <string name="dark_dark">Koyu</string>
+    <string name="theme_custom">Özel</string>
+    <string name="theme_preset_lime">Misket limonu</string>
+    <string name="theme_preset_yellow">Sarı</string>
+    <string name="theme_preset_amber">Kehribar</string>
+    <string name="theme_preset_orange">Turuncu</string>
+    <string name="theme_preset_cyan">Camgöbeği</string>
+    <string name="theme_preset_green">Yeşil</string>
+    <string name="theme_preset_blue">Mavi</string>
+    <string name="theme_preset_teal">Turkuaz</string>
+    <string name="theme_preset_red">Kırmızı</string>
+    <string name="theme_preset_pink">Pembe</string>
+    <string name="theme_preset_purple">Mor</string>
+    <string name="theme_preset_sepia">Sepya</string>
+    <string name="theme_preset_olive">Zeytin</string>
+    <string name="theme_preset_ocean">Okyanus</string>
+    <string name="theme_preset_rose">Gül</string>
+    <string name="theme_preset_lavender">Lavanta</string>
+    <string name="theme_preset_paper">Kağıt</string>
+    <string name="theme_preset_moss">Yosun</string>
+    <string name="theme_preset_slate">Kayrak</string>
+    <string name="theme_preset_wisteria">Mor salkım</string>
+    <string name="theme_preset_sand">Kum</string>
+    <string name="theme_preset_monochrome">Tek renkli</string>
+
+    <string name="settings_section_calculator">Hesap makinesi</string>
+    <string name="setting_scientific_default">Varsayılan olarak bilimsel tuş takımı</string>
+    <string name="setting_angle_unit">Açı birimi</string>
+    <string name="setting_decimal_separator">Ondalık ayırıcı</string>
+    <string name="decimal_auto">Otomatik</string>
+    <string name="decimal_point">Nokta (.)</string>
+    <string name="decimal_comma">Virgül (,)</string>
+    <string name="setting_grouping">Gruplandırma</string>
+    <string name="setting_haptics">Dokunsal geri bildirim</string>
+
+    <string name="settings_section_language">Dil</string>
+    <string name="setting_language">Uygulama dili</string>
+    <string name="language_system">Sistem varsayılanı</string>
+
+    <string name="settings_section_data">Veriler</string>
+    <string name="setting_export_history">Geçmişi dışa aktar</string>
+    <string name="setting_import_history">Geçmişi içe aktar</string>
+    <string name="setting_clear_ans">ANS\'yi temizle</string>
+    <string name="export_done">Geçmiş dışa aktarıldı.</string>
+    <string name="export_failed">Geçmiş dışa aktarılamadı.</string>
+    <string name="import_done">Geçmiş içe aktarıldı.</string>
+    <string name="import_failed">Bu dosya okunamadı.</string>
+    <string name="import_invalid">Bu dosya geçerli bir geçmiş yedeği değil.</string>
+    <string name="import_unsupported">Bu yedek sürümü desteklenmiyor.</string>
+    <string name="import_confirm_title">Geçmiş değiştirilsin mi?</string>
+    <plurals name="import_confirm_message">
+        <item quantity="one">Bu yedek %1$d kayıt içeriyor.\nİçe aktarma tüm kayıtlı hesaplamaların yerine geçer.</item>
+        <item quantity="other">Bu yedek %1$d kayıt içeriyor.\nİçe aktarma tüm kayıtlı hesaplamaların yerine geçer.</item>
+    </plurals>
+    <string name="import_confirm_action">İçe aktar</string>
+    <string name="ans_cleared">ANS temizlendi</string>
+
+    <string name="settings_section_about">Hakkında</string>
+    <string name="setting_about">Material Calc hakkında</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_tagline">Material 3 Expressive tasarımlı bir hesap makinesi. Çevrimdışı, gizli ve açık kaynak.</string>
+    <string name="about_privacy_section">Gizlilik</string>
+    <string name="about_privacy">Gizlilik politikası</string>
+    <string name="about_privacy_desc">Material Calc verilerinizi nasıl işler</string>
+    <string name="privacy_title">Gizlilik politikası</string>
+    <string name="privacy_body">Material Calc tamamen çevrimdışı çalışır. İnternet izni istemez, ağ erişimi yoktur; analiz, reklam, izleyici veya hesap içermez.\n\nHesaplamalarınız, geçmişiniz, belleğiniz, ANS, açı birimi ve ayarlarınız uygulamaya özel depolamada bu cihazda kalır. Hiçbir şey yüklenmez veya paylaşılmaz.\n\nGeçmiş dışa ve içe aktarma yalnızca sistem dosya seçicisi aracılığıyla bir dosya seçtiğinizde gerçekleşir.</string>
+    <string name="about_source">Kaynak kodu</string>
+    <string name="about_source_desc">Material Calc\'ı GitHub\'da görüntüle</string>
+    <string name="about_licenses">Lisanslar</string>
+    <string name="about_licenses_desc">Açık kaynak lisansları ve üçüncü taraf bildirimleri</string>
+    <string name="about_support">Destek</string>
+    <string name="about_support_issue">Sorun bildir</string>
+    <string name="about_support_issue_desc">GitHub\'da sorun aç</string>
+    <string name="about_more_apps">Daha fazla Material Apps</string>
+    <string name="about_more_apps_desc">Material tasarımlı daha fazla açık kaynak uygulama görün.</string>
+    <string name="about_contact">İletişim</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">E-posta</string>
+    <string name="about_app_license">Uygulama lisansı</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">Lisans dosyası bulunamadı.</string>
+    <string name="license_view">Lisansı görüntüle</string>
+    <string name="license_unavailable">Lisans metni kullanılamıyor.</string>
+</resources>
