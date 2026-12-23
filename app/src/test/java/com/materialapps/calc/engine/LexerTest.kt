@@ -156,7 +156,16 @@ class LexerTest {
 
     @Test
     fun outOfRangeExponentFailsWithoutThrowing() {
+        fails("1e999999999")
+        fails("1e-999999999")
         fails("1e99999999999999999999")
         fails("1e-99999999999999999999")
+    }
+
+    @Test
+    fun exponentBoundaryValuesStayValid() {
+        assertEquals(listOf(Token.Num(BigDecimal("1e999999"))), ok("1e999999"))
+        assertEquals(listOf(Token.Num(BigDecimal("1e-999999"))), ok("1e-999999"))
+        assertEquals(listOf(Token.Num(BigDecimal("1e1001"))), ok("1e1001"))
     }
 }

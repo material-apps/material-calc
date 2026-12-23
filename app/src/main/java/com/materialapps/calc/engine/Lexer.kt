@@ -55,8 +55,12 @@ internal object Lexer {
             }
             if (c in '0'..'9' || (c == '.' && i + 1 < input.length && input[i + 1] in '0'..'9')) {
                 val end = numberEnd(input, i)
+                val raw = input.substring(i, end)
+                if (!exponentWithinLimit(raw)) {
+                    return LexResult.Failure(CalcError.SYNTAX)
+                }
                 val value = try {
-                    BigDecimal(normalizeNumber(input.substring(i, end)))
+                    BigDecimal(normalizeNumber(raw))
                 } catch (e: NumberFormatException) {
                     // Exponent outside BigDecimal's integer range.
                     return LexResult.Failure(CalcError.SYNTAX)
@@ -155,4 +159,19 @@ internal object Lexer {
         if (m.endsWith(".")) m = m.dropLast(1)
         return m + exponent
     }
+
+    /**
+     * Rejects exponents whose absolute magnitude exceeds 999_999 (sign and
+     * leading zeros ignored), keeping the accepted range well inside
+     * BigDecimal's int exponent while leaving overflow detection to evaluation.
+     */
+    private fun exponentWithinLimit(raw: String): Boolean {
+        val expIndex = raw.indexOfFirst { it == 'e' || it == 'E' }
+        if (expIndex < 0) return true
+        var digits = raw.substring(expIndex + 1)
+        if (digits.startsWith("+") || digits.startsWith("-")) digits = digits.substring(1)
+        return digits.dropWhile { it == '0' }.length <= MAX_EXPONENT_DIGITS
+    }
+
+    private const val MAX_EXPONENT_DIGITS = 6
 }
