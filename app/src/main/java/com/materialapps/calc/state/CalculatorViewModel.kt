@@ -87,14 +87,22 @@ class CalculatorViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     /**
-     * Re-reads preferences and refreshes the display format and angle unit
-     * without clobbering the in-session input, history, ANS, or memory. The
-     * scientific keypad visibility is a runtime toggle and is left as-is.
+     * Re-reads preferences and refreshes the display format, angle unit, and
+     * haptics flag without clobbering the in-session input, history, ANS, or
+     * memory. The scientific keypad visibility is a runtime toggle and is left
+     * as-is.
      */
     fun reloadSettings() {
         val settings = SettingsMapper.read(prefs)
         val format = resolveFormat(settings)
-        update { CalculatorReducer.applyFormat(it, format, settings.angleUnit) }
+        update {
+            CalculatorReducer.applyFormat(
+                it,
+                format,
+                settings.angleUnit,
+                settings.haptics,
+            )
+        }
     }
 
     private fun createInitialState(): CalculatorUiState {

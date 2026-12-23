@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,8 +28,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.materialapps.calc.data.SettingsMapper
 import com.materialapps.calc.data.SharedPrefsStore
+import com.materialapps.calc.state.CalculatorViewModel
 import com.materialapps.calc.ui.nav.NavState
 import com.materialapps.calc.ui.nav.Route
 import com.materialapps.calc.ui.screens.AboutScreen
@@ -99,10 +102,15 @@ private fun backContentTransform(): ContentTransform =
 @Composable
 private fun CalcApp() {
     var nav by rememberSaveable(stateSaver = NavStateSaver) { mutableStateOf(NavState()) }
+    val calculatorViewModel: CalculatorViewModel = viewModel()
     val goBack: () -> Unit = { nav = nav.back() ?: nav }
 
     BackHandler(enabled = nav.canGoBack) {
         nav = nav.back() ?: nav
+    }
+
+    LaunchedEffect(nav.current) {
+        if (nav.current == Route.Calculator) calculatorViewModel.reloadSettings()
     }
 
     // The page color paints the root behind the fade+scale transitions, so the window
@@ -124,7 +132,11 @@ private fun CalcApp() {
             modifier = Modifier.fillMaxSize(),
         ) { state ->
             when (state.current) {
-                Route.Calculator -> CalculatorScreen()
+                Route.Calculator -> CalculatorScreen(
+                    onOpenHistory = { nav = nav.open(Route.History) },
+                    onOpenSettings = { nav = nav.open(Route.Settings) },
+                    viewModel = calculatorViewModel,
+                )
                 Route.History -> HistoryScreen(onBack = goBack)
                 Route.Settings -> SettingsScreen(onBack = goBack)
                 Route.About -> AboutScreen(onBack = goBack)

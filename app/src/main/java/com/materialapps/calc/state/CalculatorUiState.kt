@@ -25,6 +25,7 @@ data class CalculatorUiState(
     val format: NumberFormatConfig = NumberFormatConfig(),
     val scientific: Boolean = false,
     val inverse: Boolean = false,
+    val hapticsEnabled: Boolean = true,
     val ansValue: String = "",
     val memoryValue: String = "0",
     val history: List<HistoryEntry> = emptyList(),

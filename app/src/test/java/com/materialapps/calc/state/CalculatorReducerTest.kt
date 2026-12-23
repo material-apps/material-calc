@@ -650,6 +650,7 @@ class CalculatorReducerTest {
         val settings = AppSettings(
             angleUnit = AngleUnit.RAD,
             scientificDefault = true,
+            haptics = false,
             memoryValue = "7",
             ansValue = "3.5",
         )
@@ -669,6 +670,7 @@ class CalculatorReducerTest {
         assertTrue(state.hasAns)
         assertEquals("7", state.memoryValue)
         assertTrue(state.memoryActive)
+        assertFalse(state.hapticsEnabled)
         assertEquals(200, state.history.size)
         assertEquals(history.take(200), state.history)
         assertEquals(InputState(), state.input)
@@ -687,6 +689,7 @@ class CalculatorReducerTest {
         assertEquals("", defaults.ansValue)
         assertFalse(defaults.hasAns)
         assertFalse(defaults.scientific)
+        assertTrue(defaults.hapticsEnabled)
         assertTrue(defaults.history.isEmpty())
     }
 

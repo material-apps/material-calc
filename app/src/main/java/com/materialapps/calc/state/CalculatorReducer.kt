@@ -40,6 +40,7 @@ object CalculatorReducer {
         format = format,
         scientific = settings.scientificDefault,
         inverse = false,
+        hapticsEnabled = settings.haptics,
         ansValue = settings.ansValue,
         memoryValue = settings.memoryValue.ifEmpty { "0" },
         history = history.take(HistoryStore.MAX_ENTRIES),
@@ -159,7 +160,14 @@ object CalculatorReducer {
         state: CalculatorUiState,
         format: NumberFormatConfig,
         angleUnit: AngleUnit = state.angleUnit,
-    ): CalculatorUiState = recompute(state.copy(format = format, angleUnit = angleUnit))
+        hapticsEnabled: Boolean = state.hapticsEnabled,
+    ): CalculatorUiState = recompute(
+        state.copy(
+            format = format,
+            angleUnit = angleUnit,
+            hapticsEnabled = hapticsEnabled,
+        ),
+    )
 
     /** Recomputes the live preview in EDITING mode or re-formats the result in RESULT mode. */
     private fun recompute(state: CalculatorUiState): CalculatorUiState =

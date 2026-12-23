@@ -12,4 +12,50 @@
     <string name="settings_placeholder">Settings coming soon</string>
     <string name="about_placeholder">About coming soon</string>
     <string name="licenses_placeholder">Licenses coming soon</string>
+
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">Invalid expression</string>
+    <string name="error_division_by_zero">Can\'t divide by zero</string>
+    <string name="error_domain">Domain error</string>
+    <string name="error_overflow">Number too large</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">Backspace</string>
+    <string name="key_clear_desc">Clear</string>
+    <string name="key_divide_desc">Divide</string>
+    <string name="key_multiply_desc">Multiply</string>
+    <string name="key_minus_desc">Minus</string>
+    <string name="key_plus_desc">Plus</string>
+    <string name="key_percent_desc">Percent</string>
+    <string name="key_equals_desc">Equals</string>
+    <string name="key_decimal_desc">Decimal point</string>
+    <string name="key_left_paren_desc">Open parenthesis</string>
+    <string name="key_right_paren_desc">Close parenthesis</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">History</string>
+    <string name="action_settings">Settings</string>
+    <string name="result_copy_desc">Copy result</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">Memory stored</string>
+    <string name="result_copied">Result copied</string>
 </resources>
