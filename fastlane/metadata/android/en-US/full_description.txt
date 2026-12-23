@@ -4,7 +4,7 @@ Calculate with the standard keypad or switch on the scientific panel for trigono
 
 History keeps your recent calculations on your device so you can review or reuse a result. Memory and ANS persist across restarts.
 
-Make it yours: Material 3 Expressive with Dynamic Color on Android 12+, 22 theme colors, dark mode, degrees or radians, decimal separator, digit grouping, haptics, and a scientific keypad by default.
+Make it yours: Material 3 Expressive with Dynamic Color on Android 12+, 22 theme colors, dark mode, degrees or radians, decimal separator, digit grouping, haptics, and a scientific keypad option.
 
 Everything stays on your device. There are no accounts, ads, analytics, tracking, cloud sync, or internet permission. Export your history to a JSON file whenever you want a copy, and import it on any device.
 
