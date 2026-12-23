@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
@@ -39,6 +40,9 @@ private val SettingsValueStartPadding = 12.dp
 private val SettingsValueMaxWidth = 160.dp
 private val SectionTitleStartPadding = 4.dp
 private val SectionTitleBottomPadding = 8.dp
+
+/** At or above this font scale, row values move under the title instead of crushing it. */
+private const val LargeFontScaleThreshold = 1.5f
 
 /** Where a card sits in a section stack, which decides which outer corners are rounded. */
 enum class SettingsCardPosition { Single, Top, Middle, Bottom }
@@ -167,6 +171,7 @@ fun SettingsRow(
     } else {
         Modifier
     }
+    val stackValue = LocalDensity.current.fontScale >= LargeFontScaleThreshold
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -201,18 +206,18 @@ fun SettingsRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            if (value != null && stackValue) {
+                SettingsValueText(
+                    text = value,
+                    maxLines = 2,
+                    modifier = Modifier.padding(top = SettingsTextSpacing),
+                )
+            }
         }
-        if (value != null) {
-            Text(
+        if (value != null && !stackValue) {
+            SettingsValueText(
                 text = value,
-                style = MaterialTheme.typography.labelLarge,
-                color = if (enabled) {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                } else {
-                    MaterialTheme.colorScheme.outline
-                },
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .padding(start = SettingsValueStartPadding)
                     .widthIn(max = SettingsValueMaxWidth),
@@ -223,4 +228,20 @@ fun SettingsRow(
             trailing()
         }
     }
+}
+
+@Composable
+private fun SettingsValueText(
+    text: String,
+    maxLines: Int,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier,
+    )
 }

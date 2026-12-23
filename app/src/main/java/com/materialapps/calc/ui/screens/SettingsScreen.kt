@@ -41,6 +41,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.AppLocale
@@ -170,6 +172,7 @@ fun SettingsScreen(
                         text = stringResource(R.string.screen_settings),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() },
                     )
                 },
                 navigationIcon = {
@@ -429,7 +432,12 @@ fun SettingsScreen(
     pendingImport?.let { entries ->
         AlertDialog(
             onDismissRequest = { pendingImport = null },
-            title = { Text(text = stringResource(R.string.import_confirm_title)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.import_confirm_title),
+                    modifier = Modifier.semantics { heading() },
+                )
+            },
             text = {
                 Text(
                     text = pluralStringResource(

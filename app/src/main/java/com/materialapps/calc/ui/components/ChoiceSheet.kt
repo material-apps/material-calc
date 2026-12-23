@@ -30,6 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.R
@@ -78,12 +80,14 @@ fun <T> ChoiceSheet(
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(
-                    start = ChoiceSheetHorizontalPadding,
-                    end = ChoiceSheetHorizontalPadding,
-                    top = ChoiceSheetTopPadding,
-                    bottom = ChoiceSheetTitleBottomPadding,
-                ),
+                modifier = Modifier
+                    .padding(
+                        start = ChoiceSheetHorizontalPadding,
+                        end = ChoiceSheetHorizontalPadding,
+                        top = ChoiceSheetTopPadding,
+                        bottom = ChoiceSheetTitleBottomPadding,
+                    )
+                    .semantics { heading() },
             )
             Column(
                 modifier = Modifier

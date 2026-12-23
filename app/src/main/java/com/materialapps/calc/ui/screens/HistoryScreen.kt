@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -123,6 +124,7 @@ private fun HistoryContent(
                         text = stringResource(R.string.screen_history),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() },
                     )
                 },
                 navigationIcon = {
@@ -188,7 +190,12 @@ private fun HistoryContent(
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text(text = stringResource(R.string.history_clear_title)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.history_clear_title),
+                    modifier = Modifier.semantics { heading() },
+                )
+            },
             text = { Text(text = stringResource(R.string.history_clear_message)) },
             confirmButton = {
                 TextButton(
@@ -259,6 +266,7 @@ private fun HistoryRow(
         entry.expression,
         entry.displayResult,
     )
+    val reuseLabel = stringResource(R.string.history_reuse_action)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -266,7 +274,7 @@ private fun HistoryRow(
             .clip(MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable(
-                onClickLabel = itemDescription,
+                onClickLabel = reuseLabel,
                 role = Role.Button,
                 onClick = onSelect,
             )

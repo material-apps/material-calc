@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -31,6 +33,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -46,6 +50,7 @@ private val PresetSheetBottomPadding = 24.dp
 private val PresetRowHorizontalPadding = 16.dp
 private val PresetRowSpacing = 8.dp
 private val PresetOptionWidth = 64.dp
+private val PresetOptionMinHeight = 48.dp
 private val PresetOptionVerticalPadding = 4.dp
 private val PresetSwatchBorderSize = 44.dp
 private val PresetSwatchSize = 36.dp
@@ -139,11 +144,13 @@ fun ThemePresetSheet(
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(
-                    start = PresetSheetHorizontalPadding,
-                    end = PresetSheetHorizontalPadding,
-                    top = PresetSheetTopPadding,
-                ),
+                modifier = Modifier
+                    .padding(
+                        start = PresetSheetHorizontalPadding,
+                        end = PresetSheetHorizontalPadding,
+                        top = PresetSheetTopPadding,
+                    )
+                    .semantics { heading() },
             )
             if (subtitle != null) {
                 Text(
@@ -163,7 +170,9 @@ fun ThemePresetSheet(
                 Spacer(Modifier.height(PresetSheetTitleBottomPadding))
             }
             LazyRow(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
                 contentPadding = PaddingValues(horizontal = PresetRowHorizontalPadding),
                 horizontalArrangement = Arrangement.spacedBy(PresetRowSpacing),
             ) {
@@ -172,6 +181,7 @@ fun ThemePresetSheet(
                     Column(
                         modifier = Modifier
                             .width(PresetOptionWidth)
+                            .heightIn(min = PresetOptionMinHeight)
                             .selectable(
                                 selected = selected,
                                 role = Role.RadioButton,

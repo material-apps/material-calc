@@ -1,4 +1,7 @@
-@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@file:OptIn(
+    androidx.compose.foundation.ExperimentalFoundationApi::class,
+    androidx.compose.foundation.layout.ExperimentalLayoutApi::class,
+)
 
 package com.materialapps.calc.ui.screens
 
@@ -15,6 +18,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -53,6 +57,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -107,6 +112,11 @@ private val TwoColumnHorizontalPadding = 12.dp
 private val TwoColumnVerticalPadding = 12.dp
 private val TwoColumnGap = 12.dp
 private val KeyGapShort = 4.dp
+private val KeyTextHorizontalPadding = 4.dp
+private val KeyTextVerticalPadding = 4.dp
+
+/** At or above this system font scale, keys step down one M3 token and rows grow. */
+private const val LargeFontScaleThreshold = 1.5f
 
 /** Basic keypad rows counting the full-width equals row (spec §12). */
 private const val BasicRowCount = 6
@@ -397,12 +407,13 @@ private fun UtilityRow(
     modifier: Modifier = Modifier,
 ) {
     val effectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-    Row(
+    // Wraps to a second line on narrow panes or at large font scales instead of clipping.
+    FlowRow(
         modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(KeyGap),
     ) {
         Row(
-            modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KeyGap),
         ) {
@@ -415,30 +426,32 @@ private fun UtilityRow(
                 AngleUnitChip(angleUnit = angleUnit, onClick = onToggleAngleUnit)
             }
         }
-        FilledTonalIconToggleButton(
-            checked = scientific,
-            onCheckedChange = { onToggleScientific() },
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_functions),
-                contentDescription = stringResource(R.string.action_scientific),
-            )
-        }
-        if (showHistoryAction) {
-            IconButton(onClick = onOpenHistory) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FilledTonalIconToggleButton(
+                checked = scientific,
+                onCheckedChange = { onToggleScientific() },
+            ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_history),
-                    contentDescription = stringResource(R.string.action_history),
+                    painter = painterResource(R.drawable.ic_functions),
+                    contentDescription = stringResource(R.string.action_scientific),
+                )
+            }
+            if (showHistoryAction) {
+                IconButton(onClick = onOpenHistory) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_history),
+                        contentDescription = stringResource(R.string.action_history),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            IconButton(onClick = onOpenSettings) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_settings),
+                    contentDescription = stringResource(R.string.action_settings),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
-        IconButton(onClick = onOpenSettings) {
-            Icon(
-                painter = painterResource(R.drawable.ic_settings),
-                contentDescription = stringResource(R.string.action_settings),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
@@ -678,18 +691,20 @@ private fun Keypad(
     // landscape / scientific on), rows stay at 48dp and the keypad scrolls
     // vertically instead of compressing below the touch target size.
     BoxWithConstraints(modifier = modifier) {
+        val basicMinHeight = minKeyHeightFor(basicKeyTextStyle())
+        val scientificMinHeight = minKeyHeightFor(scientificKeyTextStyle())
         val rowHeight = if (constraints.hasBoundedHeight) {
             val scientificBlockHeight = if (scientific) {
-                KeyMinHeight * ScientificRowCount +
+                scientificMinHeight * ScientificRowCount +
                     gap * (ScientificRowCount - 1) + gap
             } else {
                 0.dp
             }
             val basicAvailable = maxHeight - scientificBlockHeight
             ((basicAvailable - gap * (BasicRowCount - 1)) / BasicRowCount)
-                .coerceAtLeast(KeyMinHeight)
+                .coerceAtLeast(basicMinHeight)
         } else {
-            KeyMinHeight
+            basicMinHeight
         }
         Column(
             modifier = Modifier
@@ -1060,7 +1075,8 @@ private fun ScientificKey(
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
-        textStyle = MaterialTheme.typography.titleMediumEmphasized,
+        textStyle = scientificKeyTextStyle(),
+        maxLines = 2,
     )
 }
 
@@ -1105,7 +1121,7 @@ private fun InverseKey(
         },
         onClick = onToggle,
         modifier = modifier,
-        textStyle = MaterialTheme.typography.titleMediumEmphasized,
+        textStyle = scientificKeyTextStyle(),
         toggleState = inverse,
     )
 }
@@ -1190,6 +1206,39 @@ private fun OperatorKey(
 }
 
 @Composable
+private fun basicKeyTextStyle(): TextStyle = if (isLargeFontScale()) {
+    MaterialTheme.typography.titleMediumEmphasized
+} else {
+    MaterialTheme.typography.titleLargeEmphasized
+}
+
+@Composable
+private fun scientificKeyTextStyle(): TextStyle = if (isLargeFontScale()) {
+    MaterialTheme.typography.bodyMediumEmphasized
+} else {
+    MaterialTheme.typography.titleMediumEmphasized
+}
+
+@Composable
+private fun isLargeFontScale(): Boolean =
+    LocalDensity.current.fontScale >= LargeFontScaleThreshold
+
+/** Key floor that grows with the scaled line height so labels never clip vertically. */
+@Composable
+private fun minKeyHeightFor(style: TextStyle): Dp {
+    val density = LocalDensity.current
+    return remember(style, density) {
+        val lineHeight = style.lineHeight
+        val lineHeightDp = if (lineHeight.value.isFinite() && lineHeight.value > 0f) {
+            with(density) { lineHeight.toDp() }
+        } else {
+            0.dp
+        }
+        maxOf(KeyMinHeight, lineHeightDp + KeyTextVerticalPadding * 2)
+    }
+}
+
+@Composable
 private fun CalcKey(
     label: String,
     description: String,
@@ -1199,9 +1248,12 @@ private fun CalcKey(
     modifier: Modifier = Modifier,
     shape: Shape = MaterialTheme.shapes.large,
     enabled: Boolean = true,
-    textStyle: TextStyle = MaterialTheme.typography.titleLargeEmphasized,
+    textStyle: TextStyle? = null,
     toggleState: Boolean? = null,
+    maxLines: Int = 1,
 ) {
+    val resolvedTextStyle = textStyle ?: basicKeyTextStyle()
+    val minHeight = minKeyHeightFor(resolvedTextStyle)
     val interactionModifier = if (toggleState != null) {
         Modifier.toggleable(
             value = toggleState,
@@ -1214,6 +1266,7 @@ private fun CalcKey(
     }
     Box(
         modifier = modifier
+            .heightIn(min = minHeight)
             .clip(shape)
             .background(containerColor)
             .then(interactionModifier)
@@ -1226,11 +1279,14 @@ private fun CalcKey(
     ) {
         Text(
             text = label,
-            style = textStyle,
+            style = resolvedTextStyle,
             color = contentColor,
-            maxLines = 1,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
-            modifier = Modifier.clearAndSetSemantics {},
+            modifier = Modifier
+                .padding(horizontal = KeyTextHorizontalPadding, vertical = KeyTextVerticalPadding)
+                .clearAndSetSemantics {},
         )
     }
 }
