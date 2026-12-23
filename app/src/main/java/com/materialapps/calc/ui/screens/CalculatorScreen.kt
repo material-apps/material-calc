@@ -13,20 +13,22 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -63,6 +65,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,6 +80,9 @@ import com.materialapps.calc.full
 import com.materialapps.calc.state.CalculatorReducer
 import com.materialapps.calc.state.CalculatorUiState
 import com.materialapps.calc.state.CalculatorViewModel
+import com.materialapps.calc.ui.CalculatorLayout
+import com.materialapps.calc.ui.calculatorLayoutFor
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 /** Layout constants (no inline dp at call sites). */
@@ -91,6 +97,16 @@ private val ResultMinHeight = 48.dp
 private val ResultMinTouch = 48.dp
 private val MemoryBadgeHorizontalPadding = 12.dp
 private val MemoryBadgeVerticalPadding = 4.dp
+private val TwoColumnHorizontalPadding = 12.dp
+private val TwoColumnVerticalPadding = 12.dp
+private val TwoColumnGap = 12.dp
+private val KeyGapShort = 4.dp
+
+/** Basic keypad rows counting the full-width equals row (spec §12). */
+private const val BasicRowCount = 6
+
+/** Scientific panel rows when scientific is on (spec §12). */
+private const val ScientificRowCount = 4
 
 /** Expression length thresholds for stepping down the one-line typography scale. */
 private const val ExpressionShortMaxChars = 12
@@ -102,12 +118,23 @@ private const val ExpressionLongMaxChars = 40
  * DEG/RAD chip, scientific toggle, history, settings), expression/result
  * display, the optional 4×4 scientific panel above the basic 4×5 keypad, and
  * the full-width `=` key. All state lives in [CalculatorViewModel].
+ *
+ * Responsive behavior (STYLE.md §7, S16): the available space, not the raw
+ * window, decides the arrangement. Compact portrait keeps the single-column
+ * stack; medium-width or landscape panes split into two columns with the
+ * utility row and display on the start side and the keypad on the end side.
+ * Keypad rows always stay at least 48dp tall and the keypad scrolls when the
+ * viewport is shorter than its rows instead of compressing them.
+ *
+ * [showHistoryAction] is false when the expanded history pane already shows
+ * history beside the calculator.
  */
 @Composable
 fun CalculatorScreen(
     onOpenHistory: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    showHistoryAction: Boolean = true,
     viewModel: CalculatorViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -167,8 +194,56 @@ fun CalculatorScreen(
             .background(MaterialTheme.colorScheme.surface)
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
-        Column(
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val layout = remember(maxWidth, maxHeight) {
+                calculatorLayoutFor(
+                    widthDp = maxWidth.value.roundToInt(),
+                    heightDp = maxHeight.value.roundToInt(),
+                )
+            }
+            CalculatorContent(
+                layout = layout,
+                state = state,
+                showHistoryAction = showHistoryAction,
+                onOpenHistory = onOpenHistory,
+                onOpenSettings = onOpenSettings,
+                onToggleScientific = onToggleScientific,
+                onToggleAngleUnit = onToggleAngleUnit,
+                onKey = clickKey,
+                onEquals = onEquals,
+                onClearLongPress = clearByLongPress,
+                onToggleInverse = onToggleInverse,
+                onCopyResult = onCopyResult,
+            )
+        }
+        SnackbarHost(
+            hostState = snackbarHostState,
             modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(ScreenPadding),
+        )
+    }
+}
+
+@Composable
+private fun CalculatorContent(
+    layout: CalculatorLayout,
+    state: CalculatorUiState,
+    showHistoryAction: Boolean,
+    onOpenHistory: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onToggleScientific: () -> Unit,
+    onToggleAngleUnit: () -> Unit,
+    onKey: (InputAction) -> Unit,
+    onEquals: () -> Unit,
+    onClearLongPress: () -> Unit,
+    onToggleInverse: () -> Unit,
+    onCopyResult: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (layout) {
+        CalculatorLayout.SINGLE_PANE -> Column(
+            modifier = modifier
                 .fillMaxSize()
                 .padding(ScreenPadding),
         ) {
@@ -176,6 +251,7 @@ fun CalculatorScreen(
                 memoryActive = state.memoryActive,
                 scientific = state.scientific,
                 angleUnit = state.angleUnit,
+                showHistoryAction = showHistoryAction,
                 onToggleScientific = onToggleScientific,
                 onToggleAngleUnit = onToggleAngleUnit,
                 onOpenHistory = onOpenHistory,
@@ -199,21 +275,68 @@ fun CalculatorScreen(
                 scientific = state.scientific,
                 inverse = state.inverse,
                 hasAns = state.hasAns,
-                onKey = clickKey,
+                onKey = onKey,
                 onEquals = onEquals,
-                onClearLongPress = clearByLongPress,
+                onClearLongPress = onClearLongPress,
                 onToggleInverse = onToggleInverse,
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
             )
         }
-        SnackbarHost(
-            hostState = snackbarHostState,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(ScreenPadding),
-        )
+
+        CalculatorLayout.TWO_COLUMN -> Row(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(
+                    horizontal = TwoColumnHorizontalPadding,
+                    vertical = TwoColumnVerticalPadding,
+                ),
+            horizontalArrangement = Arrangement.spacedBy(TwoColumnGap),
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            ) {
+                UtilityRow(
+                    memoryActive = state.memoryActive,
+                    scientific = state.scientific,
+                    angleUnit = state.angleUnit,
+                    showHistoryAction = showHistoryAction,
+                    onToggleScientific = onToggleScientific,
+                    onToggleAngleUnit = onToggleAngleUnit,
+                    onOpenHistory = onOpenHistory,
+                    onOpenSettings = onOpenSettings,
+                )
+                DisplayArea(
+                    state = state,
+                    onCopyResult = onCopyResult,
+                    arrangement = Arrangement.spacedBy(
+                        ExpressionResultSpacing,
+                        Alignment.Bottom,
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .padding(vertical = DisplayVerticalPadding),
+                )
+            }
+            Keypad(
+                decimalSeparator = state.format.decimalSeparator,
+                scientific = state.scientific,
+                inverse = state.inverse,
+                hasAns = state.hasAns,
+                onKey = onKey,
+                onEquals = onEquals,
+                onClearLongPress = onClearLongPress,
+                onToggleInverse = onToggleInverse,
+                gap = KeyGapShort,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
     }
 }
 
@@ -222,6 +345,7 @@ private fun UtilityRow(
     memoryActive: Boolean,
     scientific: Boolean,
     angleUnit: AngleUnit,
+    showHistoryAction: Boolean,
     onToggleScientific: () -> Unit,
     onToggleAngleUnit: () -> Unit,
     onOpenHistory: () -> Unit,
@@ -258,12 +382,14 @@ private fun UtilityRow(
                 contentDescription = stringResource(R.string.action_scientific),
             )
         }
-        IconButton(onClick = onOpenHistory) {
-            Icon(
-                painter = painterResource(R.drawable.ic_history),
-                contentDescription = stringResource(R.string.action_history),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        if (showHistoryAction) {
+            IconButton(onClick = onOpenHistory) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_history),
+                    contentDescription = stringResource(R.string.action_history),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         IconButton(onClick = onOpenSettings) {
             Icon(
@@ -344,12 +470,13 @@ private fun DisplayArea(
     state: CalculatorUiState,
     onCopyResult: (String) -> Unit,
     modifier: Modifier = Modifier,
+    arrangement: Arrangement.Vertical = Arrangement.spacedBy(ExpressionResultSpacing),
 ) {
     val expression = CalculatorReducer.displayExpression(state)
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(ExpressionResultSpacing),
+        verticalArrangement = arrangement,
     ) {
         if (expression.isNotEmpty()) {
             ExpressionLine(expression = expression)
@@ -481,150 +608,190 @@ private fun Keypad(
     onClearLongPress: () -> Unit,
     onToggleInverse: () -> Unit,
     modifier: Modifier = Modifier,
+    gap: Dp = KeyGap,
 ) {
     val motionScheme = MaterialTheme.motionScheme
     val spatialSpec = motionScheme.defaultSpatialSpec<IntSize>()
     val effectsSpec = motionScheme.fastEffectsSpec<Float>()
-    // Compact-portrait weighting: the basic block keeps weight(1f) and distributes its
-    // rows evenly with 48dp guards; the scientific block above it grows/shrinks with
-    // its content rows at 48dp. Landscape/other window sizes are refined in S16.
-    Column(modifier = modifier) {
-        AnimatedVisibility(
-            visible = scientific,
-            enter = expandVertically(animationSpec = spatialSpec) + fadeIn(effectsSpec),
-            exit = shrinkVertically(animationSpec = spatialSpec) + fadeOut(effectsSpec),
-        ) {
-            ScientificKeypad(
-                inverse = inverse,
-                hasAns = hasAns,
-                onKey = onKey,
-                onToggleInverse = onToggleInverse,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = KeyGap),
-            )
+    // Rows keep a 48dp floor. When the viewport is taller than the rows need,
+    // the basic rows share the spare height evenly; when it is shorter (short
+    // landscape / scientific on), rows stay at 48dp and the keypad scrolls
+    // vertically instead of compressing below the touch target size.
+    BoxWithConstraints(modifier = modifier) {
+        val rowHeight = if (constraints.hasBoundedHeight) {
+            val scientificBlockHeight = if (scientific) {
+                KeyMinHeight * ScientificRowCount +
+                    gap * (ScientificRowCount - 1) + gap
+            } else {
+                0.dp
+            }
+            val basicAvailable = maxHeight - scientificBlockHeight
+            ((basicAvailable - gap * (BasicRowCount - 1)) / BasicRowCount)
+                .coerceAtLeast(KeyMinHeight)
+        } else {
+            KeyMinHeight
         }
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            verticalArrangement = Arrangement.spacedBy(KeyGap),
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
         ) {
-            KeyRow {
-                FunctionKey(
-                    label = stringResource(R.string.key_clear),
-                    description = stringResource(R.string.key_clear_desc),
-                    onClick = { onKey(InputAction.Clear) },
+            AnimatedVisibility(
+                visible = scientific,
+                enter = expandVertically(animationSpec = spatialSpec) + fadeIn(effectsSpec),
+                exit = shrinkVertically(animationSpec = spatialSpec) + fadeOut(effectsSpec),
+            ) {
+                ScientificKeypad(
+                    inverse = inverse,
+                    hasAns = hasAns,
+                    onKey = onKey,
+                    onToggleInverse = onToggleInverse,
+                    gap = gap,
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-                BackspaceKey(
-                    onClick = { onKey(InputAction.Backspace) },
-                    onLongClick = onClearLongPress,
-                    longClickLabel = stringResource(R.string.key_clear_desc),
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-                FunctionKey(
-                    label = stringResource(R.string.key_percent),
-                    description = stringResource(R.string.key_percent_desc),
-                    onClick = { onKey(InputAction.Percent) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-                OperatorKey(
-                    label = stringResource(R.string.key_divide),
-                    description = stringResource(R.string.key_divide_desc),
-                    onClick = { onKey(InputAction.Divide) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
+                        .fillMaxWidth()
+                        .padding(bottom = gap),
                 )
             }
-            KeyRow {
-                DigitKey(7, onKey, Modifier.weight(1f).fillMaxHeight())
-                DigitKey(8, onKey, Modifier.weight(1f).fillMaxHeight())
-                DigitKey(9, onKey, Modifier.weight(1f).fillMaxHeight())
-                OperatorKey(
-                    label = stringResource(R.string.key_multiply),
-                    description = stringResource(R.string.key_multiply_desc),
-                    onClick = { onKey(InputAction.Multiply) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-            }
-            KeyRow {
-                DigitKey(4, onKey, Modifier.weight(1f).fillMaxHeight())
-                DigitKey(5, onKey, Modifier.weight(1f).fillMaxHeight())
-                DigitKey(6, onKey, Modifier.weight(1f).fillMaxHeight())
-                OperatorKey(
-                    label = stringResource(R.string.key_minus),
-                    description = stringResource(R.string.key_minus_desc),
-                    onClick = { onKey(InputAction.Subtract) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-            }
-            KeyRow {
-                DigitKey(1, onKey, Modifier.weight(1f).fillMaxHeight())
-                DigitKey(2, onKey, Modifier.weight(1f).fillMaxHeight())
-                DigitKey(3, onKey, Modifier.weight(1f).fillMaxHeight())
-                OperatorKey(
-                    label = stringResource(R.string.key_plus),
-                    description = stringResource(R.string.key_plus_desc),
-                    onClick = { onKey(InputAction.Add) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-            }
-            KeyRow {
-                FunctionKey(
-                    label = stringResource(R.string.key_left_paren),
-                    description = stringResource(R.string.key_left_paren_desc),
-                    onClick = { onKey(InputAction.LeftParen) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-                FunctionKey(
-                    label = stringResource(R.string.key_right_paren),
-                    description = stringResource(R.string.key_right_paren_desc),
-                    onClick = { onKey(InputAction.RightParen) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-                DigitKey(0, onKey, Modifier.weight(1f).fillMaxHeight())
-                CalcKey(
-                    label = decimalSeparator.toString(),
-                    description = stringResource(R.string.key_decimal_desc),
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    onClick = { onKey(InputAction.Decimal) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                )
-            }
-            KeyRow {
-                CalcKey(
-                    label = stringResource(R.string.key_equals),
-                    description = stringResource(R.string.key_equals_desc),
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    onClick = onEquals,
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    shape = MaterialTheme.shapes.full,
-                )
-            }
+            BasicKeypad(
+                decimalSeparator = decimalSeparator,
+                onKey = onKey,
+                onEquals = onEquals,
+                onClearLongPress = onClearLongPress,
+                gap = gap,
+                rowHeight = rowHeight,
+            )
+        }
+    }
+}
+
+@Composable
+private fun BasicKeypad(
+    decimalSeparator: Char,
+    onKey: (InputAction) -> Unit,
+    onEquals: () -> Unit,
+    onClearLongPress: () -> Unit,
+    gap: Dp,
+    rowHeight: Dp,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(gap),
+    ) {
+        KeyRow(height = rowHeight, gap = gap) {
+            FunctionKey(
+                label = stringResource(R.string.key_clear),
+                description = stringResource(R.string.key_clear_desc),
+                onClick = { onKey(InputAction.Clear) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+            BackspaceKey(
+                onClick = { onKey(InputAction.Backspace) },
+                onLongClick = onClearLongPress,
+                longClickLabel = stringResource(R.string.key_clear_desc),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+            FunctionKey(
+                label = stringResource(R.string.key_percent),
+                description = stringResource(R.string.key_percent_desc),
+                onClick = { onKey(InputAction.Percent) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+            OperatorKey(
+                label = stringResource(R.string.key_divide),
+                description = stringResource(R.string.key_divide_desc),
+                onClick = { onKey(InputAction.Divide) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
+        KeyRow(height = rowHeight, gap = gap) {
+            DigitKey(7, onKey, Modifier.weight(1f).fillMaxHeight())
+            DigitKey(8, onKey, Modifier.weight(1f).fillMaxHeight())
+            DigitKey(9, onKey, Modifier.weight(1f).fillMaxHeight())
+            OperatorKey(
+                label = stringResource(R.string.key_multiply),
+                description = stringResource(R.string.key_multiply_desc),
+                onClick = { onKey(InputAction.Multiply) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
+        KeyRow(height = rowHeight, gap = gap) {
+            DigitKey(4, onKey, Modifier.weight(1f).fillMaxHeight())
+            DigitKey(5, onKey, Modifier.weight(1f).fillMaxHeight())
+            DigitKey(6, onKey, Modifier.weight(1f).fillMaxHeight())
+            OperatorKey(
+                label = stringResource(R.string.key_minus),
+                description = stringResource(R.string.key_minus_desc),
+                onClick = { onKey(InputAction.Subtract) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
+        KeyRow(height = rowHeight, gap = gap) {
+            DigitKey(1, onKey, Modifier.weight(1f).fillMaxHeight())
+            DigitKey(2, onKey, Modifier.weight(1f).fillMaxHeight())
+            DigitKey(3, onKey, Modifier.weight(1f).fillMaxHeight())
+            OperatorKey(
+                label = stringResource(R.string.key_plus),
+                description = stringResource(R.string.key_plus_desc),
+                onClick = { onKey(InputAction.Add) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
+        KeyRow(height = rowHeight, gap = gap) {
+            FunctionKey(
+                label = stringResource(R.string.key_left_paren),
+                description = stringResource(R.string.key_left_paren_desc),
+                onClick = { onKey(InputAction.LeftParen) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+            FunctionKey(
+                label = stringResource(R.string.key_right_paren),
+                description = stringResource(R.string.key_right_paren_desc),
+                onClick = { onKey(InputAction.RightParen) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+            DigitKey(0, onKey, Modifier.weight(1f).fillMaxHeight())
+            CalcKey(
+                label = decimalSeparator.toString(),
+                description = stringResource(R.string.key_decimal_desc),
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                onClick = { onKey(InputAction.Decimal) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+            )
+        }
+        KeyRow(height = rowHeight, gap = gap) {
+            CalcKey(
+                label = stringResource(R.string.key_equals),
+                description = stringResource(R.string.key_equals_desc),
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                onClick = onEquals,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                shape = MaterialTheme.shapes.full,
+            )
         }
     }
 }
@@ -636,13 +803,14 @@ private fun ScientificKeypad(
     hasAns: Boolean,
     onKey: (InputAction) -> Unit,
     onToggleInverse: () -> Unit,
+    gap: Dp,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(KeyGap),
+        verticalArrangement = Arrangement.spacedBy(gap),
     ) {
-        ScientificRow {
+        ScientificRow(gap) {
             InverseKey(
                 inverse = inverse,
                 onToggle = onToggleInverse,
@@ -676,7 +844,7 @@ private fun ScientificKeypad(
                 enabled = hasAns,
             )
         }
-        ScientificRow {
+        ScientificRow(gap) {
             TrigKey(
                 inverse = inverse,
                 normalLabel = R.string.key_sin,
@@ -725,7 +893,7 @@ private fun ScientificKeypad(
                     .heightIn(min = KeyMinHeight),
             )
         }
-        ScientificRow {
+        ScientificRow(gap) {
             ScientificKey(
                 label = stringResource(R.string.key_square),
                 description = stringResource(R.string.key_square_desc),
@@ -759,7 +927,7 @@ private fun ScientificKeypad(
                     .heightIn(min = KeyMinHeight),
             )
         }
-        ScientificRow {
+        ScientificRow(gap) {
             ScientificKey(
                 label = stringResource(R.string.key_sqrt),
                 description = stringResource(R.string.key_sqrt_desc),
@@ -797,10 +965,13 @@ private fun ScientificKeypad(
 }
 
 @Composable
-private fun ScientificRow(content: @Composable RowScope.() -> Unit) {
+private fun ScientificRow(
+    gap: Dp,
+    content: @Composable RowScope.() -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(KeyGap),
+        horizontalArrangement = Arrangement.spacedBy(gap),
         content = content,
     )
 }
@@ -880,13 +1051,16 @@ private fun InverseKey(
 }
 
 @Composable
-private fun ColumnScope.KeyRow(content: @Composable RowScope.() -> Unit) {
+private fun KeyRow(
+    height: Dp,
+    gap: Dp,
+    content: @Composable RowScope.() -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .weight(1f)
-            .heightIn(min = KeyMinHeight),
-        horizontalArrangement = Arrangement.spacedBy(KeyGap),
+            .height(height),
+        horizontalArrangement = Arrangement.spacedBy(gap),
         content = content,
     )
 }

@@ -15,9 +15,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,8 +38,10 @@ import com.materialapps.calc.data.SharedPrefsStore
 import com.materialapps.calc.state.CalculatorViewModel
 import com.materialapps.calc.ui.nav.NavState
 import com.materialapps.calc.ui.nav.Route
+import com.materialapps.calc.ui.rememberWindowSize
 import com.materialapps.calc.ui.screens.AboutScreen
 import com.materialapps.calc.ui.screens.CalculatorScreen
+import com.materialapps.calc.ui.screens.HistoryPane
 import com.materialapps.calc.ui.screens.HistoryScreen
 import com.materialapps.calc.ui.screens.LicensesScreen
 import com.materialapps.calc.ui.screens.SettingsScreen
@@ -128,8 +132,12 @@ private fun CalcApp(
     onClearAns: () -> Unit,
 ) {
     var nav by rememberSaveable(stateSaver = NavStateSaver) { mutableStateOf(NavState()) }
+    val windowSize = rememberWindowSize()
+    val expandedPanes = windowSize.isExpanded
     val goBack: () -> Unit = { nav = nav.back() ?: nav }
 
+    // Expanded with Calculator at the root leaves canGoBack false, so the system
+    // back gesture is not intercepted and exits the activity normally.
     BackHandler(enabled = nav.canGoBack) {
         nav = nav.back() ?: nav
     }
@@ -161,11 +169,18 @@ private fun CalcApp(
             modifier = Modifier.fillMaxSize(),
         ) { state ->
             when (state.current) {
-                Route.Calculator -> CalculatorScreen(
-                    onOpenHistory = { nav = nav.open(Route.History) },
-                    onOpenSettings = { nav = nav.open(Route.Settings) },
-                    viewModel = calculatorViewModel,
-                )
+                Route.Calculator -> if (expandedPanes) {
+                    ExpandedPanes(
+                        viewModel = calculatorViewModel,
+                        onOpenSettings = { nav = nav.open(Route.Settings) },
+                    )
+                } else {
+                    CalculatorScreen(
+                        onOpenHistory = { nav = nav.open(Route.History) },
+                        onOpenSettings = { nav = nav.open(Route.Settings) },
+                        viewModel = calculatorViewModel,
+                    )
+                }
                 Route.History -> HistoryScreen(
                     viewModel = calculatorViewModel,
                     onBack = goBack,
@@ -190,5 +205,35 @@ private fun CalcApp(
                 Route.Licenses -> LicensesScreen(onBack = goBack)
             }
         }
+    }
+}
+
+/**
+ * Expanded-window layout (STYLE.md §7, spec §12): calculator pane beside a
+ * persistent history pane. The calculator hides its history button because
+ * the pane is always visible; selecting an entry inserts it into the
+ * calculator and stays on the panes. Settings and the other routes still
+ * push full-screen routes over them through the normal nav stack.
+ */
+@Composable
+private fun ExpandedPanes(
+    viewModel: CalculatorViewModel,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(modifier = modifier.fillMaxSize()) {
+        CalculatorScreen(
+            onOpenHistory = {},
+            onOpenSettings = onOpenSettings,
+            showHistoryAction = false,
+            viewModel = viewModel,
+            modifier = Modifier.weight(1f),
+        )
+        VerticalDivider()
+        HistoryPane(
+            viewModel = viewModel,
+            onEntrySelected = {},
+            modifier = Modifier.weight(1f),
+        )
     }
 }

@@ -7,13 +7,16 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -44,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.R
+import com.materialapps.calc.ui.ExpandedContentMaxWidth
 import com.materialapps.calc.ui.components.SettingsCard
 import com.materialapps.calc.ui.components.SettingsRow
 import com.materialapps.calc.ui.components.SettingsSection
@@ -106,15 +110,23 @@ fun AboutScreen(
             )
         },
     ) { innerPadding ->
-        Column(
+        // Wider windows keep the About column at a readable measure, centered.
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = AboutPadding, vertical = AboutVerticalPadding),
-            verticalArrangement = Arrangement.spacedBy(AboutSectionSpacing),
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            AboutHeader(version = version)
+            Column(
+                modifier = Modifier
+                    .widthIn(max = ExpandedContentMaxWidth)
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = AboutPadding, vertical = AboutVerticalPadding),
+                verticalArrangement = Arrangement.spacedBy(AboutSectionSpacing),
+            ) {
+                AboutHeader(version = version)
 
             SettingsSection(title = stringResource(R.string.about_privacy_section)) {
                 SettingsCard {
@@ -181,15 +193,16 @@ fun AboutScreen(
                 )
             }
 
-            Text(
-                text = stringResource(R.string.about_copyright),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.fillMaxWidth(),
-            )
+                Text(
+                    text = stringResource(R.string.about_copyright),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 

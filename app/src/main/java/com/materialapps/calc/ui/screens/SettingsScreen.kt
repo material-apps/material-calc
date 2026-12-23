@@ -8,9 +8,13 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -30,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -46,6 +51,7 @@ import com.materialapps.calc.data.DecimalSeparatorSetting
 import com.materialapps.calc.data.HistoryBackup
 import com.materialapps.calc.data.HistoryEntry
 import com.materialapps.calc.engine.AngleUnit
+import com.materialapps.calc.ui.ExpandedContentMaxWidth
 import com.materialapps.calc.ui.components.ChoiceSheet
 import com.materialapps.calc.ui.components.SeedSwatch
 import com.materialapps.calc.ui.components.SettingsCard
@@ -176,14 +182,22 @@ fun SettingsScreen(
             )
         },
     ) { innerPadding ->
-        Column(
+        // Wider windows keep the settings column at a readable measure, centered.
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = ScreenPadding, vertical = ScreenVerticalPadding),
-            verticalArrangement = Arrangement.spacedBy(SectionSpacing),
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter,
         ) {
+            Column(
+                modifier = Modifier
+                    .widthIn(max = ExpandedContentMaxWidth)
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = ScreenPadding, vertical = ScreenVerticalPadding),
+                verticalArrangement = Arrangement.spacedBy(SectionSpacing),
+            ) {
             SettingsSection(title = stringResource(R.string.settings_section_appearance)) {
                 SettingsCard(position = SettingsCardPosition.Top) {
                     SettingsSwitchRow(
@@ -317,12 +331,13 @@ fun SettingsScreen(
                 }
             }
 
-            SettingsSection(title = stringResource(R.string.settings_section_about)) {
-                SettingsCard {
-                    SettingsRow(
-                        title = stringResource(R.string.setting_about),
-                        onClick = onOpenAbout,
-                    )
+                SettingsSection(title = stringResource(R.string.settings_section_about)) {
+                    SettingsCard {
+                        SettingsRow(
+                            title = stringResource(R.string.setting_about),
+                            onClick = onOpenAbout,
+                        )
+                    }
                 }
             }
         }

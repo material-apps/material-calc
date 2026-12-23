@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.AlertDialog
@@ -46,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.materialapps.calc.R
 import com.materialapps.calc.data.HistoryEntry
 import com.materialapps.calc.state.CalculatorViewModel
+import com.materialapps.calc.ui.ExpandedContentMaxWidth
 import java.text.DateFormat
 import java.util.Date
 
@@ -66,11 +68,45 @@ private val EmptyIconSize = 48.dp
  * button deletes a single entry; the top-bar action clears all after confirmation.
  * All state lives in the shared [CalculatorViewModel].
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(
     viewModel: CalculatorViewModel,
     onBack: () -> Unit,
+    onEntrySelected: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    HistoryContent(
+        viewModel = viewModel,
+        onBack = onBack,
+        onEntrySelected = onEntrySelected,
+        modifier = modifier,
+    )
+}
+
+/**
+ * Persistent history pane shown beside the calculator on expanded windows
+ * (spec §12, S16). Reuses the same list, delete and clear actions as
+ * [HistoryScreen] but has no back arrow because it is not a pushed route.
+ */
+@Composable
+internal fun HistoryPane(
+    viewModel: CalculatorViewModel,
+    onEntrySelected: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    HistoryContent(
+        viewModel = viewModel,
+        onBack = null,
+        onEntrySelected = onEntrySelected,
+        modifier = modifier,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HistoryContent(
+    viewModel: CalculatorViewModel,
+    onBack: (() -> Unit)?,
     onEntrySelected: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -90,11 +126,13 @@ fun HistoryScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.nav_back),
-                        )
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_arrow_back),
+                                contentDescription = stringResource(R.string.nav_back),
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -111,29 +149,37 @@ fun HistoryScreen(
             )
         },
     ) { innerPadding ->
-        if (state.history.isEmpty()) {
-            HistoryEmptyState(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            )
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentPadding = PaddingValues(HistoryScreenPadding),
-                verticalArrangement = Arrangement.spacedBy(HistoryItemSpacing),
-            ) {
-                itemsIndexed(state.history) { index, entry ->
-                    HistoryRow(
-                        entry = entry,
-                        onSelect = {
-                            viewModel.historySelect(entry)
-                            onEntrySelected()
-                        },
-                        onDelete = { viewModel.historyDelete(index) },
-                    )
+        // Wider windows keep the list at a readable measure, centered under the top bar.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            if (state.history.isEmpty()) {
+                HistoryEmptyState(
+                    modifier = Modifier
+                        .widthIn(max = ExpandedContentMaxWidth)
+                        .fillMaxSize(),
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .widthIn(max = ExpandedContentMaxWidth)
+                        .fillMaxSize(),
+                    contentPadding = PaddingValues(HistoryScreenPadding),
+                    verticalArrangement = Arrangement.spacedBy(HistoryItemSpacing),
+                ) {
+                    itemsIndexed(state.history) { index, entry ->
+                        HistoryRow(
+                            entry = entry,
+                            onSelect = {
+                                viewModel.historySelect(entry)
+                                onEntrySelected()
+                            },
+                            onDelete = { viewModel.historyDelete(index) },
+                        )
+                    }
                 }
             }
         }

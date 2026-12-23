@@ -8,8 +8,11 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +38,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.R
+import com.materialapps.calc.ui.ExpandedContentMaxWidth
 import com.materialapps.calc.ui.components.SettingsCard
 import com.materialapps.calc.ui.components.SettingsRow
 import kotlinx.coroutines.Dispatchers
@@ -114,44 +118,52 @@ private fun LicenseList(
             )
         },
     ) { innerPadding ->
-        if (files.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(LicensesBodyPadding),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(R.string.licenses_empty),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-            }
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = LicensesHorizontalPadding, vertical = LicensesVerticalPadding),
-                verticalArrangement = Arrangement.spacedBy(LicensesRowSpacing),
-            ) {
-                files.forEach { file ->
-                    SettingsCard {
-                        SettingsRow(
-                            title = licenseDisplayTitle(file),
-                            supporting = stringResource(R.string.license_view),
-                            trailing = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_chevron_right),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            },
-                            onClick = { onSelect(file) },
-                        )
+        // Wider windows keep the license list at a readable measure, centered.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            if (files.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(LicensesBodyPadding),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.licenses_empty),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = ExpandedContentMaxWidth)
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = LicensesHorizontalPadding, vertical = LicensesVerticalPadding),
+                    verticalArrangement = Arrangement.spacedBy(LicensesRowSpacing),
+                ) {
+                    files.forEach { file ->
+                        SettingsCard {
+                            SettingsRow(
+                                title = licenseDisplayTitle(file),
+                                supporting = stringResource(R.string.license_view),
+                                trailing = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_chevron_right),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                },
+                                onClick = { onSelect(file) },
+                            )
+                        }
                     }
                 }
             }
@@ -203,10 +215,12 @@ private fun LicenseDetail(
             )
         },
     ) { innerPadding ->
+        // Wider windows keep the license text at a readable measure, centered.
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter,
         ) {
             val (loaded, text) = content
             when {
@@ -215,12 +229,17 @@ private fun LicenseDetail(
                     text = stringResource(R.string.license_unavailable),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(LicensesBodyPadding),
+                    modifier = Modifier
+                        .widthIn(max = ExpandedContentMaxWidth)
+                        .fillMaxWidth()
+                        .padding(LicensesBodyPadding),
                 )
 
                 else -> Column(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .widthIn(max = ExpandedContentMaxWidth)
+                        .fillMaxWidth()
+                        .fillMaxHeight()
                         .verticalScroll(rememberScrollState())
                         .padding(LicensesBodyPadding),
                 ) {
