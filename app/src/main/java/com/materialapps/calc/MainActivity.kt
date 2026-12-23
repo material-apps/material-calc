@@ -1,36 +1,135 @@
 package com.materialapps.calc
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
+import com.materialapps.calc.data.SettingsMapper
+import com.materialapps.calc.data.SharedPrefsStore
+import com.materialapps.calc.ui.nav.NavState
+import com.materialapps.calc.ui.nav.Route
+import com.materialapps.calc.ui.screens.AboutScreen
+import com.materialapps.calc.ui.screens.CalculatorScreen
+import com.materialapps.calc.ui.screens.HistoryScreen
+import com.materialapps.calc.ui.screens.LicensesScreen
+import com.materialapps.calc.ui.screens.SettingsScreen
 
 class MainActivity : ComponentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        // Android 12L and older: apply the stored in-app language before the activity
+        // inflates. Android 13+ applies the platform LocaleManager choice instead.
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    ScaffoldPlaceholder()
-                }
+            val appContext = LocalContext.current.applicationContext
+            val settings by remember(appContext) {
+                mutableStateOf(SettingsMapper.read(SharedPrefsStore(appContext)))
+            }
+            MaterialCalcTheme(
+                themeSeedArgb = settings.themeSeedArgb,
+                dynamicColor = settings.dynamicColor,
+                darkMode = settings.darkMode,
+            ) {
+                PreloadCalcFont()
+                CalcApp()
             }
         }
     }
 }
 
+/** Saves the navigation stack as its route names list for `rememberSaveable`. */
+private val NavStateSaver = listSaver<NavState, String>(
+    save = { it.toKeys() },
+    restore = { NavState.fromKeys(it) },
+)
+
+private fun forwardContentTransform(): ContentTransform =
+    (fadeIn(tween(420, easing = FastOutSlowInEasing)) +
+        scaleIn(
+            tween(420, easing = FastOutSlowInEasing),
+            initialScale = 0.94f,
+        )) togetherWith
+        (fadeOut(tween(420, easing = FastOutSlowInEasing)) +
+            scaleOut(
+                tween(420, easing = FastOutSlowInEasing),
+                targetScale = 0.98f,
+            ))
+
+private fun backContentTransform(): ContentTransform =
+    (fadeIn(tween(360, easing = FastOutSlowInEasing)) +
+        scaleIn(
+            tween(360, easing = FastOutSlowInEasing),
+            initialScale = 0.98f,
+        )) togetherWith
+        (fadeOut(tween(360, easing = FastOutSlowInEasing)) +
+            scaleOut(
+                tween(360, easing = FastOutSlowInEasing),
+                targetScale = 0.94f,
+            ))
+
 @Composable
-private fun ScaffoldPlaceholder() {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = stringResource(R.string.app_name))
+private fun CalcApp() {
+    var nav by rememberSaveable(stateSaver = NavStateSaver) { mutableStateOf(NavState()) }
+    val goBack: () -> Unit = { nav = nav.back() ?: nav }
+
+    BackHandler(enabled = nav.canGoBack) {
+        nav = nav.back() ?: nav
+    }
+
+    // The page color paints the root behind the fade+scale transitions, so the window
+    // background cannot flash through while screens swap.
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surface,
+    ) {
+        AnimatedContent(
+            targetState = nav,
+            transitionSpec = {
+                if (targetState.stack.size > initialState.stack.size) {
+                    forwardContentTransform()
+                } else {
+                    backContentTransform()
+                }
+            },
+            label = "screen",
+            modifier = Modifier.fillMaxSize(),
+        ) { state ->
+            when (state.current) {
+                Route.Calculator -> CalculatorScreen()
+                Route.History -> HistoryScreen(onBack = goBack)
+                Route.Settings -> SettingsScreen(onBack = goBack)
+                Route.About -> AboutScreen(onBack = goBack)
+                Route.Licenses -> LicensesScreen(onBack = goBack)
+            }
+        }
     }
 }
