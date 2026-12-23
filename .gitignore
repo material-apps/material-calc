@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Local fastlane promo sources (kept on disk, not published with metadata)
+fastlane/metadata/android/en-US/images/promo/
+
+# IDE / local
+*.iml
+.idea/
+.vscode/
+.kotlin/
+local.properties
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build output
+*.apk
+*.aab
+*.apk.idsig
+mapping.txt
+fastlane/Preview.html
+fastlane/report.xml
+fastlane/screenshots/
+fastlane/test_output/
+
+# Signing / secrets — never commit
+*.jks
+*.keystore
+*.p12
+keystore.properties
+.env
+.env.*

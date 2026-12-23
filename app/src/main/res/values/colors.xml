@@ -1,0 +1,6 @@
+<resources>
+    <color name="bg">#FEFBFF</color>
+
+    <!-- Adaptive launcher icon: pure white plate (placeholder mark until the real icon lands). -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

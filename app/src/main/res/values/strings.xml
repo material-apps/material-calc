@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="calculator_title">Calculator</string>
+    <string name="history_title">History</string>
+    <string name="settings_title">Settings</string>
+    <string name="about_title">About</string>
+</resources>

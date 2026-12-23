@@ -1,0 +1,7 @@
+Material Calc is a private, offline calculator for Android, built with Material 3 Expressive.
+
+Standard and scientific calculations, history, and memory, with no accounts, ads, analytics, tracking, cloud sync, or internet permission. Everything stays on your device.
+
+This store listing is a work in progress; the full description, screenshots, and translations will be filled in as the app is completed.
+
+For Android 8.0 and newer.

@@ -1,0 +1,7 @@
+<resources>
+    <!-- Deepest surface for the window behind edge-to-edge content. Never pure black. -->
+    <color name="bg">#0F0D13</color>
+
+    <!-- Adaptive launcher icon: the mark uses the same pure white plate in both themes. -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>
