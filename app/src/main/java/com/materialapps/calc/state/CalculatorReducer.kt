@@ -226,6 +226,12 @@ object CalculatorReducer {
     fun memoryRecall(state: CalculatorUiState): CalculatorUiState =
         onAction(state, InputAction.InsertValue(InputController.literal(state.memoryValue)))
 
+    // ---- ANS (spec §9) ----
+
+    /** Clears ANS (Settings › Data); expression, result, memory, and history stay intact. */
+    fun clearAns(state: CalculatorUiState): CalculatorUiState =
+        if (state.ansValue.isEmpty()) state else state.copy(ansValue = "")
+
     // ---- History (spec §8) ----
 
     fun historySelect(state: CalculatorUiState, entry: HistoryEntry): CalculatorUiState =

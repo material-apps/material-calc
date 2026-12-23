@@ -86,6 +86,10 @@ class CalculatorViewModel(application: Application) : AndroidViewModel(applicati
         update { CalculatorReducer.historyRestore(it, entries) }
     }
 
+    fun clearAns() {
+        update { CalculatorReducer.clearAns(it) }
+    }
+
     /**
      * Re-reads preferences and refreshes the display format, angle unit, and
      * haptics flag without clobbering the in-session input, history, ANS, or

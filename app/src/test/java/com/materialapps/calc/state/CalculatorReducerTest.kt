@@ -694,6 +694,34 @@ class CalculatorReducerTest {
     }
 
     @Test
+    fun clearAnsClearsAnsAndKeepsExpressionHistoryAndMemory() {
+        val entry = HistoryEntry("1+1", "2", "2", 42L)
+        val state = reduce(
+            CalculatorUiState(ansValue = "5", memoryValue = "9", history = listOf(entry)),
+            InputAction.Digit(2),
+            InputAction.Add,
+            InputAction.Digit(3),
+        )
+        assertEquals("2+3", state.input.expression)
+        assertEquals("5", state.preview)
+        assertTrue(state.hasAns)
+
+        val cleared = CalculatorReducer.clearAns(state)
+        assertEquals("", cleared.ansValue)
+        assertFalse(cleared.hasAns)
+        assertEquals("2+3", cleared.input.expression)
+        assertEquals(state.input, cleared.input)
+        assertEquals(state.preview, cleared.preview)
+        assertEquals(state.currentRaw, cleared.currentRaw)
+        assertEquals("9", cleared.memoryValue)
+        assertEquals(listOf(entry), cleared.history)
+        assertEquals(state.copy(ansValue = ""), cleared)
+
+        // Clearing again is a no-op.
+        assertEquals(cleared, CalculatorReducer.clearAns(cleared))
+    }
+
+    @Test
     fun transitionsDoNotMutatePreviousState() {
         val before = typed(InputAction.Digit(2), InputAction.Add, InputAction.Digit(3))
         val snapshot = before.copy()

@@ -28,7 +28,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.materialapps.calc.data.AppSettings
 import com.materialapps.calc.data.SettingsMapper
 import com.materialapps.calc.data.SharedPrefsStore
 import com.materialapps.calc.state.CalculatorViewModel
@@ -54,8 +56,20 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val appContext = LocalContext.current.applicationContext
-            val settings by remember(appContext) {
-                mutableStateOf(SettingsMapper.read(SharedPrefsStore(appContext)))
+            val prefs = remember(appContext) { SharedPrefsStore(appContext) }
+            var settings by remember(appContext) {
+                mutableStateOf(SettingsMapper.read(prefs))
+            }
+            val calculatorViewModel: CalculatorViewModel = viewModel()
+            val updateSettings: (AppSettings) -> Unit = { updated ->
+                SettingsMapper.write(prefs, updated)
+                settings = updated
+                calculatorViewModel.reloadSettings()
+            }
+            val refreshSettings: () -> Unit = { settings = SettingsMapper.read(prefs) }
+            val clearAns: () -> Unit = {
+                calculatorViewModel.clearAns()
+                refreshSettings()
             }
             MaterialCalcTheme(
                 themeSeedArgb = settings.themeSeedArgb,
@@ -63,7 +77,13 @@ class MainActivity : ComponentActivity() {
                 darkMode = settings.darkMode,
             ) {
                 PreloadCalcFont()
-                CalcApp()
+                CalcApp(
+                    settings = settings,
+                    calculatorViewModel = calculatorViewModel,
+                    onSettingsChange = updateSettings,
+                    onRefreshSettings = refreshSettings,
+                    onClearAns = clearAns,
+                )
             }
         }
     }
@@ -100,9 +120,14 @@ private fun backContentTransform(): ContentTransform =
             ))
 
 @Composable
-private fun CalcApp() {
+private fun CalcApp(
+    settings: AppSettings,
+    calculatorViewModel: CalculatorViewModel,
+    onSettingsChange: (AppSettings) -> Unit,
+    onRefreshSettings: () -> Unit,
+    onClearAns: () -> Unit,
+) {
     var nav by rememberSaveable(stateSaver = NavStateSaver) { mutableStateOf(NavState()) }
-    val calculatorViewModel: CalculatorViewModel = viewModel()
     val goBack: () -> Unit = { nav = nav.back() ?: nav }
 
     BackHandler(enabled = nav.canGoBack) {
@@ -110,7 +135,11 @@ private fun CalcApp() {
     }
 
     LaunchedEffect(nav.current) {
-        if (nav.current == Route.Calculator) calculatorViewModel.reloadSettings()
+        when (nav.current) {
+            Route.Calculator -> calculatorViewModel.reloadSettings()
+            Route.Settings -> onRefreshSettings()
+            else -> Unit
+        }
     }
 
     // The page color paints the root behind the fade+scale transitions, so the window
@@ -142,7 +171,18 @@ private fun CalcApp() {
                     onBack = goBack,
                     onEntrySelected = { nav = nav.back() ?: nav.open(Route.Calculator) },
                 )
-                Route.Settings -> SettingsScreen(onBack = goBack)
+                Route.Settings -> {
+                    val calcState by calculatorViewModel.uiState.collectAsStateWithLifecycle()
+                    SettingsScreen(
+                        settings = settings,
+                        onSettingsChange = onSettingsChange,
+                        history = calcState.history,
+                        onImportHistory = { calculatorViewModel.historyImport(it) },
+                        onClearAns = onClearAns,
+                        onOpenAbout = { nav = nav.open(Route.About) },
+                        onBack = goBack,
+                    )
+                }
                 Route.About -> AboutScreen(onBack = goBack)
                 Route.Licenses -> LicensesScreen(onBack = goBack)
             }
