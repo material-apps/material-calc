@@ -137,7 +137,11 @@ private fun CalcApp() {
                     onOpenSettings = { nav = nav.open(Route.Settings) },
                     viewModel = calculatorViewModel,
                 )
-                Route.History -> HistoryScreen(onBack = goBack)
+                Route.History -> HistoryScreen(
+                    viewModel = calculatorViewModel,
+                    onBack = goBack,
+                    onEntrySelected = { nav = nav.back() ?: nav.open(Route.Calculator) },
+                )
                 Route.Settings -> SettingsScreen(onBack = goBack)
                 Route.About -> AboutScreen(onBack = goBack)
                 Route.Licenses -> LicensesScreen(onBack = goBack)
