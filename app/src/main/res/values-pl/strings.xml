@@ -189,12 +189,12 @@
     <string name="privacy_title">Polityka prywatności</string>
     <string name="privacy_body">Material Calc działa w pełni offline. Nie prosi o uprawnienie do internetu, nie ma dostępu do sieci i nie zawiera analityki, reklam, trackerów ani kont.\n\nTwoje obliczenia, historia, pamięć, ANS, jednostka kąta i ustawienia pozostają na tym urządzeniu w prywatnej pamięci aplikacji. Nic nie jest przesyłane ani udostępniane.\n\nEksport i import historii odbywają się tylko wtedy, gdy wybierzesz plik za pomocą systemowego selektora plików.</string>
     <string name="about_source">Kod źródłowy</string>
-    <string name="about_source_desc">Zobacz Material Calc na GitHub</string>
+    <string name="about_source_desc">Zobacz Material Calc na GitHubie</string>
     <string name="about_licenses">Licencje</string>
     <string name="about_licenses_desc">Licencje open source i informacje o stronach trzecich</string>
     <string name="about_support">Pomoc</string>
     <string name="about_support_issue">Zgłoś problem</string>
-    <string name="about_support_issue_desc">Otwórz zgłoszenie na GitHub</string>
+    <string name="about_support_issue_desc">Otwórz zgłoszenie na GitHubie</string>
     <string name="about_more_apps">Więcej aplikacji Material Apps</string>
     <string name="about_more_apps_desc">Zobacz więcej otwartoźródłowych aplikacji w stylu Material.</string>
     <string name="about_contact">Kontakt</string>

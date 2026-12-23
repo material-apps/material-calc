@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">वापस</string>
+    <string name="screen_calculator">कैलकुलेटर</string>
+    <string name="screen_history">इतिहास</string>
+    <string name="screen_settings">सेटिंग्स</string>
+    <string name="screen_about">परिचय</string>
+    <string name="screen_licenses">लाइसेंस</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">अमान्य व्यंजक</string>
+    <string name="error_division_by_zero">शून्य से भाग नहीं दिया जा सकता</string>
+    <string name="error_domain">डोमेन त्रुटि</string>
+    <string name="error_overflow">संख्या बहुत बड़ी है</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">बैकस्पेस</string>
+    <string name="key_clear_desc">साफ़ करें</string>
+    <string name="key_divide_desc">भाग दें</string>
+    <string name="key_multiply_desc">गुणा करें</string>
+    <string name="key_minus_desc">घटाएँ</string>
+    <string name="key_plus_desc">जोड़ें</string>
+    <string name="key_percent_desc">प्रतिशत</string>
+    <string name="key_equals_desc">बराबर</string>
+    <string name="key_decimal_desc">दशमलव बिंदु</string>
+    <string name="key_left_paren_desc">बायाँ कोष्ठक</string>
+    <string name="key_right_paren_desc">दायाँ कोष्ठक</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">उलटे फ़ंक्शन</string>
+    <string name="key_sin_desc">साइन</string>
+    <string name="key_cos_desc">कोसाइन</string>
+    <string name="key_tan_desc">टैंगेंट</string>
+    <string name="key_asin_desc">प्रतिलोम साइन</string>
+    <string name="key_acos_desc">प्रतिलोम कोसाइन</string>
+    <string name="key_atan_desc">प्रतिलोम टैंगेंट</string>
+    <string name="key_ln_desc">प्राकृतिक लघुगणक</string>
+    <string name="key_log_desc">आधार 10 का लघुगणक</string>
+    <string name="key_sqrt_desc">वर्गमूल</string>
+    <string name="key_cbrt_desc">घनमूल</string>
+    <string name="key_square_desc">वर्ग</string>
+    <string name="key_power_desc">घात</string>
+    <string name="key_reciprocal_desc">व्युत्क्रम</string>
+    <string name="key_factorial_desc">फ़ैक्टोरियल</string>
+    <string name="key_pi_desc">पाई</string>
+    <string name="key_e_desc">ऑयलर की संख्या</string>
+    <string name="key_ans_desc">उत्तर</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">इतिहास</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_scientific">वैज्ञानिक कीपैड</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">अभी कोई गणना नहीं</string>
+    <string name="history_empty_hint">आपकी गणनाओं के परिणाम यहाँ दिखेंगे।</string>
+    <string name="history_delete_desc">प्रविष्टि हटाएँ</string>
+    <string name="history_clear">इतिहास साफ़ करें</string>
+    <string name="history_clear_title">इतिहास साफ़ करें?</string>
+    <string name="history_clear_message">इससे सभी सहेजी गई गणनाएँ हट जाएँगी।</string>
+    <string name="history_clear_confirm">साफ़ करें</string>
+    <string name="history_item_desc">%1$s बराबर %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">कोण इकाई</string>
+    <string name="result_copy_desc">परिणाम कॉपी करें</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">मेमोरी में संग्रहीत</string>
+    <string name="result_copied">परिणाम कॉपी हो गया</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">दिखावट</string>
+    <string name="setting_dynamic_color">गतिशील रंग</string>
+    <string name="setting_dynamic_color_desc">वॉलपेपर के रंगों का उपयोग करें।</string>
+    <string name="setting_dynamic_color_unavailable">Android 12 या नया आवश्यक है</string>
+    <string name="setting_theme_color">थीम रंग</string>
+    <string name="setting_theme_color_desc">गतिशील रंग बंद होने पर उपयोग होता है।</string>
+    <string name="setting_theme_color_disabled">रंग चुनने के लिए गतिशील रंग बंद करें।</string>
+    <string name="setting_dark_mode">डार्क थीम</string>
+    <string name="dark_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="dark_light">हल्की</string>
+    <string name="dark_dark">गहरी</string>
+    <string name="theme_custom">कस्टम</string>
+    <string name="theme_preset_lime">नींबू</string>
+    <string name="theme_preset_yellow">पीला</string>
+    <string name="theme_preset_amber">अंबर</string>
+    <string name="theme_preset_orange">नारंगी</string>
+    <string name="theme_preset_cyan">सियान</string>
+    <string name="theme_preset_green">हरा</string>
+    <string name="theme_preset_blue">नीला</string>
+    <string name="theme_preset_teal">टील</string>
+    <string name="theme_preset_red">लाल</string>
+    <string name="theme_preset_pink">गुलाबी</string>
+    <string name="theme_preset_purple">बैंगनी</string>
+    <string name="theme_preset_sepia">सेपिया</string>
+    <string name="theme_preset_olive">जैतूनी</string>
+    <string name="theme_preset_ocean">महासागर</string>
+    <string name="theme_preset_rose">गुलाब</string>
+    <string name="theme_preset_lavender">लैवेंडर</string>
+    <string name="theme_preset_paper">काग़ज़</string>
+    <string name="theme_preset_moss">काई</string>
+    <string name="theme_preset_slate">स्लेट</string>
+    <string name="theme_preset_wisteria">विस्टेरिया</string>
+    <string name="theme_preset_sand">रेत</string>
+    <string name="theme_preset_monochrome">मोनोक्रोम</string>
+
+    <string name="settings_section_calculator">कैलकुलेटर</string>
+    <string name="setting_scientific_default">डिफ़ॉल्ट रूप से वैज्ञानिक कीपैड</string>
+    <string name="setting_angle_unit">कोण इकाई</string>
+    <string name="setting_decimal_separator">दशमलव विभाजक</string>
+    <string name="decimal_auto">स्वचालित</string>
+    <string name="decimal_point">बिंदु (.)</string>
+    <string name="decimal_comma">अल्पविराम (,)</string>
+    <string name="setting_grouping">समूहन</string>
+    <string name="setting_haptics">हैप्टिक्स</string>
+
+    <string name="settings_section_language">भाषा</string>
+    <string name="setting_language">ऐप की भाषा</string>
+    <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
+
+    <string name="settings_section_data">डेटा</string>
+    <string name="setting_export_history">इतिहास निर्यात करें</string>
+    <string name="setting_import_history">इतिहास आयात करें</string>
+    <string name="setting_clear_ans">ANS साफ़ करें</string>
+    <string name="export_done">इतिहास निर्यात हो गया।</string>
+    <string name="export_failed">इतिहास निर्यात नहीं किया जा सका।</string>
+    <string name="import_done">इतिहास आयात हो गया।</string>
+    <string name="import_failed">वह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="import_invalid">वह फ़ाइल मान्य इतिहास बैकअप नहीं है।</string>
+    <string name="import_unsupported">उस बैकअप का संस्करण समर्थित नहीं है।</string>
+    <string name="import_confirm_title">इतिहास बदलें?</string>
+    <plurals name="import_confirm_message">
+        <item quantity="one">इस बैकअप में %1$d प्रविष्टि है।\nआयात करने से सभी सहेजी गई गणनाएँ बदल दी जाएँगी।</item>
+        <item quantity="other">इस बैकअप में %1$d प्रविष्टियाँ हैं।\nआयात करने से सभी सहेजी गई गणनाएँ बदल दी जाएँगी।</item>
+    </plurals>
+    <string name="import_confirm_action">आयात करें</string>
+    <string name="ans_cleared">ANS साफ़ हो गया</string>
+
+    <string name="settings_section_about">परिचय</string>
+    <string name="setting_about">Material Calc के बारे में</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">संस्करण %1$s</string>
+    <string name="about_tagline">Material 3 Expressive शैली का कैलकुलेटर। पूरी तरह ऑफ़लाइन, निजी और ओपन सोर्स।</string>
+    <string name="about_privacy_section">गोपनीयता</string>
+    <string name="about_privacy">गोपनीयता नीति</string>
+    <string name="about_privacy_desc">Material Calc आपके डेटा को कैसे संभालता है</string>
+    <string name="privacy_title">गोपनीयता नीति</string>
+    <string name="privacy_body">Material Calc पूरी तरह ऑफ़लाइन काम करता है। यह इंटरनेट अनुमति का अनुरोध नहीं करता, इसकी कोई नेटवर्क पहुँच नहीं है, और इसमें कोई एनालिटिक्स, विज्ञापन, ट्रैकर या खाते नहीं हैं।\n\nआपकी गणनाएँ, इतिहास, मेमोरी, ANS, कोण इकाई और सेटिंग्स इसी डिवाइस पर ऐप की निजी स्टोरेज में रहती हैं। कुछ भी अपलोड या साझा नहीं किया जाता।\n\nइतिहास का निर्यात और आयात केवल तब होता है जब आप सिस्टम फ़ाइल पिकर से कोई फ़ाइल चुनते हैं।</string>
+    <string name="about_source">स्रोत कोड</string>
+    <string name="about_source_desc">GitHub पर Material Calc देखें</string>
+    <string name="about_licenses">लाइसेंस</string>
+    <string name="about_licenses_desc">ओपन-सोर्स लाइसेंस और तृतीय-पक्ष सूचनाएँ</string>
+    <string name="about_support">सहायता</string>
+    <string name="about_support_issue">समस्या की रिपोर्ट करें</string>
+    <string name="about_support_issue_desc">GitHub पर issue खोलें</string>
+    <string name="about_more_apps">अन्य Material ऐप्स</string>
+    <string name="about_more_apps_desc">Material शैली के और ओपन सोर्स ऐप्स देखें।</string>
+    <string name="about_contact">संपर्क</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">ईमेल</string>
+    <string name="about_app_license">ऐप लाइसेंस</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">कोई लाइसेंस फ़ाइल नहीं मिली।</string>
+    <string name="license_view">लाइसेंस देखें</string>
+    <string name="license_unavailable">लाइसेंस पाठ उपलब्ध नहीं है।</string>
+</resources>

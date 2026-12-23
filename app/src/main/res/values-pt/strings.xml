@@ -186,7 +186,7 @@
     <string name="about_privacy">Política de privacidade</string>
     <string name="about_privacy_desc">Como o Material Calc trata os seus dados</string>
     <string name="privacy_title">Política de privacidade</string>
-    <string name="privacy_body">O Material Calc funciona totalmente offline. Não solicita a permissão de Internet, não tem acesso à rede e não contém análises, anúncios, rastreadores ou contas.\n\nOs seus cálculos, histórico, memória, ANS, unidade de ângulo e definições permanecem neste dispositivo no armazenamento privado da aplicação. Nada é carregado ou partilhado.\n\nA exportação e importação do histórico só ocorrem quando escolhe um ficheiro através do seletor de ficheiros do sistema.</string>
+    <string name="privacy_body">O Material Calc funciona totalmente offline. Não solicita a permissão de Internet, não tem acesso à rede e não contém ferramentas de análise, anúncios, rastreadores ou contas.\n\nOs seus cálculos, histórico, memória, ANS, unidade de ângulo e definições permanecem neste dispositivo no armazenamento privado da aplicação. Nada é carregado ou partilhado.\n\nA exportação e importação do histórico só ocorrem quando escolhe um ficheiro através do seletor de ficheiros do sistema.</string>
     <string name="about_source">Código-fonte</string>
     <string name="about_source_desc">Ver o Material Calc no GitHub</string>
     <string name="about_licenses">Licenças</string>

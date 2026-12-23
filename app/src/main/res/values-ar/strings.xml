@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Material Calc</string>
+    <string name="nav_back">رجوع</string>
+    <string name="screen_calculator">الآلة الحاسبة</string>
+    <string name="screen_history">السجل</string>
+    <string name="screen_settings">الإعدادات</string>
+    <string name="screen_about">حول</string>
+    <string name="screen_licenses">التراخيص</string>
+    <!-- Calculator error messages (spec §4). -->
+    <string name="error_syntax">تعبير غير صالح</string>
+    <string name="error_division_by_zero">لا يمكن القسمة على صفر</string>
+    <string name="error_domain">خطأ في مجال الدالة</string>
+    <string name="error_overflow">الرقم كبير جدًا</string>
+
+    <!-- Calculator key glyphs and accessible descriptions. -->
+    <string name="key_digit_0">0</string>
+    <string name="key_digit_1">1</string>
+    <string name="key_digit_2">2</string>
+    <string name="key_digit_3">3</string>
+    <string name="key_digit_4">4</string>
+    <string name="key_digit_5">5</string>
+    <string name="key_digit_6">6</string>
+    <string name="key_digit_7">7</string>
+    <string name="key_digit_8">8</string>
+    <string name="key_digit_9">9</string>
+    <string name="key_plus">+</string>
+    <string name="key_minus">−</string>
+    <string name="key_multiply">×</string>
+    <string name="key_divide">÷</string>
+    <string name="key_percent" formatted="false">%</string>
+    <string name="key_left_paren">(</string>
+    <string name="key_right_paren">)</string>
+    <string name="key_equals">=</string>
+    <string name="key_clear">AC</string>
+    <string name="key_backspace_desc">مسافة للخلف</string>
+    <string name="key_clear_desc">مسح</string>
+    <string name="key_divide_desc">قسمة</string>
+    <string name="key_multiply_desc">ضرب</string>
+    <string name="key_minus_desc">طرح</string>
+    <string name="key_plus_desc">جمع</string>
+    <string name="key_percent_desc">نسبة مئوية</string>
+    <string name="key_equals_desc">يساوي</string>
+    <string name="key_decimal_desc">الفاصلة العشرية</string>
+    <string name="key_left_paren_desc">قوس أيسر</string>
+    <string name="key_right_paren_desc">قوس أيمن</string>
+
+    <!-- Scientific keypad key glyphs and accessible descriptions. -->
+    <string name="key_inv">INV</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">sin⁻¹</string>
+    <string name="key_acos">cos⁻¹</string>
+    <string name="key_atan">tan⁻¹</string>
+    <string name="key_ln">ln</string>
+    <string name="key_log">log</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_cbrt">∛</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">xʸ</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_factorial">n!</string>
+    <string name="key_pi">π</string>
+    <string name="key_e">e</string>
+    <string name="key_ans">ANS</string>
+    <string name="key_inv_desc">الدوال العكسية</string>
+    <string name="key_sin_desc">الجيب</string>
+    <string name="key_cos_desc">جيب التمام</string>
+    <string name="key_tan_desc">الظل</string>
+    <string name="key_asin_desc">الجيب العكسي</string>
+    <string name="key_acos_desc">جيب التمام العكسي</string>
+    <string name="key_atan_desc">الظل العكسي</string>
+    <string name="key_ln_desc">اللوغاريتم الطبيعي</string>
+    <string name="key_log_desc">لوغاريتم الأساس 10</string>
+    <string name="key_sqrt_desc">الجذر التربيعي</string>
+    <string name="key_cbrt_desc">الجذر التكعيبي</string>
+    <string name="key_square_desc">المربع</string>
+    <string name="key_power_desc">الأس</string>
+    <string name="key_reciprocal_desc">المقلوب</string>
+    <string name="key_factorial_desc">المضروب</string>
+    <string name="key_pi_desc">باي</string>
+    <string name="key_e_desc">عدد أويلر</string>
+    <string name="key_ans_desc">الإجابة</string>
+
+    <!-- Calculator display and utility actions. -->
+    <string name="action_history">السجل</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_scientific">لوحة المفاتيح العلمية</string>
+
+    <!-- History screen (S13). -->
+    <string name="history_empty">لا توجد حسابات بعد</string>
+    <string name="history_empty_hint">ستظهر هنا نتائج حساباتك.</string>
+    <string name="history_delete_desc">حذف المدخل</string>
+    <string name="history_clear">مسح السجل</string>
+    <string name="history_clear_title">مسح السجل؟</string>
+    <string name="history_clear_message">سيؤدي هذا إلى إزالة جميع الحسابات المحفوظة.</string>
+    <string name="history_clear_confirm">مسح</string>
+    <string name="history_item_desc">%1$s يساوي %2$s</string>
+    <string name="angle_deg">DEG</string>
+    <string name="angle_rad">RAD</string>
+    <string name="angle_unit_desc">وحدة الزاوية</string>
+    <string name="result_copy_desc">نسخ النتيجة</string>
+    <string name="memory_indicator">M</string>
+    <string name="memory_indicator_desc">محفوظ في الذاكرة</string>
+    <string name="result_copied">تم نسخ النتيجة</string>
+
+    <!-- Settings screen (S14). -->
+    <string name="settings_section_appearance">المظهر</string>
+    <string name="setting_dynamic_color">الألوان الديناميكية</string>
+    <string name="setting_dynamic_color_desc">استخدام الألوان من خلفية الشاشة.</string>
+    <string name="setting_dynamic_color_unavailable">يتطلب Android 12 أو أحدث</string>
+    <string name="setting_theme_color">لون الثيم</string>
+    <string name="setting_theme_color_desc">يُستخدم عند إيقاف الألوان الديناميكية.</string>
+    <string name="setting_theme_color_disabled">أوقف الألوان الديناميكية لاختيار لون.</string>
+    <string name="setting_dark_mode">الوضع الداكن</string>
+    <string name="dark_system">حسب النظام</string>
+    <string name="dark_light">فاتح</string>
+    <string name="dark_dark">داكن</string>
+    <string name="theme_custom">مخصص</string>
+    <string name="theme_preset_lime">ليموني</string>
+    <string name="theme_preset_yellow">أصفر</string>
+    <string name="theme_preset_amber">كهرماني</string>
+    <string name="theme_preset_orange">برتقالي</string>
+    <string name="theme_preset_cyan">سماوي</string>
+    <string name="theme_preset_green">أخضر</string>
+    <string name="theme_preset_blue">أزرق</string>
+    <string name="theme_preset_teal">تركوازي</string>
+    <string name="theme_preset_red">أحمر</string>
+    <string name="theme_preset_pink">وردي</string>
+    <string name="theme_preset_purple">بنفسجي</string>
+    <string name="theme_preset_sepia">سيبيا</string>
+    <string name="theme_preset_olive">زيتوني</string>
+    <string name="theme_preset_ocean">محيط</string>
+    <string name="theme_preset_rose">زهري</string>
+    <string name="theme_preset_lavender">لافندر</string>
+    <string name="theme_preset_paper">ورقي</string>
+    <string name="theme_preset_moss">طحلبي</string>
+    <string name="theme_preset_slate">أردوازي</string>
+    <string name="theme_preset_wisteria">ويستيريا</string>
+    <string name="theme_preset_sand">رملي</string>
+    <string name="theme_preset_monochrome">أحادي اللون</string>
+
+    <string name="settings_section_calculator">الآلة الحاسبة</string>
+    <string name="setting_scientific_default">لوحة المفاتيح العلمية افتراضيًا</string>
+    <string name="setting_angle_unit">وحدة الزاوية</string>
+    <string name="setting_decimal_separator">الفاصل العشري</string>
+    <string name="decimal_auto">تلقائي</string>
+    <string name="decimal_point">نقطة (.)</string>
+    <string name="decimal_comma">فاصلة (,)</string>
+    <string name="setting_grouping">تجميع الأرقام</string>
+    <string name="setting_haptics">الاهتزاز</string>
+
+    <string name="settings_section_language">اللغة</string>
+    <string name="setting_language">لغة التطبيق</string>
+    <string name="language_system">حسب النظام</string>
+
+    <string name="settings_section_data">البيانات</string>
+    <string name="setting_export_history">تصدير السجل</string>
+    <string name="setting_import_history">استيراد السجل</string>
+    <string name="setting_clear_ans">مسح ANS</string>
+    <string name="export_done">تم تصدير السجل.</string>
+    <string name="export_failed">تعذر تصدير السجل.</string>
+    <string name="import_done">تم استيراد السجل.</string>
+    <string name="import_failed">تعذرت قراءة هذا الملف.</string>
+    <string name="import_invalid">هذا الملف ليس نسخة احتياطية صالحة للسجل.</string>
+    <string name="import_unsupported">إصدار النسخة الاحتياطية هذا غير مدعوم.</string>
+    <string name="import_confirm_title">استبدال السجل؟</string>
+    <plurals name="import_confirm_message">
+        <item quantity="zero">لا تحتوي هذه النسخة الاحتياطية على مدخلات (%1$d).\nسيؤدي الاستيراد إلى استبدال جميع الحسابات المحفوظة.</item>
+        <item quantity="one">تحتوي هذه النسخة الاحتياطية على مدخل واحد (%1$d).\nسيؤدي الاستيراد إلى استبدال جميع الحسابات المحفوظة.</item>
+        <item quantity="two">تحتوي هذه النسخة الاحتياطية على مدخلين (%1$d).\nسيؤدي الاستيراد إلى استبدال جميع الحسابات المحفوظة.</item>
+        <item quantity="few">تحتوي هذه النسخة الاحتياطية على %1$d مدخلات.\nسيؤدي الاستيراد إلى استبدال جميع الحسابات المحفوظة.</item>
+        <item quantity="many">تحتوي هذه النسخة الاحتياطية على %1$d مدخلًا.\nسيؤدي الاستيراد إلى استبدال جميع الحسابات المحفوظة.</item>
+        <item quantity="other">تحتوي هذه النسخة الاحتياطية على %1$d مدخل.\nسيؤدي الاستيراد إلى استبدال جميع الحسابات المحفوظة.</item>
+    </plurals>
+    <string name="import_confirm_action">استيراد</string>
+    <string name="ans_cleared">تم مسح ANS</string>
+
+    <string name="settings_section_about">حول</string>
+    <string name="setting_about">حول Material Calc</string>
+
+    <!-- About screen (S15). -->
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="about_tagline">آلة حاسبة بتصميم Material 3 Expressive. تعمل دون اتصال، وتحترم الخصوصية، ومفتوحة المصدر.</string>
+    <string name="about_privacy_section">الخصوصية</string>
+    <string name="about_privacy">سياسة الخصوصية</string>
+    <string name="about_privacy_desc">كيف يتعامل Material Calc مع بياناتك</string>
+    <string name="privacy_title">سياسة الخصوصية</string>
+    <string name="privacy_body">يعمل Material Calc دون اتصال تمامًا. لا يطلب إذن الإنترنت، وليس لديه وصول إلى الشبكة، ولا يحتوي على أي تحليلات أو إعلانات أو متتبعات أو حسابات.\n\nتبقى حساباتك وسجلك والذاكرة وANS ووحدة الزاوية والإعدادات على هذا الجهاز في التخزين الخاص بالتطبيق. لا يتم رفع أو مشاركة أي شيء.\n\nلا يتم تصدير السجل واستيراده إلا عند اختيارك ملفًا عبر منتقي الملفات في النظام.</string>
+    <string name="about_source">الكود المصدري</string>
+    <string name="about_source_desc">عرض Material Calc على GitHub</string>
+    <string name="about_licenses">التراخيص</string>
+    <string name="about_licenses_desc">تراخيص المصادر المفتوحة وإشعارات الأطراف الثالثة</string>
+    <string name="about_support">الدعم</string>
+    <string name="about_support_issue">الإبلاغ عن مشكلة</string>
+    <string name="about_support_issue_desc">فتح مشكلة على GitHub</string>
+    <string name="about_more_apps">المزيد من تطبيقات Material</string>
+    <string name="about_more_apps_desc">شاهد المزيد من التطبيقات مفتوحة المصدر بتصميم Material.</string>
+    <string name="about_contact">التواصل</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_email">البريد الإلكتروني</string>
+    <string name="about_app_license">ترخيص التطبيق</string>
+
+    <!-- Licenses screen (S15). -->
+    <string name="licenses_empty">لم يتم العثور على ملفات تراخيص.</string>
+    <string name="license_view">عرض الترخيص</string>
+    <string name="license_unavailable">نص الترخيص غير متاح.</string>
+</resources>
