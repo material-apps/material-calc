@@ -1,6 +1,6 @@
 <resources>
     <color name="bg">#FEFBFF</color>
 
-    <!-- Adaptive launcher icon: pure white plate (placeholder mark until the real icon lands). -->
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- Adaptive launcher icon: brand-yellow (seed) plate behind the calculator mark. -->
+    <color name="ic_launcher_background">#FFC107</color>
 </resources>

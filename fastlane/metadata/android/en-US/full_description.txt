@@ -1,7 +1,21 @@
 Material Calc is a private, offline calculator for Android, built with Material 3 Expressive.
 
-Standard and scientific calculations, history, and memory, with no accounts, ads, analytics, tracking, cloud sync, or internet permission. Everything stays on your device.
+Calculate with the standard keypad or switch on the scientific panel for trigonometry, inverse trigonometry, logarithms, roots, powers, factorials, percentages, and constants. Expressions update with a live preview as you type, and reusable values from memory, history, and ANS are always within reach.
 
-This store listing is a work in progress; the full description, screenshots, and translations will be filled in as the app is completed.
+History keeps your recent calculations on your device so you can review or reuse a result. Memory and ANS persist across restarts.
+
+Make it yours: Material 3 Expressive with Dynamic Color on Android 12+, 22 theme colors, dark mode, degrees or radians, decimal separator, digit grouping, haptics, and a scientific keypad by default.
+
+Everything stays on your device. There are no accounts, ads, analytics, tracking, cloud sync, or internet permission. Export your history to a JSON file whenever you want a copy, and import it on any device.
+
+Features:
+
+- Material 3 Expressive design with Dynamic Color and 22 theme colors
+- Standard and scientific calculation with live expression preview
+- History, memory, and ANS; export and import history as JSON
+- Degrees or radians, decimal separator, grouping, haptics
+- 20 languages, light, dark, or system theme
+- No permissions, accounts, ads, analytics, tracking, cloud sync
+- Open source under the GPL-3.0 license
 
 For Android 8.0 and newer.

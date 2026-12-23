@@ -1,31 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed icon layer: single-color version of the three-card mark. The silhouette and the
-     two card seams follow the real geometry: each seam tracks the next card's rounded top
-     edge with a 2dp gap, so the back and middle cards keep their rounded tops. The check
-     badge, empty task ring, and task lines are cut out; the check is drawn inside the badge
-     hole so the launcher tint reads. -->
+<!--
+    Themed icon layer: single-color version of the calculator mark in
+    ic_launcher_foreground.xml on the 108-unit adaptive-icon viewport. Same
+    rounded body, display cutout, and 3x3 key holes; the launcher applies the
+    themed tint, so the fill stays #000000.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.97"
-        android:scaleY="0.97"
-        android:translateX="7.44"
-        android:translateY="7.44">
-        <!-- Card stack silhouette, two curved seams, and front-card details as negative space -->
-        <path
-            android:fillColor="#000000"
-            android:fillType="evenOdd"
-            android:pathData="M33,19 H63 A9,9 0 0 1 72,28 V68 A9,9 0 0 1 63,77 H33 A9,9 0 0 1 24,68 V28 A9,9 0 0 1 33,19 Z M24,36 A9,9 0 0 1 33,27 H63 A9,9 0 0 1 72,36 L72,38 A9,9 0 0 0 63,29 H33 A9,9 0 0 0 24,38 Z M24,46 A9,9 0 0 1 33,37 H63 A9,9 0 0 1 72,46 L72,48 A9,9 0 0 0 63,39 H33 A9,9 0 0 0 24,48 Z M28.5,52 A5.5,5.5 0 1 1 39.5,52 A5.5,5.5 0 1 1 28.5,52 Z M28.5,66 A5.5,5.5 0 1 1 39.5,66 A5.5,5.5 0 1 1 28.5,66 Z M30.35,66 A3.65,3.65 0 1 1 37.65,66 A3.65,3.65 0 1 1 30.35,66 Z M47,49 H63 A3,3 0 0 1 66,52 A3,3 0 0 1 63,55 H47 A3,3 0 0 1 44,52 A3,3 0 0 1 47,49 Z M47,63 H56 A3,3 0 0 1 59,66 A3,3 0 0 1 56,69 H47 A3,3 0 0 1 44,66 A3,3 0 0 1 47,63 Z" />
-        <!-- Check inside the badge hole -->
-        <path
-            android:fillColor="#00000000"
-            android:strokeColor="#000000"
-            android:strokeWidth="1.98"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:pathData="M31.25,52.2 L33.17,54.12 L36.47,50.27" />
-    </group>
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M40,27 H68 A10,10 0 0 1 78,37 V71 A10,10 0 0 1 68,81 H40 A10,10 0 0 1 30,71 V37 A10,10 0 0 1 40,27 Z M41.5,34 H66.5 A4.5,4.5 0 0 1 71,38.5 A4.5,4.5 0 0 1 66.5,43 H41.5 A4.5,4.5 0 0 1 37,38.5 A4.5,4.5 0 0 1 41.5,34 Z M42,50.8 A3.2,3.2 0 1 1 42,57.2 A3.2,3.2 0 1 1 42,50.8 Z M54,50.8 A3.2,3.2 0 1 1 54,57.2 A3.2,3.2 0 1 1 54,50.8 Z M66,50.8 A3.2,3.2 0 1 1 66,57.2 A3.2,3.2 0 1 1 66,50.8 Z M42,59.8 A3.2,3.2 0 1 1 42,66.2 A3.2,3.2 0 1 1 42,59.8 Z M54,59.8 A3.2,3.2 0 1 1 54,66.2 A3.2,3.2 0 1 1 54,59.8 Z M66,59.8 A3.2,3.2 0 1 1 66,66.2 A3.2,3.2 0 1 1 66,59.8 Z M42,68.8 A3.2,3.2 0 1 1 42,75.2 A3.2,3.2 0 1 1 42,68.8 Z M54,68.8 A3.2,3.2 0 1 1 54,75.2 A3.2,3.2 0 1 1 54,68.8 Z M66,68.8 A3.2,3.2 0 1 1 66,75.2 A3.2,3.2 0 1 1 66,68.8 Z" />
 </vector>

@@ -1,3 +1,8 @@
 Material Calc 1.0.0
 
-First release of Material Calc, a small, private, offline calculator with Material 3 Expressive. (Work in progress.)
+First release: a small, private, offline calculator with Material 3 Expressive.
+
+- Standard and scientific calculations with live expression preview
+- History, memory, and ANS with JSON export and import
+- Dynamic Color, 22 theme colors, dark mode, degrees or radians
+- 20 languages, zero permissions, no ads, analytics, tracking, or cloud sync

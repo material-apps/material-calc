@@ -1,1 +1,1 @@
-Private, offline Material 3 Expressive calculator. (WIP)
+Private, offline Material 3 Expressive calculator.
