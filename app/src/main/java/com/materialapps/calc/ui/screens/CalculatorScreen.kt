@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -73,6 +74,7 @@ private val KeyMinHeight = 48.dp
 private val DisplayVerticalPadding = 12.dp
 private val ExpressionResultSpacing = 4.dp
 private val ResultMinHeight = 48.dp
+private val ResultMinTouch = 48.dp
 private val MemoryBadgeHorizontalPadding = 12.dp
 private val MemoryBadgeVerticalPadding = 4.dp
 
@@ -299,12 +301,14 @@ private fun ResultLine(
                 text = resultText,
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = modifier
+                    .heightIn(min = ResultMinTouch)
                     .clip(MaterialTheme.shapes.small)
                     .combinedClickable(
                         onClick = {},
                         onClickLabel = null,
                         onLongClickLabel = copyLabel,
                         onLongClick = { onCopyResult(resultText) },
+                        hapticFeedbackEnabled = false,
                     )
                     .semantics { liveRegion = LiveRegionMode.Polite },
             )
@@ -479,6 +483,7 @@ private fun Keypad(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
+                shape = MaterialTheme.shapes.full,
             )
         }
     }
@@ -568,10 +573,11 @@ private fun CalcKey(
     contentColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.large,
 ) {
     Box(
         modifier = modifier
-            .clip(MaterialTheme.shapes.large)
+            .clip(shape)
             .background(containerColor)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {
@@ -609,6 +615,7 @@ private fun BackspaceKey(
                 role = Role.Button,
                 onLongClickLabel = longClickLabel,
                 onLongClick = onLongClick,
+                hapticFeedbackEnabled = false,
             )
             .semantics(mergeDescendants = true) {
                 contentDescription = description
