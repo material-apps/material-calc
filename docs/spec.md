@@ -30,6 +30,7 @@ Lexical rules:
 - Constants: `π` (one token), `e`, `ANS`. `ANS` is an atomic token; if ANS is unavailable its evaluation returns Incomplete.
 - Functions (8): `sin cos tan asin acos atan ln log` (`log` = log10). `√(` maps to `sqrt`, `∛(` maps to `cbrt`.
 - Keypad mapping: `x²` appends `^2`; `xʸ` appends `^`.
+- Token notation: prose and examples may write `/` interchangeably with `÷`; canonical expression tokens use `×` and `÷` only (never ASCII `*` or `/`).
 - Whitespace is ignored by the lexer; the input model never inserts any.
 
 ## 3. Percent Semantics
@@ -119,7 +120,7 @@ The input model always stores `.` internally; the expression display maps `.` to
   5. On success, the result line shows the formatted result; mode becomes Result; ANS is set to the raw computed result; a history entry is added unless the expression (before auto-close) is a bare number literal — digits, optional `.`, optional exponent, optional leading `−`.
 - **Result mode** (after a successful `=`):
   - Digit, `.`, `(`, constant (`π`, `e`, `ANS`), function, root, or an inserted value (memory/history) starts a NEW expression.
-  - `+ − × ÷ ^`, `%`, `!`, `x²` continues from the canonical value string as the new expression's first operand (e.g. result `5` then `+` → `5+`; `1/x` → `1/(5)`; `x²` → `5^2`; `%` → `5%`).
+  - `+ − × ÷ ^`, `%`, `!`, `x²` continues from the canonical value string as the new expression's first operand (e.g. result `5` then `+` → `5+`; `1/x` → `1÷(5)`; `x²` → `5^2`; `%` → `5%`).
   - `=` again re-evaluates the displayed value as a bare number: result unchanged, no new history entry, ANS unchanged.
   - Backspace restores the pre-equals expression snapshot (the expression string as typed before auto-closing) for editing; the result line is cleared. AC clears everything except ANS, memory, history.
 
@@ -144,7 +145,7 @@ Token categories: EMPTY (start), LPAREN (token ending `(`), OP_RUN (trailing run
 | `x²` | Requires VALUE (or Result mode → continue) → append `^2`; ignored otherwise. |
 | `(` | Appends `(` (Result mode → new expression `(`). |
 | `)` | Appended only if unclosed `(` count > 0 and last token is VALUE; ignored otherwise. |
-| `1/x` | Editing with non-empty expression: wrap as `1/(<expr><closing parens>)`, where closing parens close every unclosed `(` inside `<expr>`. Empty expression → insert `1/(`. Result mode → `1/(<canonical result>)`. |
+| `1/x` | Editing with non-empty expression: wrap as `1÷(<expr><closing parens>)`, where closing parens close every unclosed `(` inside `<expr>`. Empty expression → insert `1÷(`. Result mode → `1÷(<canonical result>)`. |
 | Function / root | Append token ending with `(` (`sin(`, `√(`, …); Result mode → new expression with that token. |
 | `π` / `e` | Append constant token; Result mode → new expression containing only it. |
 | `ANS` | Append `ANS`; Result mode → new expression `ANS`. When ANS is unavailable the key is disabled and the action is ignored. |
