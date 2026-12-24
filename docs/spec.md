@@ -207,7 +207,7 @@ Limits and misc:
 | Decimal separator | choice | Auto, Point, Comma |
 | Grouping | switch | on/off |
 | Haptics | switch | on/off |
-| Language | picker | 20 locales in order: en, id, de, es, it, pt, fr, ja, zh-CN, hi, ar, tr, nl, zh-TW, ko, ru, vi, bn, ur, pl (plus system default) |
+| Language | picker | System default, English, then the other 19 locales in ascending English-name order: Arabic, Bengali, Chinese (Simplified), Chinese (Traditional), Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Urdu, Vietnamese |
 | Data | actions | Export history, Import history (SAF), Clear ANS |
 | About | entry | opens About screen |
 
