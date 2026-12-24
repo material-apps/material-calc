@@ -90,37 +90,38 @@ private val ImportMimeTypes = arrayOf(
 /** Number of saved string fields per entry in [PendingImportSaver]. */
 private const val PendingImportFields = 4
 
+/** Character budget for saved pending-import state, kept well under the Binder transaction limit. */
+private const val PendingImportMaxChars = 100_000
+
 /**
  * Saves the pending import confirmation as a flat list of strings (four fields per
  * entry: expression, display result, raw value, timestamp) so an open confirmation
- * survives rotation and process death without depending on a Parcelable.
+ * survives rotation and process death without depending on a Parcelable. Payloads
+ * above [PendingImportMaxChars] save an empty list, which restores as `null` so an
+ * oversized dialog simply drops after recreation instead of risking
+ * `TransactionTooLargeException`.
  */
 private val PendingImportSaver = listSaver<List<HistoryEntry>?, String>(
     save = { entries ->
-        entries?.flatMap { entry ->
+        val flat = entries?.flatMap { entry ->
             listOf(
                 entry.expression,
                 entry.displayResult,
                 entry.rawValue,
                 entry.timestamp.toString(),
             )
-        }
+        }.orEmpty()
+        if (flat.sumOf { it.length } > PendingImportMaxChars) emptyList() else flat
     },
     restore = { flat ->
-        if (flat.size % PendingImportFields != 0) {
+        if (flat.isEmpty() || flat.size % PendingImportFields != 0) {
             null
         } else {
-            var valid = true
             val entries = flat.chunked(PendingImportFields).mapNotNull { fields ->
-                val timestamp = fields[3].toLongOrNull()
-                if (timestamp == null) {
-                    valid = false
-                    null
-                } else {
-                    HistoryEntry(fields[0], fields[1], fields[2], timestamp)
-                }
+                val timestamp = fields[3].toLongOrNull() ?: return@mapNotNull null
+                HistoryEntry(fields[0], fields[1], fields[2], timestamp)
             }
-            if (valid) entries else null
+            if (entries.isEmpty()) null else entries
         }
     },
 )
