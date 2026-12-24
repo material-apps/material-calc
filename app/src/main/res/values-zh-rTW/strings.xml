@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Material Calc</string>
     <string name="nav_back">返回</string>
-    <string name="screen_calculator">計算機</string>
     <string name="screen_history">記錄</string>
     <string name="screen_settings">設定</string>
     <string name="screen_about">關於</string>

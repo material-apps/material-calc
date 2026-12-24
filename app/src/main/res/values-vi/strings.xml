@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Material Calc</string>
     <string name="nav_back">Quay lại</string>
-    <string name="screen_calculator">Máy tính</string>
     <string name="screen_history">Lịch sử</string>
     <string name="screen_settings">Cài đặt</string>
     <string name="screen_about">Giới thiệu</string>

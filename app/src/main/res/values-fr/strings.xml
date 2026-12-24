@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Material Calc</string>
     <string name="nav_back">Retour</string>
-    <string name="screen_calculator">Calculatrice</string>
     <string name="screen_history">Historique</string>
     <string name="screen_settings">Paramètres</string>
     <string name="screen_about">À propos</string>

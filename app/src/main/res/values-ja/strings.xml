@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Material Calc</string>
     <string name="nav_back">戻る</string>
-    <string name="screen_calculator">電卓</string>
     <string name="screen_history">履歴</string>
     <string name="screen_settings">設定</string>
     <string name="screen_about">このアプリについて</string>

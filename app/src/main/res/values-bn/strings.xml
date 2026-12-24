@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Material Calc</string>
     <string name="nav_back">ফিরে যান</string>
-    <string name="screen_calculator">ক্যালকুলেটর</string>
     <string name="screen_history">ইতিহাস</string>
     <string name="screen_settings">সেটিংস</string>
     <string name="screen_about">সম্পর্কে</string>

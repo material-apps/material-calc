@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">Material Calc</string>
     <string name="nav_back">뒤로</string>
-    <string name="screen_calculator">계산기</string>
     <string name="screen_history">기록</string>
     <string name="screen_settings">설정</string>
     <string name="screen_about">앱 정보</string>
