@@ -139,7 +139,7 @@ object CalculatorReducer {
 
     // ---- Angle unit, format, and display toggles ----
 
-    fun setAngleUnit(state: CalculatorUiState, unit: AngleUnit): CalculatorUiState {
+    private fun setAngleUnit(state: CalculatorUiState, unit: AngleUnit): CalculatorUiState {
         if (state.angleUnit == unit) return state
         return recompute(state.copy(angleUnit = unit))
     }

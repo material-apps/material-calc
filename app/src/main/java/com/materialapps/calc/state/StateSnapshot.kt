@@ -19,7 +19,9 @@ import java.math.BigDecimal
  * re-derives it from preferences and locale after restore and passes it to
  * [decode], so locale/separator changes are honoured on the restored text.
  * Every field is validated on decode; missing or malformed values fall back
- * to [base] (defaults rebuilt from preferences) instead of throwing.
+ * to [base] (defaults rebuilt from preferences) instead of throwing. History
+ * JSON above [MAX_HISTORY_JSON_LENGTH] is omitted on encode so an imported
+ * oversized history stays in preferences instead of the saved-state bundle.
  */
 object StateSnapshot {
 
@@ -68,6 +70,14 @@ object StateSnapshot {
     private const val MAX_NUMBER_LENGTH = 4096
 
     /**
+     * Character budget for the saved history JSON. Imported history entries are only bounded by
+     * the 2 MiB backup cap, so an oversized history is left out of the snapshot (the ViewModel
+     * still persists it in preferences, and decode falls back to [CalculatorUiState.history]
+     * from [base]) instead of risking `TransactionTooLargeException` on save.
+     */
+    private const val MAX_HISTORY_JSON_LENGTH = 100_000
+
+    /**
      * Canonical numeric shape produced by [NumberFormatter.canonical]/[NumberFormatter.canonicalRaw].
      * The exponent may have any digit count accepted by the lexer/evaluator (e.g. `1.5E-123456`),
      * so the full string must also parse as a [BigDecimal].
@@ -90,7 +100,8 @@ object StateSnapshot {
         put(KEY_INVERSE, state.inverse.toString())
         put(KEY_ANS, state.ansValue)
         put(KEY_MEMORY, state.memoryValue)
-        put(KEY_HISTORY, HistoryCodec.encode(state.history))
+        val historyJson = HistoryCodec.encode(state.history)
+        if (historyJson.length <= MAX_HISTORY_JSON_LENGTH) put(KEY_HISTORY, historyJson)
         state.committedExpression?.let { put(KEY_COMMITTED, it) }
         state.currentRaw?.let { put(KEY_CURRENT_RAW, NumberFormatter.canonicalRaw(it)) }
     }
@@ -113,7 +124,8 @@ object StateSnapshot {
         val ans = decodeAns(saved[KEY_ANS], base.ansValue)
         val memory = saved[KEY_MEMORY]?.takeIf(::isCanonicalNumber) ?: base.memoryValue
         val history = saved[KEY_HISTORY]?.let { raw ->
-            if (Json.parse(raw) is JsonValue.JsonArray) HistoryCodec.decode(raw) else base.history
+            (Json.parse(raw) as? JsonValue.JsonArray)?.let { HistoryCodec.decode(it) }
+                ?: base.history
         } ?: base.history
         val currentRaw = saved[KEY_CURRENT_RAW]?.let(::parseCanonicalNumber)
         // Re-render the saved display strings with the freshly derived [format]

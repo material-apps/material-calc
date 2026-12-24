@@ -41,6 +41,6 @@ data class CalculatorUiState(
     /** True when ANS is available (spec §9). */
     val hasAns: Boolean get() = ansValue.isNotEmpty()
 
-    /** True when the memory indicator should be visible (memory ≠ 0). */
+    /** True when memory is non-zero (active Memory button, enabled Clear memory action). */
     val memoryActive: Boolean get() = MemoryMath.isZero(memoryValue).not()
 }

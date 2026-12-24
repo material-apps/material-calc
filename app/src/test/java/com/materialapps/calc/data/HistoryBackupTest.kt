@@ -8,9 +8,6 @@ import org.junit.Test
 
 class HistoryBackupTest {
 
-    private fun entry(index: Int): HistoryEntry =
-        HistoryEntry("expr$index", "res$index", "val$index", 1_700_000_000_000L + index)
-
     @Test
     fun exportEmptyIsExactMinimalJson() {
         assertEquals("{\"version\":1,\"entries\":[]}", HistoryBackup.export(emptyList()))

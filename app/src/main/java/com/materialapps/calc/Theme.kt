@@ -187,8 +187,8 @@ val CalcBoldFontFamily = FontFamily(
 
 /**
  * Warm up Inter and Unbounded in every weight the UI uses once the first frame is on
- * screen, so opening search or history never pays for a first-time font parse. The measured
- * text is discarded.
+ * screen, so opening history or settings never pays for a first-time font parse. The
+ * measured text is discarded.
  */
 @Composable
 fun PreloadCalcFont() {
@@ -278,7 +278,7 @@ private val CalcShapes = Shapes(
 /**
  * M3 Full token. Compose Material3 1.5's [Shapes] exposes the baseline and increased
  * steps but not Full, which is [CircleShape]. Keeping it next to the other scale steps
- * avoids raw 50% radii at call sites (search pill, selected rows, capsule keys).
+ * avoids raw 50% radii at call sites (selected rows, capsule keys).
  */
 val Shapes.full: CornerBasedShape
     get() = CircleShape

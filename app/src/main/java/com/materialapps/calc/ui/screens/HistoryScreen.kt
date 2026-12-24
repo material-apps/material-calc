@@ -87,7 +87,7 @@ fun HistoryScreen(
 
 /**
  * Persistent history pane shown beside the calculator on expanded windows
- * (spec §12, S16). Reuses the same list, delete and clear actions as
+ * (spec §12). Reuses the same list, delete and clear actions as
  * [HistoryScreen] but has no back arrow because it is not a pushed route.
  */
 @Composable

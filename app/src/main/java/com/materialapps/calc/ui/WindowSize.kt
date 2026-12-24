@@ -8,6 +8,9 @@ import androidx.compose.ui.unit.dp
 /** Shared maximum content width for single-column screens on larger windows (STYLE.md §7). */
 val ExpandedContentMaxWidth = 840.dp
 
+/** Font scale at or above which key labels step down and settings values stack. */
+internal const val LargeFontScaleThreshold = 1.5f
+
 /**
  * Window width size classes from STYLE.md §7 (pure, JVM-testable).
  *

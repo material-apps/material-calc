@@ -41,20 +41,6 @@ object AppLocale {
     fun selectedTag(context: Context): String =
         normalizeStored(SharedPrefsStore(context).getString(SettingsKeys.APP_LOCALE))
 
-    /** Resolves the active tag, preferring the platform choice on Android 13+. */
-    fun currentTag(context: Context): String {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val tag = context.getSystemService(LocaleManager::class.java)
-                ?.applicationLocales
-                ?.takeIf { !it.isEmpty }
-                ?.get(0)
-                ?.toLanguageTag()
-            if (!tag.isNullOrBlank()) return normalize(tag)
-        }
-        val stored = selectedTag(context)
-        return if (stored == SYSTEM_TAG) normalize(systemTag()) else stored
-    }
-
     /** Persists [tag] (or [SYSTEM_TAG]) and applies it immediately. */
     fun select(context: Context, tag: String) {
         val clean = normalizeStored(tag)

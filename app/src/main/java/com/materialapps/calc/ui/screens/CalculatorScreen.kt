@@ -91,6 +91,7 @@ import com.materialapps.calc.state.CalculatorReducer
 import com.materialapps.calc.state.CalculatorUiState
 import com.materialapps.calc.state.CalculatorViewModel
 import com.materialapps.calc.ui.CalculatorLayout
+import com.materialapps.calc.ui.LargeFontScaleThreshold
 import com.materialapps.calc.ui.calculatorLayoutFor
 import com.materialapps.calc.ui.components.MemorySheet
 import com.materialapps.calc.ui.isolateLtr
@@ -107,7 +108,6 @@ private val DisplayVerticalPaddingScientific = 4.dp
 private val ChipHorizontalPadding = 12.dp
 private val ExpressionResultSpacing = 4.dp
 private val ResultMinHeight = 48.dp
-private val ResultMinTouch = 48.dp
 private val MemoryButtonMinWidth = 48.dp
 private val ChipMinWidth = 48.dp
 private val TwoColumnHorizontalPadding = 12.dp
@@ -116,9 +116,6 @@ private val TwoColumnGap = 12.dp
 private val KeyGapShort = 4.dp
 private val KeyTextHorizontalPadding = 4.dp
 private val KeyTextVerticalPadding = 4.dp
-
-/** At or above this system font scale, keys step down one M3 token and rows grow. */
-private const val LargeFontScaleThreshold = 1.5f
 
 /** Basic keypad rows counting the full-width equals row (spec §12). */
 private const val BasicRowCount = 6
@@ -137,7 +134,7 @@ private const val ExpressionLongMaxChars = 40
  * display, the optional 4×4 scientific panel above the basic 4×5 keypad, and
  * the full-width `=` key. All state lives in [CalculatorViewModel].
  *
- * Responsive behavior (STYLE.md §7, S16): the available space, not the raw
+ * Responsive behavior (STYLE.md §7): the available space, not the raw
  * window, decides the arrangement. Compact portrait keeps the single-column
  * stack; medium-width or landscape panes split into two columns with the
  * utility row and display on the start side and the keypad on the end side.
@@ -615,7 +612,7 @@ private fun ResultLine(
                 text = isolateLtr(resultText),
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = modifier
-                    .heightIn(min = ResultMinTouch)
+                    .heightIn(min = ResultMinHeight)
                     .clip(MaterialTheme.shapes.small)
                     .combinedClickable(
                         onClick = {},

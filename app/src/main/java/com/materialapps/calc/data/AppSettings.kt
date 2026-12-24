@@ -112,7 +112,7 @@ object SettingsMapper {
         else -> null
     }
 
-    private fun encodeAngleUnit(value: AngleUnit): String = when (value) {
+    internal fun encodeAngleUnit(value: AngleUnit): String = when (value) {
         AngleUnit.DEG -> "DEG"
         AngleUnit.RAD -> "RAD"
     }

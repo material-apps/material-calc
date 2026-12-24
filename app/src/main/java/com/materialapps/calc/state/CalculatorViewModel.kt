@@ -14,7 +14,6 @@ import com.materialapps.calc.data.PrefsStore
 import com.materialapps.calc.data.SettingsKeys
 import com.materialapps.calc.data.SettingsMapper
 import com.materialapps.calc.data.SharedPrefsStore
-import com.materialapps.calc.engine.AngleUnit
 import com.materialapps.calc.engine.InputAction
 import com.materialapps.calc.engine.NumberFormatConfig
 import java.text.DecimalFormatSymbols
@@ -222,12 +221,7 @@ class CalculatorViewModel(
             prefs.putString(SettingsKeys.ANS_VALUE, new.ansValue)
         }
         if (new.angleUnit != old.angleUnit) {
-            prefs.putString(SettingsKeys.ANGLE_UNIT, encodeAngleUnit(new.angleUnit))
+            prefs.putString(SettingsKeys.ANGLE_UNIT, SettingsMapper.encodeAngleUnit(new.angleUnit))
         }
-    }
-
-    private fun encodeAngleUnit(unit: AngleUnit): String = when (unit) {
-        AngleUnit.DEG -> "DEG"
-        AngleUnit.RAD -> "RAD"
     }
 }

@@ -99,6 +99,21 @@ class StateSnapshotTest {
     }
 
     @Test
+    fun oversizedHistoryIsOmittedFromSnapshotAndFallsBackToBase() {
+        val state = base(
+            history = listOf(
+                HistoryEntry("1+1", "2", "2".repeat(200_000), 1L),
+            ),
+        )
+        val encoded = StateSnapshot.encode(state)
+        assertNull(encoded[StateSnapshot.KEY_HISTORY])
+        val fallback = listOf(HistoryEntry("3×3", "9", "9", 2L))
+        val decoded = StateSnapshot.decode(encoded, commaFormat, base(history = fallback))
+        assertNotNull(decoded)
+        assertEquals(fallback, decoded!!.history)
+    }
+
+    @Test
     fun roundTripKeepsErrorStateAndEmptyAns() {
         val typed = reduce(
             CalculatorUiState(format = commaFormat),

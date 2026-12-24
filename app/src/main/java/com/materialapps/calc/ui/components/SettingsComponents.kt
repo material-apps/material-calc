@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.materialapps.calc.none
+import com.materialapps.calc.ui.LargeFontScaleThreshold
 
 /** Layout constants (no inline dp at call sites). */
 private val SettingsCardCorner = 16.dp
@@ -40,9 +41,6 @@ private val SettingsValueStartPadding = 12.dp
 private val SettingsValueMaxWidth = 160.dp
 private val SectionTitleStartPadding = 4.dp
 private val SectionTitleBottomPadding = 8.dp
-
-/** At or above this font scale, row values move under the title instead of crushing it. */
-private const val LargeFontScaleThreshold = 1.5f
 
 /** Where a card sits in a section stack, which decides which outer corners are rounded. */
 enum class SettingsCardPosition { Single, Top, Middle, Bottom }

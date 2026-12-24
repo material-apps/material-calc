@@ -11,8 +11,10 @@ object HistoryCodec {
 
     fun decode(json: String?): List<HistoryEntry> {
         val parsed = json?.let { Json.parse(it) } as? JsonValue.JsonArray ?: return emptyList()
-        return decodeEntries(parsed)
+        return decode(parsed)
     }
+
+    internal fun decode(array: JsonValue.JsonArray): List<HistoryEntry> = decodeEntries(array)
 
     internal fun encodeEntry(entry: HistoryEntry): JsonValue.JsonObject = JsonValue.JsonObject(
         linkedMapOf(
